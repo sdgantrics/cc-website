@@ -45,6 +45,23 @@
     return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 500);
   }
 
+  // Drop vendor names before the card, the copied link, and the LinkedIn URL.
+  function maskNames(text, terms) {
+    var s = String(text || '');
+    s = s.replace(/\b(?:[a-z0-9-]+\.)+(?:com|ai|io|co|app|net|org|build|tech|dev|cloud|xyz|tools)\b/gi, '[product]');
+    s = s.replace(/\b[A-Za-z][A-Za-z0-9]*\s*[™®]/g, '[product]');
+    s = s.replace(/\b[A-Za-z]*[a-z][A-Z][A-Za-z0-9]*\b/g, '[product]');
+    s = s.replace(/(^|[.!?\n]\s+|\s)([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)/g, function (m, lead, run) {
+      if (lead === '' || /[.!?\n]\s*$/.test(lead)) return lead + run;
+      return lead + '[product]';
+    });
+    (terms || []).forEach(function (term) {
+      var safe = String(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (safe) s = s.replace(new RegExp('\\b' + safe + '\\b', 'gi'), '[product]');
+    });
+    return s;
+  }
+
   function hashPitch(s) {
     var h = 0x811c9dc5;
     for (var i = 0; i < s.length; i++) {
@@ -127,7 +144,7 @@
   }
 
   function showResult(raw, fromUser) {
-    var pitch = cleanPitch(raw);
+    var pitch = cleanPitch(maskNames(raw, data.mask_terms));
     if (!pitch) return;
     current = translate(pitch);
     document.getElementById('t-pitch').textContent = '\u201c' + current.pitch + '\u201d';

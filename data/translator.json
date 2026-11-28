@@ -2,6 +2,7 @@
   "placeholder": true,
   "note": "TEMPORARY PLACEHOLDER COPY. Not approved. Real translations come later. Do not publish these lines as final.",
   "subscribe_url": "https://constructionbriefs.substack.com/subscribe?utm_source=jobsite-translator&utm_medium=tool&utm_campaign=cb-translator-dec26",
+  "mask_terms": ["Procore", "Autodesk", "Bluebeam", "PlanGrid", "Fieldwire", "Trimble", "Buildertrend", "OpenSpace"],
   "templates": [
     "PLACEHOLDER: The super hears \"{phrase}\" and asks which foreman taps that in the rain.",
     "PLACEHOLDER: On the jobsite, \"{phrase}\" means another login nobody asked for.",
