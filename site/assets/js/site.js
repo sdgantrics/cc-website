@@ -269,3 +269,147 @@ if (roleBar) {
     if (window.plausible) plausible('Deck Filter: ' + (role || 'All'));
   });
 }
+
+// ---------------------------------------------------------------------------
+// Field Read nominations. One host constant. The form posts JSON here.
+// Switch to https://votf.constructionconversations.com once that domain serves HTTPS.
+var NOMINATIONS_BASE = "https://voice-of-the-field-production.up.railway.app";
+
+function nominationsOverrideOk(url) {
+  try {
+    var u = new URL(url);
+    return (u.protocol === "http:" || u.protocol === "https:") &&
+      (u.hostname === "127.0.0.1" || u.hostname === "localhost");
+  } catch (e) {
+    return false;
+  }
+}
+
+// ?api= and window.CC_NOMINATIONS_API point tests at a local mock.
+// Anything else stays on NOMINATIONS_BASE, so a shared link cannot retarget the form.
+function nominationsEndpoint() {
+  var over = "";
+  try {
+    over = new URLSearchParams(window.location.search).get("api") || "";
+  } catch (e) {
+    over = "";
+  }
+  if (!over && typeof window.CC_NOMINATIONS_API === "string") over = window.CC_NOMINATIONS_API;
+  if (over && nominationsOverrideOk(over)) return over;
+  return NOMINATIONS_BASE + "/api/nominations";
+}
+
+function nominationErrorCode(status, data) {
+  if (data && typeof data.error === "string" && data.error) return data.error;
+  return String(status);
+}
+
+function nominationMessage(status) {
+  if (status === 413) return "That's too long.";
+  if (status === 422) return "That pitch didn't pass. Check it and try again.";
+  if (status === 429) return "Too many tonight. Try again later.";
+  return "Couldn't send that. Try again in a bit.";
+}
+
+function nominationTrack(name, opts) {
+  try {
+    if (opts) plausible(name, opts);
+    else plausible(name);
+  } catch (e) {}
+}
+
+var nomForm = document.getElementById("nominate");
+if (nomForm) {
+  var nomCopy = document.getElementById("nom-copy");
+  var nomCount = document.getElementById("nom-count");
+  var nomRole = document.getElementById("nom-role");
+  var nomWhere = document.getElementById("nom-where");
+  var nomFirst = document.getElementById("nom-first");
+  var nomCredit = document.getElementById("nom-credit");
+  var nomWebsite = document.getElementById("nom-website");
+  var nomError = document.getElementById("nom-error");
+  var nomButton = document.getElementById("nom-submit");
+  var nomThanks = document.getElementById("nom-thanks");
+  var nomLabel = nomButton.textContent;
+
+  function nomShowError(msg) {
+    nomError.textContent = msg;
+    nomError.hidden = false;
+  }
+
+  function nomClearError() {
+    nomError.textContent = "";
+    nomError.hidden = true;
+  }
+
+  function nomUpdateCount() {
+    nomCount.textContent = nomCopy.value.length + " / 1500";
+  }
+
+  nomCopy.addEventListener("input", nomUpdateCount);
+  nomUpdateCount();
+
+  nomForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (nomButton.disabled) return;
+    if (!nomCopy.value.trim()) {
+      nomShowError("Paste the pitch.");
+      return;
+    }
+    if (nomCopy.value.length > 1500) {
+      nomShowError("That's too long.");
+      return;
+    }
+    nomClearError();
+    nomButton.disabled = true;
+    nomButton.textContent = "Sending...";
+
+    var payload = {
+      copy: nomCopy.value,
+      role: nomRole.value,
+      where_seen: nomWhere.value,
+      first_name: nomFirst.value,
+      credit_opt_in: nomCredit.checked,
+      website: nomWebsite.value
+    };
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+
+    fetch(nominationsEndpoint(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        if (text) {
+          try { data = JSON.parse(text); } catch (err) { data = null; }
+        }
+        return { status: res.status, data: data };
+      });
+    }).then(function (out) {
+      if (out.status === 201 && out.data && out.data.ok === true) {
+        nominationTrack("Nomination Submit");
+        nomForm.hidden = true;
+        nomThanks.hidden = false;
+        var line = nomThanks.querySelector(".nom-thanks-line");
+        if (line) {
+          line.setAttribute("tabindex", "-1");
+          line.focus();
+        }
+        return;
+      }
+      nominationTrack("Nomination Error", { props: { error: nominationErrorCode(out.status, out.data) } });
+      nomShowError(nominationMessage(out.status));
+    }).catch(function (err) {
+      var code = (err && err.name === "AbortError") ? "timeout" : "network";
+      nominationTrack("Nomination Error", { props: { error: code } });
+      nomShowError("Couldn't send that. Try again in a bit.");
+    }).then(function () {
+      clearTimeout(timer);
+      nomButton.disabled = false;
+      nomButton.textContent = nomLabel;
+    });
+  });
+}

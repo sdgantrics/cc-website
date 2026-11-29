@@ -636,3 +636,77 @@ a.tx-time:hover { color: var(--crane-hover); }
   .search-filter-row label { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }
   .hit-play { display: inline-flex; }
 }
+
+/* ---------- field read nomination ---------- */
+.try-line { margin-top: 18px; }
+.nom-form, .nom-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  position: relative;
+}
+.nom-form[hidden], .nom-thanks[hidden], .nom-error[hidden] { display: none !important; }
+.nom-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+  margin-top: 14px;
+}
+.nom-hp + .nom-label { margin-top: 0; }
+.nom-form textarea,
+.nom-form input[type="text"] {
+  width: 100%;
+  background: var(--pitch);
+  border: 1px solid var(--steel);
+  color: var(--chalk);
+  font-family: var(--archivo);
+  font-size: 15px;
+  padding: 13px 16px;
+  outline: none;
+  border-radius: 0;
+}
+.nom-form textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
+.nom-form textarea::placeholder,
+.nom-form input::placeholder { color: var(--grey-3); }
+.nom-form textarea:focus,
+.nom-form input[type="text"]:focus { border-color: var(--crane); outline: none; }
+.nom-count { margin-top: -2px; }
+.nom-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.nom-check input { margin-top: 4px; accent-color: var(--crane); }
+.nom-error { color: var(--crane); font-size: 15px; line-height: 1.45; margin-top: 8px; }
+.nom-form button { margin-top: 8px; }
+.nom-form button:disabled { opacity: 0.55; cursor: default; }
+.nom-form button:disabled:hover { background: var(--crane); color: var(--pitch); }
+.nom-note { margin-top: 4px; }
+.nom-thanks { gap: 16px; }
+.nom-thanks-line { color: var(--chalk); font-size: 20px; font-weight: 700; margin: 0; }
+/* Off-screen honeypot. Not display:none, not type=hidden. Clipped so it cannot scroll the page. */
+.nom-hp {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
