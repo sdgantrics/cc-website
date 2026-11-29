@@ -14,7 +14,7 @@ Pages out:
   site/tools.html, site/assets/tools.csv
   site/lessons.html
   site/reviews.html
-  site/join.html, site/stories.html
+  site/join.html, site/stories.html, site/field-read.html
 Plus per-episode blocks injected into episode pages.
 """
 
@@ -69,6 +69,7 @@ FOOT_ITEMS = [
     ("Explore", [
         ("episodes.html?q=reviewed%20as%20noted", "Reviewed as Noted", ""),
         ("reviews.html", "Reviews", ""),
+        ("field-read.html", "Field Read", ""),
     ]),
     ("Work with us", [
         ("join.html#guest", "Be a Guest", ""),
@@ -980,3 +981,9 @@ def build_join(stories, tpl_dir: Path):
     sp = sp.replace("{{NEWSLETTER}}", newsletter_block(""))
     (SITE / "stories.html").write_text(apply_chrome(sp, ""))
     print(f"Wrote site/join.html + site/stories.html ({len(stories)} stories)")
+
+
+def build_field_read(tpl_dir: Path):
+    page = (tpl_dir / "field-read.html").read_text()
+    (SITE / "field-read.html").write_text(apply_chrome(page, ""))
+    print("Wrote site/field-read.html")
