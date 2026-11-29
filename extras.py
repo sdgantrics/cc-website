@@ -50,6 +50,7 @@ NAV_ITEMS = [
     ("episodes.html", "Episodes"),
     ("articles.html", "Articles"),
     ("tools.html", "Tools"),
+    ("field-read.html", "Field Read"),
     ("join.html", "Join In"),
 ]
 NAV_CTA = ("lessons.html", "The 50 Lessons")
