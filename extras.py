@@ -707,13 +707,9 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
         heard = bool(eps)
         cat_attr = esc("|".join(co.get("categories", [])))
         meta_bits = [b for b in (co.get("stage") if co.get("stage") not in ("", "Unknown") else "", co.get("hq", "")) if b]
-        ttw_badge = ""
-        if co.get("ttw"):
-            issue = f" · CB {esc(co['ttw_issue'])}" if co.get("ttw_issue") else ""
-            ttw_badge = f'<span class="tag">Tech to Watch{issue}</span>'
         site_link = f'<a href="{esc(co["website"])}" target="_blank" rel="noopener">{esc(co["website"].replace("https://", "").replace("http://", "").rstrip("/"))}</a>' if co.get("website") else ""
         csv_rows.append([co["name"], "; ".join(co.get("categories", [])), co.get("stage", ""), co.get("hq", ""),
-                        "yes" if heard else "", "yes" if co.get("ttw") else "", co.get("website", ""), co.get("oneliner", "")])
+                        "yes" if heard else "", co.get("website", ""), co.get("oneliner", "")])
         anchor = tool_anchor(co["name"], seen_anchors)
         if heard:
             n_proven += 1
@@ -722,7 +718,7 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
                 for m in mentions[:3])
             ep_links = " ".join(f'<a href="episodes/{e}.html">{esc(ep_label(e))}</a>' for e in eps)
             proven_rows.append(f'''      <article class="ep-card tool-card" id="tool-{anchor}" data-pagefind-title="{esc(co["name"])}" data-cat="{cat_attr}" data-name="{esc(co["name"].lower())}">
-        <div class="ep-meta"><span class="tag">{esc(co["categories"][0] if co.get("categories") else "Contech")}</span>{ttw_badge}<span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
+        <div class="ep-meta"><span class="tag">{esc(co["categories"][0] if co.get("categories") else "Contech")}</span><span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
         <h3 data-pagefind-weight="6">{esc(co["name"])}</h3>
         <p class="ep-desc" data-pagefind-weight="2">{esc(co.get("oneliner", ""))}</p>
         {f'<ul class="tool-ctx">{ctx}</ul>' if ctx else ""}
@@ -731,13 +727,13 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
         else:
             chips = "".join(f'<span class="pill">{esc(c)}</span>' for c in co.get("categories", []))
             radar_rows.append(f'''      <article class="radar-row" id="radar-{anchor}" data-pagefind-title="{esc(co["name"])}" data-cat="{cat_attr}" data-name="{esc(co["name"].lower())}">
-        <div class="radar-head"><h3 data-pagefind-weight="3">{esc(co["name"])}</h3>{ttw_badge}<span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
+        <div class="radar-head"><h3 data-pagefind-weight="3">{esc(co["name"])}</h3><span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
         <p data-pagefind-weight="1">{esc(co.get("oneliner", ""))}</p>
         <div class="radar-foot">{chips} {site_link}</div>
       </article>''')
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["Company", "Categories", "Stage", "HQ", "Heard on the show", "Tech to Watch", "Website", "What they do"])
+    w.writerow(["Company", "Categories", "Stage", "HQ", "Heard on the show", "Website", "What they do"])
     w.writerows(csv_rows)
     (SITE / "assets").mkdir(exist_ok=True)
     (SITE / "assets" / "tools.csv").write_text(buf.getvalue())
