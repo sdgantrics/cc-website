@@ -6,7 +6,6 @@ Data in:
   data/tools.json            tools mentioned on the show, from the Episode Insights DB
   data/lessons.json          the 50 most expensive lessons (newsletter hook)
   data/reviews.json          Apple Podcasts reviews cache (refreshed online)
-  data/upcoming.json         next guests for the Ask form
   stories/<slug>.md          listener-submitted field stories (moderated)
 
 Pages out:
