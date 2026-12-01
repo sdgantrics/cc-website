@@ -6,10 +6,12 @@ from the Podbean RSS feed.
 
 ## How it works
 
-- `templates/` — the two page templates (edit design/copy here)
+- `templates/` — 15 page templates (edit design/copy here)
 - `site/` — the deployable output (this folder is what gets hosted)
-- `build.py` — fetches the Podbean feed and regenerates `site/index.html`
-  and `site/episodes.html` (episode cards, counts, cover art)
+- `build.py` — fetches the Podbean feed and regenerates `site/` from those
+  templates: home, the episode list, one page per episode, sponsors, search,
+  and Start Here. `extras.py` adds articles, tools, lessons, reviews, join,
+  stories, and field-read in the same run.
 - `transcripts.py` — during that same build, downloads each episode's
   chapters and transcript (see Transcripts and chapters)
 - Episode slugs: `ep-054` when the title starts with a number. Unnumbered
@@ -28,8 +30,8 @@ from the Podbean RSS feed.
 | Tools database (`tools.html`, `assets/tools.csv`) | `data/tools.json` | regenerate from the Notion Episode Insights DB (Tools Mentioned + Mention Source); only Practitioner mentions are published |
 | The 50 lessons (`lessons.html`, `assets/cc-50-expensive-lessons.pdf`) | `data/lessons.json` | edit JSON, rebuild, re-print the PDF (headless Chrome on lessons.html) |
 | Reviews (`reviews.html`) | Apple RSS at build time, cached in `data/reviews.json` | add non-Apple reviews by hand to the cache with `"source": "LinkedIn"` |
-| Join In (`join.html`) | `data/upcoming.json` + form links in `templates/join.html` | paste Tally form URLs over the mailto placeholders |
-| From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story |
+| Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
+| From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
 
 Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). The newsletter block on every page is `extras.newsletter_block()`.
 
@@ -104,10 +106,10 @@ python3 -m http.server 8741 --directory site
 
 ## Deploying
 
-Any static host serves the `site/` folder as-is. Free options that support
-the custom domain constructionconversations.com: GitHub Pages, Cloudflare
-Pages, Netlify. A GitHub Action can run `build.py` on a daily schedule so
-new episodes appear without manual rebuilds.
+`.github/workflows/deploy.yml` builds `site/` and deploys it to GitHub Pages
+on every push to `main`, and daily at 11:00 UTC so a new episode shows up
+without a manual rebuild. `.github/workflows/ci.yml` runs the same
+`python3 build.py` and Pagefind step on pull requests.
 
 ## Brand
 
