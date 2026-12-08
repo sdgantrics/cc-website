@@ -568,6 +568,21 @@ def article_heading_ids(body: str) -> str:
     return re.sub(r"<(h[2-4])\b[^>]*", repl, body)
 
 
+def article_description(a, limit: int = 160) -> str:
+    """Subtitle when the file has one. Otherwise the opening text, so the
+    meta description is never blank. The visible lede stays the subtitle."""
+    sub = (a.get("subtitle") or "").strip()
+    if sub:
+        return sub
+    text = re.sub(r"<[^>]+>", "", a.get("body") or "")
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit + 1].rsplit(" ", 1)[0].rstrip(".,;:")
+    return cut + "..."
+
+
 def article_jsonld(a) -> str:
     d = {
         "@context": "https://schema.org", "@type": "Article",
@@ -575,9 +590,8 @@ def article_jsonld(a) -> str:
         "author": {"@type": "Person", "name": a.get("author", "")},
         "publisher": {"@type": "Organization", "name": "Construction Conversations"},
         "mainEntityOfPage": f"https://constructionconversations.com/articles/{a['slug']}.html",
+        "description": article_description(a),
     }
-    if a.get("subtitle"):
-        d["description"] = a["subtitle"]
     return json.dumps(d, indent=2)
 
 
@@ -611,6 +625,7 @@ def build_articles(arts, episodes, tpl_dir: Path):
         for k, v in {
             "{{TITLE}}": esc(a["title"]),
             "{{SUBTITLE}}": esc(a.get("subtitle", "")),
+            "{{META_DESC}}": esc(article_description(a)),
             "{{TYPE}}": esc(a.get("type", "Article")),
             "{{DATE}}": esc(fmt_date(a.get("date", "")).upper()),
             "{{AUTHOR}}": esc(a.get("author", "")),
