@@ -247,6 +247,15 @@ section.ep-page > h1.display {
   letter-spacing: normal;
   text-transform: none;
 }
+/* Article titles keep Anton. 48px fits in that condensed face, but if the
+   webfont has not loaded the fallback sans is wide enough for CONSTRUCTION
+   and MANUFACTURING to leave a 390px screen. Scale down only while 9vw is
+   under 48px (about 533px and below). No hyphenation. Desktop is unchanged. */
+@media (max-width: 600px) {
+  article.ep-page > h1.display {
+    font-size: clamp(28px, 9vw, 48px);
+  }
+}
 .ep-page .ep-body { color: var(--grey); font-size: 16px; line-height: 1.6; max-width: 720px; margin-bottom: 28px; }
 .ep-page audio { width: 100%; max-width: 720px; }
 .ep-page .ep-links { margin-top: 28px; }
