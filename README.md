@@ -27,13 +27,13 @@ from the Podbean RSS feed.
 | Start Here paths (`start.html`, `start/*`) | `paths.json` | edit JSON, rebuild |
 | Episode chapters, quotes, guest line, mentions | `data/chapters/<slug>.json` for quotes, mentions, the guest line, and any chapter list you write. Feed chapters and the full transcript fill in at build time. | edit the JSON to override chapters or add quotes; see Transcripts and chapters |
 | Articles (`articles.html`, `articles/*`) | `articles/<slug>.md` (front matter + HTML body) | add a file per Recap / Insider Take / Debrief |
-| Tools database (`tools.html`, `assets/tools.csv`) | `data/tools.json` | regenerate from the Notion Episode Insights DB (Tools Mentioned + Mention Source); only Practitioner mentions are published |
+| Tools database (`tools.html`, `assets/tools.csv`) | `data/radar.json` (the company list), `data/tools.json` (practitioner mentions matched onto those companies), `data/radar_exclude.json` (majors left off the page) | edit the JSON, rebuild. A company a guest used, or one the show covered, goes in "Proven on the show". The rest of the radar is one line each. Episode pages list Practitioner mentions only. |
 | The 50 lessons (`lessons.html`, `assets/cc-50-expensive-lessons.pdf`) | `data/lessons.json` | edit JSON, rebuild, re-print the PDF (headless Chrome on lessons.html) |
 | Reviews (`reviews.html`) | Apple RSS at build time, cached in `data/reviews.json` | add non-Apple reviews by hand to the cache with `"source": "LinkedIn"` |
 | Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
 | From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
 
-Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). The newsletter block on every page is `extras.newsletter_block()`.
+Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, and Field Read do not include it.
 
 ## Transcripts and chapters
 
@@ -125,8 +125,4 @@ claude.ai/code/artifact/8c9e82a2-3bd3-436c-99c6-223c47ea2df1):
 - Square corners everywhere; no gradients, glows, or shadows;
   never Construction Briefs orange #E85D2C
 
-Known gap: no real headshot of Stephen exists in the asset library — the
-brand kit's "Stephen Poppe - Headshot 2084px.jpg" and the logo package's
-"profile photo-01.jpg" both contain the badge, not a photo. His host card
-uses the badge avatar until a real photo is dropped into
-site/assets/img/stephen.jpg.
+The host card on the homepage uses `site/assets/img/stephen.jpg`.
