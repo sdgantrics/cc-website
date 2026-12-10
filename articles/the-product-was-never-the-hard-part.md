@@ -18,7 +18,7 @@ cover: https://substackcdn.com/image/fetch/$s_!c3ga!,f_auto,q_auto:good,fl_progr
 <hr>
 <p><strong>Brought to you by FieldProof</strong></p>
 <p>Everybody in construction is being told they need to use AI. Almost nobody is showing operators how to actually do it. FieldProof runs a live, hands-on AI boot camp built specifically for construction professionals, estimators, PMs, superintendents, and BIM teams. Hands-on, not theory. If you want to get ahead of this instead of behind it, start with a cohort.</p>
-<p><a href="https://bootcamp.fieldproof.io/">bootcamp.fieldproof.io</a></p>
+<p><a href="https://fieldproof.com">fieldproof.com</a></p>
 <hr>
 <p><strong>For the buyer, start with the workflow</strong></p>
 <p>That discipline cuts both ways, because the contractor on the other side of the table has homework too. Before a firm spends a dollar on technology, it should understand its own workflow completely. The first-principles questions sound almost too simple, things like “what am I actually trying to accomplish?” and “where in that workflow does it make sense to exchange human effort for technology?” Yet they pay off time and again. The best construction technology companies think the same way, which is why the strongest startups emphasize outcomes, not just tools. That outcome focus, and the empathy to sit alongside the contractor as a partner rather than a vendor, is what separates the companies that last.</p>
