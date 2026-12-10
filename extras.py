@@ -13,7 +13,7 @@ Pages out:
   site/tools.html, site/assets/tools.csv
   site/lessons.html
   site/reviews.html
-  site/join.html, site/stories.html, site/field-read.html
+  site/join.html, site/stories.html, site/field-read.html, site/field-memory.html
 Plus per-episode blocks injected into episode pages.
 """
 
@@ -998,3 +998,9 @@ def build_field_read(tpl_dir: Path):
     page = (tpl_dir / "field-read.html").read_text()
     (SITE / "field-read.html").write_text(apply_chrome(page, ""))
     print("Wrote site/field-read.html")
+
+
+def build_field_memory(tpl_dir: Path):
+    page = (tpl_dir / "field-memory.html").read_text()
+    (SITE / "field-memory.html").write_text(apply_chrome(page, ""))
+    print("Wrote site/field-memory.html")
