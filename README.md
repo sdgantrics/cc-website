@@ -6,12 +6,12 @@ from the Podbean RSS feed.
 
 ## How it works
 
-- `templates/` — 15 page templates (edit design/copy here)
+- `templates/` — 16 page templates (edit design/copy here)
 - `site/` — the deployable output (this folder is what gets hosted)
 - `build.py` — fetches the Podbean feed and regenerates `site/` from those
   templates: home, the episode list, one page per episode, sponsors, search,
   and Start Here. `extras.py` adds articles, tools, lessons, reviews, join,
-  stories, and field-read in the same run.
+  stories, field-read, and field-memory in the same run.
 - `transcripts.py` — during that same build, downloads each episode's
   chapters and transcript (see Transcripts and chapters)
 - Episode slugs: `ep-054` when the title starts with a number. Unnumbered
@@ -33,7 +33,7 @@ from the Podbean RSS feed.
 | Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
 | From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
 
-Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, and Field Read do not include it.
+Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. Field Memory (`field-memory.html`) is not linked from the nav, footer, or home page.
 
 ## Transcripts and chapters
 

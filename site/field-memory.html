@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Memory | Construction Conversations</title>
+<meta name="description" content="Your story is being lost. Don't let it. Field Memory is your personal jobsite journal and your lessons-learned library.">
+<link rel="icon" type="image/png" href="assets/img/cc-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400..900;1,400..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-N0Lt_7EKjp6V7qd20DBtb.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<style>
+  .fm-body { overflow-x: clip; }
+  .fm-body .page-head .stamp.orange { display: block; margin-bottom: 14px; }
+  .fm-body .page-head h1.display {
+    font-size: clamp(40px, 7vw, 80px);
+    max-width: 11em;
+    margin-bottom: 12px;
+    line-height: 0.96;
+  }
+  .fm-h-line { display: block; }
+  @media (max-width: 700px) {
+    .fm-body .page-head h1.display {
+      font-size: clamp(34px, 9.2vw, 48px);
+      line-height: 1.08;
+      max-width: none;
+    }
+    .fm-h-line { display: inline; }
+    .fm-h-line + .fm-h-line::before { content: " "; }
+  }
+  .fm-take {
+    margin: 4px 0 16px;
+    max-width: 16em;
+    font-family: var(--anton);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 0.95;
+    color: var(--crane);
+  }
+  .fm-body .page-head .lede { max-width: 40rem; }
+  .fm-cta { margin-top: 22px; }
+  .fm-body h2.display { margin-bottom: 16px; }
+  .fm-copy p, .fm-lead {
+    margin: 0 0 14px;
+    max-width: none;
+    color: var(--grey);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .fm-statement {
+    margin: 18px 0 0;
+    padding: 16px 18px;
+    max-width: none;
+    border-left: 4px solid var(--crane);
+    color: var(--chalk);
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .fm-statement + p { margin-top: 18px; }
+  .fm-ex {
+    min-width: 0;
+    border: 1px solid var(--border);
+    padding: 16px;
+    background: var(--pitch);
+    container-type: inline-size;
+  }
+  .fm-ex > .tag { margin-bottom: 12px; }
+  .fm-ex h3 {
+    margin: 10px 0 8px;
+    font-family: var(--anton);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+    color: var(--chalk);
+  }
+  .fm-note { margin: 0 0 14px; color: var(--grey-2); font-size: 15px; line-height: 1.45; }
+  .fm-label {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-thin { margin: 0; color: var(--chalk); font-weight: 700; font-size: 18px; line-height: 1.3; }
+  .fm-compare { display: grid; gap: 16px; }
+  @container (min-width: 460px) {
+    .fm-compare { grid-template-columns: 1fr 1fr; gap: 18px; }
+  }
+  .fm-happened { list-style: none; margin: 0; padding: 0; }
+  .fm-happened li {
+    margin: 0 0 8px;
+    padding-left: 10px;
+    border-left: 3px solid var(--steel);
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .fm-happened li:last-child { margin-bottom: 0; }
+
+  .fm-browser {
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--steel);
+    border-radius: 0;
+    background: var(--hairline);
+    color: var(--chalk);
+    container-type: inline-size;
+  }
+  .fm-chrome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 10px;
+    background: var(--pitch);
+    border-bottom: 1px solid var(--border);
+  }
+  .fm-dots { display: inline-flex; gap: 5px; flex: none; }
+  .fm-dots span { width: 8px; height: 8px; background: var(--steel); }
+  .fm-dots span:nth-child(2) { background: var(--grey-3); }
+  .fm-dots span:nth-child(3) { background: var(--crane); }
+  .fm-url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--hairline);
+    color: var(--grey-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .fm-ui { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+  .fm-ui-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .fm-kicker {
+    margin: 0 0 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-browser h3 {
+    margin: 0;
+    font-family: var(--anton);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: 22px;
+    line-height: 0.94;
+    color: var(--chalk);
+  }
+  .fm-date {
+    margin: 0;
+    flex: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-ui-card {
+    background: var(--pitch);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 12px 14px;
+  }
+  .fm-ui-label {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-story { margin: 0; font-size: 15px; line-height: 1.45; color: var(--grey); }
+  .fm-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @container (max-width: 460px) {
+    .fm-metrics { grid-template-columns: 1fr; }
+  }
+  .fm-metric-val {
+    margin: 0;
+    font-family: var(--anton);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--chalk);
+    overflow-wrap: break-word;
+  }
+  .fm-stat-name { margin: 0 0 4px; font-weight: 600; color: var(--chalk); }
+  .fm-stat-num {
+    margin: 0;
+    font-family: var(--anton);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--chalk);
+  }
+  .fm-stat-sub {
+    margin: 6px 0 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fm-browser a {
+    color: var(--crane);
+    border-bottom: none;
+    text-decoration: none;
+  }
+  .fm-browser a:hover { color: var(--crane-hover); border-bottom: none; }
+  .fm-tags a {
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--steel);
+    border-radius: 0;
+    background: var(--pitch);
+    color: var(--chalk);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+  }
+  .fm-tags a:hover { border-color: var(--crane); color: var(--crane); }
+  .fm-timeline { list-style: none; margin: 4px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--steel); }
+  .fm-timeline li { position: relative; margin: 0; padding: 0 0 12px 12px; color: var(--grey); font-size: 14px; line-height: 1.35; }
+  .fm-timeline li:last-child { padding-bottom: 0; }
+  .fm-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 4px;
+    width: 7px;
+    height: 7px;
+    background: var(--crane);
+  }
+  .fm-sub {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-navy {
+    background: var(--pitch);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--crane);
+    border-radius: 0;
+    padding: 14px;
+    color: var(--chalk);
+  }
+  .fm-navy .fm-ui-label { color: var(--crane); }
+  .fm-lesson { margin: 0; font-size: 15px; line-height: 1.4; color: var(--grey); }
+  .fm-browser a.fm-pill {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 0;
+    border-bottom: none;
+    background: var(--crane);
+    color: var(--pitch);
+    font-family: var(--archivo);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .fm-browser a.fm-pill:hover { background: var(--crane-hover); color: var(--pitch); border-bottom: none; }
+
+  .fm-walk { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 36px; }
+  .fm-step { display: grid; gap: 16px; min-width: 0; align-items: start; }
+  .fm-step-num {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--crane);
+  }
+  .fm-step h3 {
+    margin: 0 0 8px;
+    font-family: var(--anton);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 0.94;
+    color: var(--chalk);
+  }
+  .fm-step > div > p:not(.fm-step-num) { margin: 0; color: var(--grey); font-size: 16px; line-height: 1.55; }
+  .fm-tabs.is-on [role="tabpanel"] { display: none; }
+  .fm-tabs.is-on [role="tabpanel"].is-on { display: block; }
+  .fm-phone {
+    width: min(100%, 340px);
+    background: var(--hairline);
+    color: var(--chalk);
+    border: 8px solid var(--steel);
+    border-radius: 0;
+    padding: 10px 12px 16px;
+  }
+  .fm-phone-speaker {
+    width: 64px;
+    height: 8px;
+    margin: 2px auto 14px;
+    background: var(--grey-3);
+    border-radius: 0;
+  }
+  .fm-thread { display: flex; flex-direction: column; gap: 10px; }
+  .fm-bubble { max-width: 88%; padding: 10px 12px; border-radius: 0; }
+  .fm-bubble p { margin: 0; font-size: 14px; line-height: 1.4; color: inherit; }
+  .fm-them { align-self: flex-start; background: var(--pitch); border: 1px solid var(--border); color: var(--chalk); }
+  .fm-you { align-self: flex-end; background: var(--crane); color: var(--pitch); }
+  .fm-who {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .fm-them .fm-who { color: var(--grey-2); }
+  .fm-you .fm-who { color: var(--pitch); }
+  .fm-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 0 0 8px; }
+  .fm-chip, .fm-search { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 140px; max-width: 100%; }
+  .fm-search { flex: 1 1 180px; }
+  .fm-chip span, .fm-search span {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-chip select, .fm-search input {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--steel);
+    border-radius: 0;
+    background: var(--pitch);
+    color: var(--chalk);
+    font-family: var(--archivo);
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .fm-chip select:focus, .fm-search input:focus { border-color: var(--crane); outline: 2px solid var(--crane); outline-offset: 2px; }
+  .fm-clear { align-self: flex-end; }
+  .fm-empty { margin: 12px 0 0; color: var(--grey); }
+  .fm-csi {
+    display: block;
+    margin: 4px 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crane);
+  }
+  .fm-entry-line { display: block; }
+  .fm-tablist { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .fm-tablist [role="tab"] {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--steel);
+    border-radius: 0;
+    background: transparent;
+    color: var(--grey);
+    font-family: var(--archivo);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .fm-tablist [role="tab"][aria-selected="true"] {
+    background: var(--crane);
+    border-color: var(--crane);
+    color: var(--pitch);
+  }
+  .fm-tablist [role="tab"]:focus-visible { outline: 2px solid var(--crane); outline-offset: 2px; }
+  .fm-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+  .fm-tile { min-width: 0; border: 1px solid var(--border); padding: 12px; }
+  .fm-tile .fm-ui-label { color: var(--grey-2); }
+  .fm-tile-val {
+    margin: 0;
+    font-family: var(--anton);
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1;
+    color: var(--chalk);
+    overflow-wrap: anywhere;
+  }
+  .fm-tile-sub { margin: 6px 0 0; color: var(--grey); font-size: 14px; line-height: 1.35; }
+  .fm-tile-soon { border-style: dashed; }
+  .fm-tile-soon .fm-ui-label, .fm-tile-soon .fm-tile-sub { color: var(--grey-2); }
+  .fm-tracker { margin: 6px 0 22px; max-width: none; }
+  .fm-tracker-label { margin: 0 0 10px; color: var(--grey); font-size: 16px; line-height: 1.45; }
+  .fm-tracker-track { position: relative; height: 10px; background: var(--steel); }
+  .fm-tracker-fill { display: block; height: 100%; width: 0; background: var(--crane); }
+  .fm-tracker-marks { position: relative; height: 10px; margin-top: 6px; }
+  .fm-mark { position: absolute; top: 0; width: 2px; height: 8px; background: var(--grey-3); }
+  .fm-mark-end { transform: translateX(-2px); }
+  .fm-chart { display: flex; align-items: stretch; gap: 6px; height: 180px; min-width: 0; }
+  .fm-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+  .fm-val, .fm-yr { font-family: var(--mono); font-size: 11px; line-height: 1.2; color: var(--chalk); }
+  .fm-track {
+    flex: 1;
+    width: 72%;
+    display: flex;
+    align-items: flex-end;
+    margin: 6px 0;
+    border-bottom: 2px solid var(--steel);
+  }
+  .fm-grow { display: block; width: 100%; background: var(--chalk); }
+  .fm-grow.peak { background: var(--crane); }
+  .g19 { height: 19%; } .g31 { height: 31%; } .g44 { height: 44%; }
+  .g56 { height: 56%; } .g75 { height: 75%; } .g100 { height: 100%; }
+  .fm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--grey-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .fm-resume { list-style: none; margin: 0; padding: 0; }
+  .fm-resume li { margin: 0 0 12px; padding: 12px 0 0; border-top: 4px solid var(--crane); }
+  .fm-resume li:last-child { margin-bottom: 0; }
+  .fm-resume-job { display: block; margin-bottom: 6px; color: var(--chalk); font-weight: 700; line-height: 1.35; }
+  .fm-resume-did { display: block; color: var(--grey); font-size: 15px; line-height: 1.45; }
+  .fm-jobline {
+    margin: 0 0 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--crane);
+  }
+  .fm-lesson-copy p { margin: 0 0 12px; color: var(--grey); font-size: 15px; line-height: 1.5; }
+  .fm-lesson-copy p:last-child { margin-bottom: 0; }
+  .fm-shelf { margin-top: 18px; min-width: 0; }
+  .fm-shelf h4 {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crane);
+  }
+  .fm-entries { list-style: none; margin: 0; padding: 0; }
+  .fm-entries li {
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .fm-job { color: var(--chalk); font-weight: 700; }
+  .fm-shelf summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .fm-sum { flex: 1; min-width: 0; }
+  .fm-shelf summary::-webkit-details-marker { display: none; }
+  .fm-shelf summary::after {
+    content: "Open";
+    flex: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--crane);
+  }
+  .fm-shelf details[open] summary::after { content: "Close"; }
+  .fm-opened { margin-top: 10px; padding: 12px 14px; border-left: 3px solid var(--crane); }
+  .fm-opened p { margin: 0 0 10px; color: var(--grey); }
+  .fm-opened p:last-child { margin-bottom: 0; }
+  .fm-deck { display: grid; gap: 14px; }
+  .fm-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    padding: 8%;
+    overflow: hidden;
+  }
+  .fm-slide h4 {
+    margin: 0 0 8px;
+    font-family: var(--anton);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 0.95;
+  }
+  .fm-slide p { margin: 0; font-size: clamp(13px, 2vw, 16px); line-height: 1.35; }
+  .fm-slide .fm-kicker { font-size: 11px; letter-spacing: 0.12em; }
+  .fm-slide.dark { background: var(--pitch); border: 1px solid var(--border); color: var(--chalk); }
+  .fm-slide.dark h4, .fm-slide.dark p { color: var(--chalk); }
+  .fm-slide.dark .fm-kicker { color: var(--crane); }
+  .fm-slide.light { background: var(--chalk); color: var(--pitch); }
+  .fm-slide.light h4, .fm-slide.light p { color: var(--pitch); }
+  .fm-slide.light .fm-kicker { color: var(--steel); }
+  .fm-ask-label {
+    margin: 14px 0 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  .fm-ask { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--border); color: var(--chalk); font-weight: 600; }
+  .fm-file {
+    margin: 0;
+    padding: 14px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    background: var(--hairline);
+    border: 1px solid var(--border);
+    color: var(--grey);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .fm-file .fn { color: var(--crane); font-weight: 500; }
+  .fm-signup .wrap { display: grid; gap: 22px; }
+  .fm-credit {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-2);
+  }
+  #signup-form { position: relative; max-width: 36rem; }
+  .fm-field { margin: 0 0 16px; }
+  .fm-field label, .fm-check { color: var(--chalk); font-weight: 700; font-size: 15px; }
+  .fm-req, .fm-opt {
+    margin-left: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: 2px;
+  }
+  .fm-req { padding: 2px 6px; background: var(--crane); color: var(--pitch); }
+  .fm-opt { color: var(--grey-2); }
+  #signup-form input[type="text"],
+  #signup-form input[type="email"],
+  #signup-form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    min-height: 48px;
+    border: 1px solid var(--steel);
+    border-radius: 0;
+    background: var(--pitch);
+    color: var(--chalk);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #signup-form textarea { min-height: 96px; resize: vertical; }
+  #signup-form input:focus,
+  #signup-form textarea:focus { border-color: var(--crane); outline: 2px solid var(--crane); outline-offset: 2px; }
+  .fm-check { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px; cursor: pointer; }
+  .fm-check input { width: 22px; height: 22px; min-width: 22px; margin-top: 1px; accent-color: var(--crane); }
+  .fm-check span { line-height: 1.4; }
+  .trap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .fm-problem { margin: 0 0 12px; color: var(--crane); font-weight: 700; }
+  #signup-form button { display: block; width: 100%; text-align: center; border-radius: 0; }
+  #signup-form button:disabled { opacity: 0.55; cursor: default; }
+  #signup-form button:disabled:hover { background: var(--crane); color: var(--pitch); }
+  .fm-thanks {
+    margin: 0;
+    max-width: none;
+    padding: 16px 18px;
+    border-left: 4px solid var(--crane);
+    color: var(--chalk);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .fm-thanks:focus { outline: 2px solid var(--crane); outline-offset: 4px; }
+  @media (max-width: 420px) {
+    .fm-val, .fm-yr { font-size: 10px; }
+    .fm-chart { height: 160px; }
+  }
+  @container (min-width: 520px) {
+    .fm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fm-deck { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 800px) {
+    .fm-step { grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr); column-gap: 36px; }
+    .fm-chart { height: 200px; }
+  }
+</style>
+</head>
+<body class="fm-body" data-pagefind-ignore>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="index.html"><img src="assets/img/cc-logo.png" alt="Construction Conversations" width="701" height="800"></a>
+    <div class="nav-cluster"><ul class="nav-links">
+      <li><a href="start.html">Start Here</a></li>
+      <li><a href="episodes.html">Episodes</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="field-read.html">Field Read</a></li>
+      <li><a href="join.html">Join In</a></li>
+      <li><a class="nav-cta" href="lessons.html" data-event="Nav: Lessons">The 50 Lessons</a></li>
+    </ul><a class="nav-search" href="search.html" aria-label="Search the archive" data-event="Nav: Search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.2 15.2 L20 20" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a><button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button></div>
+  </div>
+</header>
+
+<section class="page-head studs">
+  <div class="wrap">
+    <p class="stamp orange">Field Memory</p>
+    <h1 class="display"><span class="fm-h-line">Your story is being lost.</span><span class="fm-h-line">Don't let it.</span></h1>
+    <p class="fm-take">Take control of your digital timeline.</p>
+    <p class="lede">Field Memory is your personal jobsite journal, a daily report you keep for yourself, and your personal lessons-learned library.</p>
+    <p class="fm-cta"><a class="btn btn-primary" href="#try">Join the waitlist</a></p>
+  </div>
+</section>
+
+<main>
+  <section class="block" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="split">
+        <div class="fm-copy">
+          <h2 class="display" id="why-title">Why it gets lost</h2>
+          <p>Jobs move so fast that you often can't say much about a project beyond the name and one or two highlights.</p>
+        </div>
+        <article class="fm-ex">
+          <p class="tag">Example</p>
+          <div class="fm-compare">
+            <div>
+              <p class="fm-label">What is left</p>
+              <p class="fm-thin">County hospital, 2021.</p>
+            </div>
+            <div>
+              <p class="fm-label">What happened</p>
+              <ul class="fm-happened">
+                <li>The crane swap mid-job.</li>
+                <li>The phasing call that kept the ER open.</li>
+                <li>The inspection you saved the week before turnover.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="fm-copy">
+        <h2 class="display" id="what-title">What it is</h2>
+        <p>You write the day down while you still remember it. The journal is that daily report. The library is the shelf you open when the next job looks like this one.</p>
+        <p class="fm-statement">Private by default. Your record stays yours. Nothing is shared unless you say so.</p>
+        <p>A weekly check-in, by text or on the web, captures your best stories and the metrics you track. Over time it builds your record and your timeline.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="display" id="how-title">How it works</h2>
+      <p class="fm-lead">Four moves, from the check-in to what you can pull out years later. The screens are examples. The jobs are made up, and so are the figures.</p>
+
+      <ol class="fm-walk">
+        <li class="fm-step">
+          <div>
+            <p class="fm-step-num">01</p>
+            <h3>Check in</h3>
+            <p>A question each week, by text or on the web, draws out the call you made and what you gave up to make it.</p>
+          </div>
+          <article class="fm-ex">
+            <p class="tag">Example</p>
+            <div class="fm-phone">
+              <div class="fm-phone-speaker" aria-hidden="true"></div>
+              <div class="fm-thread">
+                <div class="fm-bubble fm-them">
+                  <span class="fm-who">Field Memory</span>
+                  <p>What was the hardest call you made on the job this week?</p>
+                </div>
+                <div class="fm-bubble fm-you">
+                  <span class="fm-who">You</span>
+                  <p>Swapped the tower crane for a mobile so the ambulance loop stayed open.</p>
+                </div>
+                <div class="fm-bubble fm-them">
+                  <span class="fm-who">Field Memory</span>
+                  <p>What did you give up to make that call?</p>
+                </div>
+                <div class="fm-bubble fm-you">
+                  <span class="fm-who">You</span>
+                  <p>Gave up the tower's reach on the north face so the ER drive stayed clear.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="fm-step">
+          <div>
+            <p class="fm-step-num">02</p>
+            <h3>It builds your record</h3>
+            <p>The check-in becomes a journal entry: the story, the metrics, and the timeline.</p>
+          </div>
+          <article class="fm-ex">
+            <p class="tag">Example</p>
+            <div class="fm-browser">
+              <div class="fm-chrome">
+                <span class="fm-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="fm-url">journal / county-hospital / 2021-03-18</span>
+              </div>
+              <div class="fm-ui">
+                <div class="fm-ui-top">
+                  <div>
+                    <p class="fm-kicker">Journal entry</p>
+                    <h3>County hospital</h3>
+                  </div>
+                  <p class="fm-date">Mar 18, 2021</p>
+                </div>
+                <section class="fm-ui-card">
+                  <p class="fm-ui-label">This week's check-in</p>
+                  <p class="fm-story">Swapped the tower crane for a mobile so the ambulance loop stayed open. Gave up the tower's reach on the north face so the ER drive stayed clear.</p>
+                </section>
+                <div class="fm-metrics">
+                  <div class="fm-ui-card fm-metric">
+                    <p class="fm-ui-label">Crew on site</p>
+                    <p class="fm-metric-val">64</p>
+                  </div>
+                  <div class="fm-ui-card fm-metric">
+                    <p class="fm-ui-label">Milestone</p>
+                    <p class="fm-metric-val">Crane swap</p>
+                  </div>
+                </div>
+                <section class="fm-ui-card">
+                  <p class="fm-ui-label">Stat card</p>
+                  <p class="fm-stat-name">Square feet turned over</p>
+                  <p class="fm-stat-num">120K</p>
+                  <p class="fm-stat-sub">2021, County hospital</p>
+                </section>
+                <div class="fm-tags">
+                  <a href="#shelf-occupied">Working next to an occupied building</a>
+                </div>
+                <section class="fm-ui-card">
+                  <p class="fm-ui-label">Timeline</p>
+                  <ol class="fm-timeline">
+                    <li><span class="fm-sub">Milestone</span> Crane off the ambulance loop</li>
+                    <li><span class="fm-sub">Note</span> Mobile crane in the north laydown</li>
+                    <li><span class="fm-sub">Person</span> You, on the ER walk that morning</li>
+                  </ol>
+                </section>
+                <div class="fm-navy">
+                  <p class="fm-ui-label">Lesson</p>
+                  <p class="fm-lesson">Keep the ER drive clear, even when the tower crane has to move.</p>
+                  <a class="fm-pill" href="#library">Open in the library</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="fm-step">
+          <div>
+            <p class="fm-step-num">03</p>
+            <h3>It files the lesson</h3>
+            <p>The lesson lands on a shelf, next to the other jobs that taught the same thing.</p>
+          </div>
+          <article class="fm-ex" id="library">
+            <p class="tag">Example</p>
+            <h3>Lessons-learned library</h3>
+            <p class="fm-note">Topics sit on shelves. Each shelf holds short entries from the jobs in the record.</p>
+            <div class="fm-filters">
+              <label class="fm-chip"><span>Project</span>
+                <select id="filter-project" data-facet="project">
+                  <option value="">All</option>
+                  <option value="county-hospital">County hospital</option>
+                  <option value="michigan-data-center">Michigan data center</option>
+                  <option value="maple-grade-school">Maple grade school</option>
+                </select>
+              </label>
+              <label class="fm-chip"><span>CSI division</span>
+                <select id="filter-csi" data-facet="csi">
+                  <option value="">All</option>
+                  <option value="01">01 General Requirements</option>
+                  <option value="23">23 HVAC</option>
+                  <option value="26">26 Electrical</option>
+                </select>
+              </label>
+              <label class="fm-chip"><span>Date</span>
+                <select id="filter-date" data-facet="date">
+                  <option value="">All</option>
+                  <option value="2016">2016</option>
+                  <option value="2021">2021</option>
+                  <option value="2023">2023</option>
+                </select>
+              </label>
+              <label class="fm-chip"><span>Project type</span>
+                <select id="filter-type" data-facet="type">
+                  <option value="">All</option>
+                  <option value="hospital">Hospital</option>
+                  <option value="data-center">Data center</option>
+                  <option value="school">School</option>
+                </select>
+              </label>
+              <label class="fm-chip"><span>Phase</span>
+                <select id="filter-phase" data-facet="phase">
+                  <option value="">All</option>
+                  <option value="construction">Construction</option>
+                  <option value="turnover">Turnover</option>
+                </select>
+              </label>
+              <label class="fm-chip"><span>Tag</span>
+                <select id="filter-tag" data-facet="tag">
+                  <option value="">All</option>
+                  <option value="long-lead">Late long-lead gear</option>
+                  <option value="occupied">Working next to an occupied building</option>
+                  <option value="school-phase">Phasing a school around classes</option>
+                </select>
+              </label>
+              <label class="fm-search"><span>Search</span>
+                <input id="library-search" type="search" autocomplete="off" placeholder="Search entries">
+              </label>
+              <button type="button" class="btn btn-ghost fm-clear" id="library-clear">Clear</button>
+            </div>
+            <p class="fm-empty" id="library-empty" hidden>No entries match</p>
+
+            <div class="fm-shelf" id="shelf-gear">
+              <h4>Late long-lead gear</h4>
+              <ul class="fm-entries">
+                <li class="fm-entry" data-project="michigan-data-center" data-csi="26" data-date="2023" data-type="data-center" data-phase="turnover" data-tag="long-lead">
+                  <details>
+                    <summary><span class="fm-sum"><span class="fm-job">Michigan data center, 2023.</span><span class="fm-csi">26 Electrical</span><span class="fm-entry-line">The switchgear showed up 10 weeks late.</span></span></summary>
+                    <div class="fm-opened">
+                      <p>The switchgear for the Michigan data center showed up 10 weeks late. Both halls were dried in. The gear that was supposed to energize them was still on a truck.</p>
+                      <p><a href="#panel-story">Read the full story in Project story.</a></p>
+                    </div>
+                  </details>
+                </li>
+                <li class="fm-entry" data-project="county-hospital" data-csi="23" data-date="2021" data-type="hospital" data-phase="turnover" data-tag="long-lead">
+                  <span class="fm-job">County hospital, 2021.</span>
+                  <span class="fm-csi">23 HVAC</span>
+                  <span class="fm-entry-line">The operating-suite air handlers showed up late, and turnover moved around them.</span>
+                </li>
+                <li class="fm-entry" data-project="maple-grade-school" data-csi="26" data-date="2016" data-type="school" data-phase="construction" data-tag="long-lead">
+                  <span class="fm-job">Maple grade school, 2016.</span>
+                  <span class="fm-csi">26 Electrical</span>
+                  <span class="fm-entry-line">The gym switchboard was still on a truck when the wing dried in.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="fm-shelf" id="shelf-occupied">
+              <h4>Working next to an occupied building</h4>
+              <ul class="fm-entries">
+                <li class="fm-entry" data-project="county-hospital" data-csi="01" data-date="2021" data-type="hospital" data-phase="construction" data-tag="occupied">
+                  <span class="fm-job">County hospital, 2021.</span>
+                  <span class="fm-csi">01 General Requirements</span>
+                  <span class="fm-entry-line">Swapped the tower crane for a mobile so the ambulance loop stayed open.</span>
+                </li>
+                <li class="fm-entry" data-project="maple-grade-school" data-csi="01" data-date="2016" data-type="school" data-phase="construction" data-tag="occupied">
+                  <span class="fm-job">Maple grade school, 2016.</span>
+                  <span class="fm-csi">01 General Requirements</span>
+                  <span class="fm-entry-line">Built the addition against a school that stayed open.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="fm-shelf" id="shelf-school">
+              <h4>Phasing a school around classes</h4>
+              <ul class="fm-entries">
+                <li class="fm-entry" data-project="maple-grade-school" data-csi="01" data-date="2016" data-type="school" data-phase="construction" data-tag="school-phase">
+                  <span class="fm-job">Maple grade school, 2016.</span>
+                  <span class="fm-csi">01 General Requirements</span>
+                  <span class="fm-entry-line">Phased the addition so class stayed in session.</span>
+                </li>
+                <li class="fm-entry" data-project="maple-grade-school" data-csi="01" data-date="2016" data-type="school" data-phase="turnover" data-tag="school-phase">
+                  <span class="fm-job">Maple grade school, 2016.</span>
+                  <span class="fm-csi">01 General Requirements</span>
+                  <span class="fm-entry-line">Turned the gym over for the fall term.</span>
+                </li>
+                <li class="fm-entry" data-project="maple-grade-school" data-csi="01" data-date="2016" data-type="school" data-phase="construction" data-tag="school-phase">
+                  <span class="fm-job">Maple grade school, 2016.</span>
+                  <span class="fm-csi">01 General Requirements</span>
+                  <span class="fm-entry-line">Kept the lunch period in the old wing while the new gym was closed.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+        <li class="fm-step">
+          <div>
+            <p class="fm-step-num">04</p>
+            <h3>You pull it out</h3>
+            <p>A stat card, a resume, slides, the project story, and a playbook file, from the same record.</p>
+          </div>
+          <article class="fm-ex">
+            <p class="tag">Example</p>
+            <div class="fm-tabs" id="outputs">
+              <div class="fm-tablist" role="tablist" aria-label="What you pull out">
+                <button type="button" role="tab" id="tab-stat" aria-controls="panel-stat" aria-selected="false" tabindex="0">Stat card</button>
+                <button type="button" role="tab" id="tab-resume" aria-controls="panel-resume" aria-selected="false" tabindex="-1">Resume</button>
+                <button type="button" role="tab" id="tab-slides" aria-controls="panel-slides" aria-selected="false" tabindex="-1">Slides</button>
+                <button type="button" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="false" tabindex="-1">Project story</button>
+                <button type="button" role="tab" id="tab-playbook" aria-controls="panel-playbook" aria-selected="false" tabindex="-1">Playbook file</button>
+              </div>
+
+              <div role="tabpanel" id="panel-stat" aria-labelledby="tab-stat">
+                <h3>Stat card</h3>
+                <p class="fm-note">Example figures, not a real record.</p>
+                <div class="fm-tiles">
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">Project value delivered</p>
+                    <p class="fm-tile-val">$1B delivered</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">Square feet turned over</p>
+                    <p class="fm-tile-val">120K</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">Cubic yards of concrete placed</p>
+                    <p class="fm-tile-val">25K</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">OAC meetings run</p>
+                    <p class="fm-tile-val">120</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">RFIs closed</p>
+                    <p class="fm-tile-val">400</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">Safe work hours</p>
+                    <p class="fm-tile-val">800K</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">Peak crew on site</p>
+                    <p class="fm-tile-val">150</p>
+                  </div>
+                  <div class="fm-tile">
+                    <p class="fm-ui-label">Projects turned over on schedule</p>
+                    <p class="fm-tile-val">6</p>
+                  </div>
+                  <div class="fm-tile fm-tile-soon">
+                    <p class="fm-ui-label">Build your own tile</p>
+                    <p class="fm-tile-sub">coming later</p>
+                  </div>
+                </div>
+                <div class="fm-chart" aria-hidden="true">
+                  <div class="fm-col">
+                    <span class="fm-val">50K</span>
+                    <div class="fm-track"><span class="fm-grow g31"></span></div>
+                    <span class="fm-yr">2016</span>
+                  </div>
+                  <div class="fm-col">
+                    <span class="fm-val">30K</span>
+                    <div class="fm-track"><span class="fm-grow g19"></span></div>
+                    <span class="fm-yr">2018</span>
+                  </div>
+                  <div class="fm-col">
+                    <span class="fm-val">70K</span>
+                    <div class="fm-track"><span class="fm-grow g44"></span></div>
+                    <span class="fm-yr">2020</span>
+                  </div>
+                  <div class="fm-col">
+                    <span class="fm-val">120K</span>
+                    <div class="fm-track"><span class="fm-grow g75"></span></div>
+                    <span class="fm-yr">2021</span>
+                  </div>
+                  <div class="fm-col">
+                    <span class="fm-val">160K</span>
+                    <div class="fm-track"><span class="fm-grow g100 peak"></span></div>
+                    <span class="fm-yr">2023</span>
+                  </div>
+                  <div class="fm-col">
+                    <span class="fm-val">90K</span>
+                    <div class="fm-track"><span class="fm-grow g56"></span></div>
+                    <span class="fm-yr">2024</span>
+                  </div>
+                </div>
+                <ul class="fm-legend">
+                  <li>2016, Maple grade school</li>
+                  <li>2021, County hospital</li>
+                  <li>2023, Michigan data center</li>
+                </ul>
+              </div>
+
+              <div role="tabpanel" id="panel-resume" aria-labelledby="tab-resume">
+                <h3>Resume</h3>
+                <p class="fm-note">A section built from the projects in the record.</p>
+                <ul class="fm-resume">
+                  <li>
+                    <span class="fm-resume-job">County hospital, 2021. 180,000 sq ft patient tower, 6 floors, 2 operating suites, built next to an occupied ER. 26 months.</span>
+                    <span class="fm-resume-did">Managed the mechanical and electrical contracts and the turnover schedule.</span>
+                  </li>
+                  <li>
+                    <span class="fm-resume-job">Michigan data center, 2023. 240,000 sq ft, 2 data halls, an on-site substation, built on a greenfield pad. 22 months.</span>
+                    <span class="fm-resume-did">Ran the electrical rooms and resequenced turnover when the switchgear slipped 10 weeks.</span>
+                  </li>
+                  <li>
+                    <span class="fm-resume-job">Maple grade school, 2016. 80,000 sq ft addition, a gym and a classroom wing, built against an occupied school. 14 months.</span>
+                    <span class="fm-resume-did">Phased the addition so class stayed in session, and turned the gym over for the fall term.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div role="tabpanel" id="panel-slides" aria-labelledby="tab-slides">
+                <h3>Slides</h3>
+                <p class="fm-note">Two slides on the county hospital, pulled from the same record.</p>
+                <div class="fm-deck">
+                  <div class="fm-slide dark">
+                    <p class="fm-kicker">2021</p>
+                    <h4>County hospital</h4>
+                    <p>Patient tower beside a live ER.</p>
+                  </div>
+                  <div class="fm-slide light">
+                    <p class="fm-kicker">What I would repeat</p>
+                    <h4>Mock one floor first</h4>
+                    <p>Walk the owner through one floor before you build the rest of the tower.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="panel-story" aria-labelledby="tab-story">
+                <h3>Project story</h3>
+                <p class="fm-jobline">Michigan data center, 2023</p>
+                <div class="fm-lesson-copy">
+                  <p>The switchgear for the Michigan data center showed up 10 weeks late. Both halls were dried in. The gear that was supposed to energize them was still on a truck.</p>
+                  <p>I weighed three options. Wait and miss turnover. Rent a generator farm and live with the fuel. Or pull temporary power from the utility yard and commission hall two first, because its feed was shorter.</p>
+                  <p>We took temporary power. That meant extra gear, a second inspection, and a night crew to land the feeds. The risk was failing that inspection the week of turnover, or cutting the hall over twice when the real switchgear landed.</p>
+                  <p>Hall two commissioned first. The owner walked it and signed the punch. When the switchgear arrived we cut hall two over on a weekend and started hall one on Monday. Turnover held.</p>
+                  <p>The lesson I carry is plain. Do not let the gear date own the sequence. Draw the temporary path before the building is dried in, and know which hall you can finish without the permanent gear.</p>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="panel-playbook" aria-labelledby="tab-playbook">
+                <h3>Playbook file</h3>
+                <p class="fm-note">Underneath, it is a simple text file.</p>
+                <p class="fm-ask-label">The request</p>
+                <p class="fm-ask">Make a playbook of my experience on the Michigan data center so I can use it on the next one.</p>
+                <pre class="fm-file"><span class="fn">michigan-data-center.txt</span>
+
+Switchgear
+It showed up 10 weeks late. Do not wait on the gear to start the halls.
+
+Temporary power
+Energize hall two off temporary power so commissioning can start.
+
+The sequence
+Commission the halls in the order the gear allows. Hold the turnover date.
+
+The next one
+Draw the temporary path before the building is dried in.</pre>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block fm-signup" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <h2 class="display" id="try-title">50 spots. Not everyone gets one.</h2>
+      <p class="fm-lead">Join the waitlist. Spots open to 50 field leaders in Q1, and a spot isn't guaranteed.</p>
+      <p class="fm-credit">From Stephen Poppe</p>
+      <div class="fm-tracker" id="spot-tracker">
+        <p class="fm-tracker-label" id="spot-label">Limited to 50 spots</p>
+        <div class="fm-tracker-track" aria-hidden="true">
+          <span class="fm-tracker-fill" id="spot-fill"></span>
+        </div>
+        <div class="fm-tracker-marks" aria-hidden="true">
+          <span class="fm-mark" style="left:0"></span>
+          <span class="fm-mark" style="left:50%"></span>
+          <span class="fm-mark fm-mark-end" style="left:100%"></span>
+        </div>
+      </div>
+      <form id="signup-form" method="post" action="#try" autocomplete="on">
+        <div class="fm-field">
+          <label for="name">Name <span class="fm-req">Required</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" required>
+        </div>
+        <div class="fm-field">
+          <label for="email">Email <span class="fm-req">Required</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="fm-field">
+          <label for="company">Company <span class="fm-req">Required</span></label>
+          <input id="company" name="company" type="text" autocomplete="organization" autocapitalize="words" required>
+        </div>
+        <div class="fm-field">
+          <label for="role">Role <span class="fm-req">Required</span></label>
+          <input id="role" name="role" type="text" autocomplete="organization-title" autocapitalize="words" required>
+        </div>
+        <label class="fm-check">
+          <input type="checkbox" name="q1_commit" value="yes">
+          <span>I'd start my journal in Q1</span>
+        </label>
+        <div class="fm-field">
+          <label for="worth_it">What would make this worth your time? <span class="fm-opt">Optional</span></label>
+          <textarea id="worth_it" name="worth_it" rows="3" autocomplete="off"></textarea>
+        </div>
+        <p class="trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" autocapitalize="off" spellcheck="false">
+        </p>
+        <p id="form-problem" class="fm-problem" hidden>That didn't send. Try it again.</p>
+        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+      </form>
+      <p id="thanks" class="fm-thanks" hidden tabindex="-1" role="status">You're on the waitlist. Thanks for taking a look.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-links">
+      <div class="foot-group">
+        <span class="foot-label">Listen</span>
+        <a href="https://podcasts.apple.com/us/podcast/construction-conversations/id1746691812" data-event="Platform: Apple" target="_blank" rel="noopener">Apple</a>
+        <a href="https://open.spotify.com/show/3TPc3EDgxGvmJoRwmffVL3" data-event="Platform: Spotify" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.youtube.com/@ConstructionConversations" data-event="Platform: YouTube" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <div class="foot-group">
+        <span class="foot-label">Follow</span>
+        <a href="https://www.linkedin.com/company/construction-conversations/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/construction_conversations/" data-event="Platform: Instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://constructionbriefs.substack.com/" target="_blank" rel="noopener">Briefs</a>
+      </div>
+      <div class="foot-group">
+        <span class="foot-label">Explore</span>
+        <a href="episodes.html?q=reviewed%20as%20noted">Reviewed as Noted</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="field-read.html">Field Read</a>
+      </div>
+      <div class="foot-group">
+        <span class="foot-label">Work with us</span>
+        <a href="join.html#guest">Be a Guest</a>
+        <a href="sponsors.html" data-event="Sponsor Link: Footer">Tell your story</a>
+      </div>
+    </div>
+    <small>© 2026 Construction Conversations · Every other Tuesday · Wherever you listen</small>
+  </div>
+  <div class="hazard"></div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+const SIGNUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwV8UIohEf77mJtdmg_CSxnPLUVDoWidnI8HGPX5CnGL9UGfJthK5QL0BsztfOE0_7LLw/exec";
+
+(function () {
+  var form = document.getElementById("signup-form");
+  var thanks = document.getElementById("thanks");
+  var problem = document.getElementById("form-problem");
+  var button = form.querySelector("button");
+
+  function showThanks() {
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    problem.hidden = true;
+    button.disabled = true;
+
+    var website = form.website.value.trim();
+    var payload = new URLSearchParams();
+    payload.set("name", form.name.value.trim());
+    payload.set("email", form.email.value.trim());
+    payload.set("company", form.company.value.trim());
+    payload.set("role", form.role.value.trim());
+    payload.set("q1_commit", form.q1_commit.checked ? "yes" : "no");
+    payload.set("worth_it", form.worth_it.value.trim());
+    payload.set("website", website);
+
+    if (website) {
+      showThanks();
+      return;
+    }
+
+    if (!SIGNUP_ENDPOINT) {
+      console.log(payload.toString());
+      showThanks();
+      return;
+    }
+
+    fetch(SIGNUP_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: payload.toString()
+    }).then(function () {
+      showThanks();
+    }, function () {
+      button.disabled = false;
+      problem.hidden = false;
+    });
+  });
+})();
+
+(function () {
+  var label = document.getElementById("spot-label");
+  var fill = document.getElementById("spot-fill");
+
+  function showEmpty() {
+    label.textContent = "Limited to 50 spots";
+    fill.style.width = "0%";
+  }
+
+  function showCount(n) {
+    var capped = Math.min(n, 50);
+    fill.style.width = (capped / 50 * 100) + "%";
+    if (n >= 50) {
+      label.textContent = "50 of 50 claimed. Join the waitlist for the next opening.";
+    } else {
+      label.textContent = n + " of 50 spots claimed";
+    }
+  }
+
+  if (!SIGNUP_ENDPOINT) {
+    showEmpty();
+    return;
+  }
+
+  fetch(SIGNUP_ENDPOINT + "?count=1").then(function (res) {
+    if (!res.ok) throw new Error("bad");
+    return res.json();
+  }).then(function (data) {
+    if (!data || typeof data.count !== "number" || !isFinite(data.count) || data.count < 0) {
+      showEmpty();
+      return;
+    }
+    showCount(data.count);
+  }).catch(function () {
+    showEmpty();
+  });
+})();
+
+(function () {
+  var root = document.getElementById("library");
+  if (!root) return;
+  var entries = Array.prototype.slice.call(root.querySelectorAll(".fm-entry"));
+  var shelves = Array.prototype.slice.call(root.querySelectorAll(".fm-shelf"));
+  var selects = Array.prototype.slice.call(root.querySelectorAll("select[data-facet]"));
+  var search = document.getElementById("library-search");
+  var empty = document.getElementById("library-empty");
+  var clearBtn = document.getElementById("library-clear");
+
+  function applyFilters() {
+    var q = search.value.trim().toLowerCase();
+    var any = false;
+    entries.forEach(function (el) {
+      var ok = true;
+      selects.forEach(function (sel) {
+        var want = sel.value;
+        if (want && el.getAttribute("data-" + sel.getAttribute("data-facet")) !== want) ok = false;
+      });
+      if (q && el.textContent.toLowerCase().indexOf(q) === -1) ok = false;
+      el.hidden = !ok;
+      if (ok) any = true;
+    });
+    shelves.forEach(function (shelf) {
+      var visible = shelf.querySelectorAll(".fm-entry:not([hidden])").length;
+      shelf.hidden = visible === 0;
+    });
+    empty.hidden = any;
+  }
+
+  selects.forEach(function (sel) { sel.addEventListener("change", applyFilters); });
+  search.addEventListener("input", applyFilters);
+  clearBtn.addEventListener("click", function () {
+    selects.forEach(function (sel) { sel.value = ""; });
+    search.value = "";
+    applyFilters();
+  });
+})();
+
+(function () {
+  var root = document.getElementById("outputs");
+  if (!root) return;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+
+  function selectTab(tab) {
+    tabs.forEach(function (item) {
+      var on = item === tab;
+      item.setAttribute("aria-selected", on ? "true" : "false");
+      item.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(item.getAttribute("aria-controls"));
+      if (panel) panel.classList.toggle("is-on", on);
+    });
+    root.classList.add("is-on");
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (event) {
+      var next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      selectTab(tabs[next]);
+    });
+  });
+
+  selectTab(tabs[0]);
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#panel-story"]'), function (link) {
+    link.addEventListener("click", function (event) {
+      var tab = document.getElementById("tab-story");
+      if (!tab) return;
+      event.preventDefault();
+      selectTab(tab);
+      var panel = document.getElementById("panel-story");
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+})();
+</script>
+</body>
+</html>
