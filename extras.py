@@ -78,10 +78,40 @@ FOOT_ITEMS = [
 ]
 
 
-def nav_html(base: str) -> str:
-    items = "".join(f'\n      <li><a href="{base}{h}">{t}</a></li>' for h, t in NAV_ITEMS)
-    cta = f'\n      <li><a class="nav-cta" href="{base}{NAV_CTA[0]}" data-event="Nav: Lessons">{NAV_CTA[1]}</a></li>'
-    return f'<ul class="nav-links">{items}{cta}\n    </ul>'
+def _nav_li(base: str, href: str, text: str, *, event: str = "", cta: bool = False, pill: bool = False, current: str = "") -> str:
+    on = current == href
+    classes = []
+    if cta:
+        classes.append("nav-cta")
+    if on:
+        classes.append("is-current")
+    attrs = [f'href="{base}{href}"']
+    if classes:
+        attrs.insert(0, f'class="{" ".join(classes)}"')
+    if event:
+        attrs.append(f'data-event="{event}"')
+    if on:
+        attrs.append('aria-current="true"')
+    label = text
+    if pill:
+        label += '<span class="nav-new" aria-hidden="true">New</span>'
+    li = ' class="is-current"' if on else ""
+    return f'\n      <li{li}><a {" ".join(attrs)}>{label}</a></li>'
+
+
+def nav_html(base: str, current: str = "") -> str:
+    items = "".join(_nav_li(base, h, t, current=current) for h, t in NAV_ITEMS)
+    # Immediately before the lessons CTA. Same current-page marks as elsewhere:
+    # is-current on the link and its li, plus aria-current="true".
+    memory = _nav_li(
+        base, "field-memory.html", "Field Memory",
+        event="Nav: Field Memory", pill=True, current=current,
+    )
+    cta = _nav_li(
+        base, NAV_CTA[0], NAV_CTA[1],
+        event="Nav: Lessons", cta=True, current=current,
+    )
+    return f'<ul class="nav-links">{items}{memory}{cta}\n    </ul>'
 
 
 def nav_search_link(base: str) -> str:
@@ -124,16 +154,16 @@ NAV_CLUSTER_RE = re.compile(
 FOOT_RE = re.compile(r'<div class="foot-links">.*?</div>(?=\s*<small>)', re.S)
 
 
-def apply_chrome(page: str, base: str) -> str:
+def apply_chrome(page: str, base: str, current: str = "") -> str:
     def cluster(m):
         raw = m.group(0)
         button = re.match(r'<button class="nav-toggle".*?</button>', raw, re.S).group(0)
         # Links, then the search icon, then the menu button. On small screens
         # the list is taken out of flow, so the icon stays beside the button.
-        return '<div class="nav-cluster">' + nav_html(base) + nav_search_link(base) + button + '</div>'
+        return '<div class="nav-cluster">' + nav_html(base, current) + nav_search_link(base) + button + '</div>'
 
     if 'class="nav-search"' in page:
-        page = NAV_RE.sub(lambda m: nav_html(base), page, count=1)
+        page = NAV_RE.sub(lambda m: nav_html(base, current), page, count=1)
     else:
         page = NAV_CLUSTER_RE.sub(cluster, page, count=1)
     page = FOOT_RE.sub(lambda m: foot_html(base), page, count=1)
@@ -645,7 +675,7 @@ def build_articles(arts, episodes, tpl_dir: Path):
     index = index.replace("{{FILTERS}}", filters)
     index = index.replace("{{ARTICLES}}", "\n".join(article_card(a) for a in arts))
     index = index.replace("{{NEWSLETTER}}", newsletter_block(""))
-    (SITE / "articles.html").write_text(apply_chrome(index, ""))
+    (SITE / "articles.html").write_text(apply_chrome(index, "", current="articles.html"))
     print(f"Wrote site/articles.html + {len(arts)} article pages")
 
 
@@ -759,7 +789,7 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
     page = page.replace("{{PROVEN}}", "\n".join(proven_rows))
     page = page.replace("{{RADAR}}", "\n".join(radar_rows))
     page = page.replace("{{NEWSLETTER}}", newsletter_block(""))
-    (SITE / "tools.html").write_text(apply_chrome(page, ""))
+    (SITE / "tools.html").write_text(apply_chrome(page, "", current="tools.html"))
     print(f"Wrote site/tools.html ({n_proven} proven on the show, {len(radar_rows)} on the radar, {len(exclude)} majors excluded) + assets/tools.csv")
 
 
@@ -918,7 +948,7 @@ def build_lessons(data, tpl_dir: Path):
     page = page.replace("{{LESSON_COUNT}}", str(n_eps))
     page = page.replace("{{PAGEFIND_HEAD}}", lesson_pagefind_head(data))
     page = page.replace("{{NEWSLETTER}}", newsletter_block("", compact=True))
-    (SITE / "lessons.html").write_text(apply_chrome(page, ""))
+    (SITE / "lessons.html").write_text(apply_chrome(page, "", current="lessons.html"))
     enriched = sum(1 for l in lessons if l.get("story"))
     print(f"Wrote site/lessons.html ({len(lessons)} lessons, {enriched} enriched)")
 
@@ -977,7 +1007,7 @@ def load_stories():
 def build_join(stories, tpl_dir: Path):
     page = (tpl_dir / "join.html").read_text()
     page = page.replace("{{NEWSLETTER}}", newsletter_block(""))
-    (SITE / "join.html").write_text(apply_chrome(page, ""))
+    (SITE / "join.html").write_text(apply_chrome(page, "", current="join.html"))
 
     cards = "".join(
         f'''      <article class="ep-card story">
@@ -996,11 +1026,11 @@ def build_join(stories, tpl_dir: Path):
 
 def build_field_read(tpl_dir: Path):
     page = (tpl_dir / "field-read.html").read_text()
-    (SITE / "field-read.html").write_text(apply_chrome(page, ""))
+    (SITE / "field-read.html").write_text(apply_chrome(page, "", current="field-read.html"))
     print("Wrote site/field-read.html")
 
 
 def build_field_memory(tpl_dir: Path):
     page = (tpl_dir / "field-memory.html").read_text()
-    (SITE / "field-memory.html").write_text(apply_chrome(page, ""))
+    (SITE / "field-memory.html").write_text(apply_chrome(page, "", current="field-memory.html"))
     print("Wrote site/field-memory.html")

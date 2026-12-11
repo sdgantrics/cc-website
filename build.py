@@ -291,7 +291,7 @@ def build_paths(first, paths, count: int):
         "{{PATH_CARDS}}": "\n".join(path_door(p) for p in paths),
     }.items():
         hub = hub.replace(k, v)
-    (ROOT / "site" / "start.html").write_text(extras.apply_chrome(extras.apply_newsletter(hub, ""), ""))
+    (ROOT / "site" / "start.html").write_text(extras.apply_chrome(extras.apply_newsletter(hub, ""), "", current="start.html"))
     print("Wrote site/start.html")
 
     tpl = (ROOT / "templates" / "path.html").read_text()
@@ -464,7 +464,7 @@ def build():
         out = (ROOT / "templates" / name).read_text()
         for k, v in replacements.items():
             out = out.replace(k, v)
-        out = extras.apply_chrome(extras.apply_newsletter(out, ""), "")
+        out = extras.apply_chrome(extras.apply_newsletter(out, ""), "", current=name)
         (ROOT / "site" / name).write_text(out)
         print(f"Wrote site/{name}")
 
