@@ -1124,6 +1124,7 @@ Draw the temporary path before the building is dried in.</pre>
         </div>
       </div>
       <form id="signup-form" method="post" action="#try" autocomplete="on">
+        <input type="hidden" name="src" value="">
         <div class="fm-field">
           <label for="name">Name <span class="fm-req">Required</span></label>
           <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" required>
@@ -1177,6 +1178,8 @@ const SIGNUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwV8UIohEf77mJt
   var thanks = document.getElementById("thanks");
   var problem = document.getElementById("form-problem");
   var button = form.querySelector("button");
+  var srcRaw = new URLSearchParams(window.location.search).get("src") || "";
+  form.src.value = srcRaw.replace(/[^A-Za-z0-9]/g, "").slice(0, 20);
 
   function showThanks() {
     form.hidden = true;
@@ -1198,6 +1201,7 @@ const SIGNUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwV8UIohEf77mJt
     payload.set("q1_commit", form.q1_commit.checked ? "yes" : "no");
     payload.set("worth_it", form.worth_it.value.trim());
     payload.set("website", website);
+    payload.set("src", form.src.value);
 
     if (website) {
       showThanks();
