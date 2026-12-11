@@ -213,6 +213,12 @@ def load_paths(episodes):
     return first, paths
 
 
+# The listening paths from Start Here, in paths.json order. The homepage
+# "All listening paths" link lands on this block (episodes.html#start).
+def where_to_start_cards(paths) -> str:
+    return "\n".join(path_door(p) for p in paths)
+
+
 def path_door(p, base: str = "") -> str:
     n = len(p["items"])
     return f'''      <a class="door path-door" href="{base}start/{p["slug"]}.html" data-event="Path: {html.escape(p["tag"])}">
@@ -459,6 +465,7 @@ def build():
         "{{LATEST_META}}": f"{latest_tag} · {latest_meta}",
         "{{LATEST_AUDIO}}": latest["audio"],
         "{{LATEST_SLUG}}": latest["slug"],
+        "{{WHERE_TO_START}}": where_to_start_cards(paths),
     }
     for name in ("index.html", "episodes.html", "sponsors.html"):
         out = (ROOT / "templates" / name).read_text()
