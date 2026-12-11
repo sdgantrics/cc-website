@@ -33,7 +33,7 @@ from the Podbean RSS feed.
 | Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
 | From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
 
-Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. Field Memory (`field-memory.html`) is not linked from the nav, footer, or home page.
+Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. Field Memory (`field-memory.html`) is linked from the nav, directly before The 50 Lessons. It is not linked from the footer or the home page.
 
 ## Transcripts and chapters
 

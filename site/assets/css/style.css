@@ -117,13 +117,34 @@ h2.display { font-size: clamp(34px, 4.5vw, 48px); }
 .nav-logo { border-bottom: none; }
 .nav-logo img { height: 42px; width: auto; }
 .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+.nav-links li { flex-shrink: 0; }
 .nav-links a {
   font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--grey); border-bottom: none;
+  color: var(--grey); border-bottom: none; white-space: nowrap;
 }
 .nav-links a:hover { color: var(--chalk); }
 .nav-links a.nav-cta { color: var(--crane); }
 .nav-links a.nav-cta:hover { color: var(--crane-hover); }
+.nav-links a.is-current { color: var(--chalk); box-shadow: inset 0 -2px 0 var(--crane); }
+.nav-links a.nav-cta.is-current { color: var(--crane); }
+.nav-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px 2px;
+  background: var(--crane);
+  color: var(--pitch);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: none;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.nav-links a:hover .nav-new,
+.nav-links a.is-current .nav-new { color: var(--pitch); }
 .nav-toggle { display: none; background: none; border: 1px solid var(--steel); color: var(--chalk); font-size: 20px; padding: 4px 10px; cursor: pointer; }
 .nav-cluster { display: flex; align-items: center; gap: 22px; }
 .nav-search {
@@ -387,15 +408,9 @@ footer { border-top: 1px solid var(--hairline); }
 .foot a:hover { color: var(--crane); }
 .foot small { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-3); }
 
-/* ---------- responsive ---------- */
-@media (max-width: 900px) {
-  .stats-grid, .stats-grid-3 { grid-template-columns: 1fr 1fr; }
-  .stat:nth-child(3) { border-left: none; padding-left: 0; }
-  .stat { border-top: 1px solid var(--hairline); }
-  .stat:nth-child(-n+2) { border-top: none; }
-  .hosts-grid, .split { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
+/* The bar is one line down to 1000px. Below that the extra Field Memory
+   item would wrap inside the 68px bar, so the same phone menu takes over. */
+@media (max-width: 1000px) {
   .nav-links {
     display: none;
     position: absolute; top: 68px; left: 0; right: 0;
@@ -405,6 +420,18 @@ footer { border-top: 1px solid var(--hairline); }
   }
   .nav-links.open { display: flex; }
   .nav-toggle { display: block; }
+  .nav-cluster { gap: 10px; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .stats-grid, .stats-grid-3 { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: none; padding-left: 0; }
+  .stat { border-top: 1px solid var(--hairline); }
+  .stat:nth-child(-n+2) { border-top: none; }
+  .hosts-grid, .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
   /* .ep-page { padding: 64px 0 } clears the .wrap gutter. Put it back on
      small screens so chapters and the transcript line up with the nav. */
   .ep-page { padding-left: 28px; padding-right: 28px; }
@@ -639,7 +666,6 @@ a.tx-time:hover { color: var(--crane-hover); }
 .hit-play:hover { border-color: var(--crane); color: var(--crane); }
 .archive-more { margin: 8px 0 18px; }
 @media (max-width: 760px) {
-  .nav-cluster { gap: 10px; }
   .archive-page .search-row { flex-direction: column; align-items: stretch; }
   .archive-page .search-row input, .search-filters select { min-width: 0; width: 100%; margin-left: 0; }
   .search-filter-row label { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }
