@@ -44,12 +44,11 @@ def esc(s: str) -> str:
 # ---------------------------------------------------------------------------
 # Single-sourced nav + footer (applied to every generated page)
 
+# Top nav, in order. Field Memory keeps the NEW tag. The 50 Lessons stays the CTA.
 NAV_ITEMS = [
-    ("start.html", "Start Here"),
     ("episodes.html", "Episodes"),
     ("articles.html", "Articles"),
-    ("tools.html", "Tools"),
-    ("field-read.html", "Field Read"),
+    ("field-memory.html", "Field Memory"),
     ("join.html", "Join In"),
 ]
 NAV_CTA = ("lessons.html", "The 50 Lessons")
@@ -70,6 +69,7 @@ FOOT_ITEMS = [
         ("episodes.html?q=reviewed%20as%20noted", "Reviewed as Noted", ""),
         ("reviews.html", "Reviews", ""),
         ("field-read.html", "Field Read", ""),
+        ("tools.html", "Tools", ""),
     ]),
     ("Work with us", [
         ("join.html#guest", "Be a Guest", ""),
@@ -100,18 +100,20 @@ def _nav_li(base: str, href: str, text: str, *, event: str = "", cta: bool = Fal
 
 
 def nav_html(base: str, current: str = "") -> str:
-    items = "".join(_nav_li(base, h, t, current=current) for h, t in NAV_ITEMS)
-    # Immediately before the lessons CTA. Same current-page marks as elsewhere:
-    # is-current on the link and its li, plus aria-current="true".
-    memory = _nav_li(
-        base, "field-memory.html", "Field Memory",
-        event="Nav: Field Memory", pill=True, current=current,
-    )
-    cta = _nav_li(
+    parts = []
+    for h, t in NAV_ITEMS:
+        if h == "field-memory.html":
+            # NEW tag, analytics event, and the same current-page marks as the others.
+            parts.append(_nav_li(
+                base, h, t, event="Nav: Field Memory", pill=True, current=current,
+            ))
+        else:
+            parts.append(_nav_li(base, h, t, current=current))
+    parts.append(_nav_li(
         base, NAV_CTA[0], NAV_CTA[1],
         event="Nav: Lessons", cta=True, current=current,
-    )
-    return f'<ul class="nav-links">{items}{memory}{cta}\n    </ul>'
+    ))
+    return '<ul class="nav-links">' + "".join(parts) + '\n    </ul>'
 
 
 def nav_search_link(base: str) -> str:
