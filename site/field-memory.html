@@ -347,6 +347,71 @@
   }
   .fm-them .fm-who { color: var(--grey-2); }
   .fm-you .fm-who { color: var(--pitch); }
+  .fm-voice { display: flex; align-items: center; gap: 8px; }
+  .fm-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    background: var(--pitch);
+    color: var(--chalk);
+  }
+  .fm-dur {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .fm-bubble .fm-transcript {
+    margin: 8px 0 0;
+    max-width: 28em;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .fm-shot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 168px;
+    max-width: 100%;
+    height: 118px;
+    flex: none;
+    white-space: nowrap;
+    background: var(--grey);
+    border: 1px solid var(--steel);
+    color: var(--pitch);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1;
+  }
+  .fm-shot-thumb { width: 128px; height: 92px; }
+  .fm-story + .fm-shot { margin-top: 12px; }
+  .fm-added-label {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--grey-2);
+  }
+  .fm-added-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fm-added-chips span {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--steel);
+    background: var(--hairline);
+    color: var(--chalk);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+  }
   .fm-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 0 0 8px; }
   .fm-chip, .fm-search { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 140px; max-width: 100%; }
   .fm-search { flex: 1 1 180px; }
@@ -706,7 +771,7 @@
       <div class="fm-copy">
         <h2 class="display" id="what-title">What it is</h2>
         <p>You write the day down while you still remember it. The journal is that daily report. The library is the shelf you open when the next job looks like this one.</p>
-        <p class="fm-statement">Private by default. Your record stays yours. Nothing is shared unless you say so.</p>
+        <p class="fm-statement">Private by default. Your record is yours, and it goes with you from job to job and company to company. It's for your experience and your lessons, not your company's confidential documents. Nothing is shared unless you say so.</p>
         <p>A weekly check-in, by text or on the web, captures your best stories and the metrics you track. Over time it builds your record and your timeline.</p>
       </div>
     </div>
@@ -722,7 +787,7 @@
           <div>
             <p class="fm-step-num">01</p>
             <h3>Check in</h3>
-            <p>A question each week, by text or on the web, draws out the call you made and what you gave up to make it.</p>
+            <p>A question each week by text. Answer by typing, or just send a voice memo from the truck. It takes about a minute.</p>
           </div>
           <article class="fm-ex">
             <p class="tag">Example</p>
@@ -735,7 +800,15 @@
                 </div>
                 <div class="fm-bubble fm-you">
                   <span class="fm-who">You</span>
-                  <p>Swapped the tower crane for a mobile so the ambulance loop stayed open.</p>
+                  <div class="fm-voice">
+                    <span class="fm-play" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" focusable="false"><path fill="currentColor" d="M2.2 1.2v9.6l8.2-4.8-8.2-4.8z"></path></svg></span>
+                    <span class="fm-dur">0:42</span>
+                  </div>
+                  <p class="fm-transcript">Swapped the tower crane for a mobile so the ambulance loop stayed open.</p>
+                </div>
+                <div class="fm-bubble fm-you">
+                  <span class="fm-who">You</span>
+                  <div class="fm-shot">photo</div>
                 </div>
                 <div class="fm-bubble fm-them">
                   <span class="fm-who">Field Memory</span>
@@ -754,7 +827,7 @@
           <div>
             <p class="fm-step-num">02</p>
             <h3>It builds your record</h3>
-            <p>The check-in becomes a journal entry: the story, the metrics, and the timeline.</p>
+            <p>The check-in becomes a journal entry: the story, your photos, the metrics, and the timeline. The date, jobsite and weather are added for you.</p>
           </div>
           <article class="fm-ex">
             <p class="tag">Example</p>
@@ -772,8 +845,17 @@
                   <p class="fm-date">Mar 18, 2021</p>
                 </div>
                 <section class="fm-ui-card">
+                  <p class="fm-added-label">added for you</p>
+                  <div class="fm-added-chips">
+                    <span>Mar 18, 2021</span>
+                    <span>County hospital site</span>
+                    <span>34°F, wind 18 mph</span>
+                  </div>
+                </section>
+                <section class="fm-ui-card">
                   <p class="fm-ui-label">This week's check-in</p>
                   <p class="fm-story">Swapped the tower crane for a mobile so the ambulance loop stayed open. Gave up the tower's reach on the north face so the ER drive stayed clear.</p>
+                  <div class="fm-shot fm-shot-thumb">photo</div>
                 </section>
                 <div class="fm-metrics">
                   <div class="fm-ui-card fm-metric">
@@ -822,6 +904,7 @@
             <p class="tag">Example</p>
             <h3>Lessons-learned library</h3>
             <p class="fm-note">Topics sit on shelves. Each shelf holds short entries from the jobs in the record.</p>
+            <p class="fm-note">Search every job you've run by trade, phase or problem, so the lesson is there when the next job looks like this one.</p>
             <div class="fm-filters">
               <label class="fm-chip"><span>Project</span>
                 <select id="filter-project" data-facet="project">
@@ -945,7 +1028,7 @@
           <div>
             <p class="fm-step-num">04</p>
             <h3>You pull it out</h3>
-            <p>A stat card, a resume, slides, the project story, and a playbook file, from the same record.</p>
+            <p>When the job wraps, pull out a stat card, resume entries, slides, the project story and a playbook file. Or export the whole record and keep it.</p>
           </div>
           <article class="fm-ex">
             <p class="tag">Example</p>
