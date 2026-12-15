@@ -46,6 +46,7 @@ def main():
             page = tpl.replace("{{LESSONS}}", lessons_sections(data, role=role))
             page = page.replace("{{LESSON_COUNT}}", str(len({l["episode"] for l in data["lessons"]})))
             page = page.replace("{{NEWSLETTER}}", newsletter_block("", compact=True))
+            page = page.replace("{{PAGEFIND_HEAD}}", "")
             page = page.replace("The 50 most expensive lessons", subtitle)
             (SITE / f"_print_{key}.html").write_text(apply_chrome(page, ""))
             out = SITE / "assets" / f"cc-expensive-lessons-{key}.pdf"
