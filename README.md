@@ -28,7 +28,7 @@ from the Podbean RSS feed.
 | Episode chapters, quotes, guest line, mentions | `data/chapters/<slug>.json` for quotes, mentions, the guest line, and any chapter list you write. Feed chapters and the full transcript fill in at build time. | edit the JSON to override chapters or add quotes; see Transcripts and chapters |
 | Articles (`articles.html`, `articles/*`) | `articles/<slug>.md` (front matter + HTML body) | add a file per Recap / Insider Take / Debrief |
 | Tools database (`tools.html`, `assets/tools.csv`) | `data/radar.json` (the company list), `data/tools.json` (practitioner mentions matched onto those companies), `data/radar_exclude.json` (majors left off the page) | edit the JSON, rebuild. A company a guest used, or one the show covered, goes in "Proven on the show". The rest of the radar is one line each. Episode pages list Practitioner mentions only. |
-| The 50 lessons (`lessons.html`, `assets/cc-50-expensive-lessons.pdf`) | `data/lessons.json` | edit JSON, rebuild, re-print the PDF (headless Chrome on lessons.html) |
+| The 50 lessons (`lessons.html`). The page links `assets/cc-expensive-lessons-deck.pdf` plus `-super`, `-pm`, and `-exec`. | `data/lessons.json` | edit JSON, rebuild, then `python3 make_deck.py` (prints those four PDFs; Chrome's path is set in that script) |
 | Reviews (`reviews.html`) | Apple RSS at build time, cached in `data/reviews.json` | add non-Apple reviews by hand to the cache with `"source": "LinkedIn"` |
 | Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
 | From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
