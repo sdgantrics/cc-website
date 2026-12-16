@@ -570,14 +570,15 @@ a.tx-time:hover { color: var(--crane-hover); }
 .skill-credit a:hover { color: var(--crane-hover); }
 .skill-line { margin: 0; max-width: 760px; color: var(--grey); font-size: 16px; line-height: 1.55; }
 .skill-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-start; width: 100%; min-width: 0; margin-top: 16px; }
-.skill-view { display: block; min-width: 0; max-width: 100%; flex: 0 0 auto; }
-.skill-view[open] { flex: 1 0 100%; }
+.skill-view { display: block; min-width: 0; max-width: 100%; flex: 0 0 auto; order: 0; }
+.skill-copy, .skill-dl, .skill-zip { order: 2; }
 .skill-view > summary { list-style: none; }
 .skill-view > summary::-webkit-details-marker { display: none; }
 .skill-view > summary .when-open { display: none; }
 .skill-view[open] > summary .when-closed { display: none; }
 .skill-view[open] > summary .when-open { display: inline; }
-.skill-file { box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-width: 0; max-height: 420px; overflow: auto; margin: 12px 0 0; padding: 14px; background: var(--hairline); border: 1px solid var(--border); color: var(--grey); font-family: var(--mono); font-size: 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.skill-file { display: none; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; max-height: 420px; overflow: auto; order: 1; flex: 1 0 100%; margin: 2px 0 0; padding: 14px; background: var(--hairline); border: 1px solid var(--border); color: var(--grey); font-family: var(--mono); font-size: 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.skill-actions:has(.skill-view[open]) .skill-file { display: block; }
 .skill-prompt { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); background: var(--hairline); min-width: 0; }
 .skill-prompt .stamp { display: block; margin-bottom: 8px; color: var(--crane); }
 .skill-prompt-text { margin: 0 0 12px; color: var(--chalk); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
@@ -585,7 +586,37 @@ a.tx-time:hover { color: var(--crane-hover); }
 .skill-fm h2.display { margin: 10px 0 16px; font-size: clamp(28px, 4vw, 40px); max-width: 16em; }
 .skill-fine { margin: 12px 0 0; max-width: 640px; color: var(--grey-2); font-size: 14px; line-height: 1.5; }
 @media (min-width: 800px) { .skill-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .skill-card, .skill-card-compact { padding: 18px 16px; } }
+@media (max-width: 600px) {
+  .skill-card, .skill-card-compact { padding: 18px 16px; }
+  .skill-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .skill-view, .skill-view[open] {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    flex: none;
+    order: unset;
+  }
+  .skill-copy { grid-column: 2; grid-row: 1; order: unset; }
+  .skill-dl { grid-column: 3; grid-row: 1; order: unset; }
+  .skill-zip { grid-column: 1 / -1; grid-row: 2; order: unset; }
+  .skill-file { grid-column: 1 / -1; grid-row: 3; order: unset; flex: none; width: auto; }
+  .skill-view > summary,
+  .skill-copy,
+  .skill-dl,
+  .skill-zip {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
 
 /* ---------- reviews, join, stories ---------- */
 .review .tag { letter-spacing: 0.05em; }

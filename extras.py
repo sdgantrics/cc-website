@@ -899,6 +899,20 @@ def _skill_credit_html(skill, base: str) -> str:
     return " · ".join(bits)
 
 
+def skill_panel_text(text: str) -> str:
+    """On-page View text. Drops the leading frontmatter and the blank line under it.
+
+    Copy, Download, and the Claude zip still use the full file.
+    """
+    match = FM_RE.match(text or "")
+    if not match:
+        return text or ""
+    rest = (text or "")[match.end():]
+    if rest.startswith("\n"):
+        rest = rest[1:]
+    return rest
+
+
 def skill_card(skill, base: str = "") -> str:
     slug = skill["slug"]
     kind = "skill-card skill-card-compact" if skill.get("shelf") == "book" else "skill-card"
@@ -912,7 +926,7 @@ def skill_card(skill, base: str = "") -> str:
     tag_row = f'<div class="ep-meta">{"".join(tags)}</div>' if tags else ""
     credit = _skill_credit_html(skill, base)
     credit_html = f'<p class="skill-credit">{credit}</p>' if credit else ""
-    body = skill.get("_text") or ""
+    body = skill_panel_text(skill.get("_text") or "")
     prompt_id = f"prompt-{slug}"
     return (
         f'      <article class="{kind}" id="skill-{esc(slug)}"{filt_attr}>\n'
@@ -922,9 +936,9 @@ def skill_card(skill, base: str = "") -> str:
         f'        <p class="skill-line">{esc(skill.get("one_liner") or "")}</p>\n'
         f'        <div class="skill-actions">\n'
         f'          <details class="skill-view">\n'
-        f'            <summary class="btn btn-ghost" data-event="Skill View: {esc(slug)}">'
+        f'            <summary class="btn btn-ghost" data-event="Skill View: {esc(slug)}" '
+        f'aria-controls="file-{esc(slug)}">'
         f'<span class="when-closed">View</span><span class="when-open">Close</span></summary>\n'
-        f'            <pre class="skill-file" data-pagefind-ignore>{esc(body)}</pre>\n'
         f'          </details>\n'
         f'          <button type="button" class="btn btn-ghost skill-copy" data-event="Skill Copy: {esc(slug)}" '
         f'data-copy-file="skills/{esc(slug)}.md">Copy</button>\n'
@@ -932,6 +946,7 @@ def skill_card(skill, base: str = "") -> str:
         f'data-event="Skill Download: {esc(slug)}">Download</a>\n'
         f'          <a class="btn btn-ghost skill-zip" href="skills/{esc(slug)}.zip" download="cc-{esc(slug)}.zip" '
         f'data-event="Skill Claude Download: {esc(slug)}">Claude version</a>\n'
+        f'          <pre class="skill-file" id="file-{esc(slug)}" data-pagefind-ignore>{esc(body)}</pre>\n'
         f'        </div>\n'
         f'        <div class="skill-prompt">\n'
         f'          <p class="stamp">Try it with</p>\n'

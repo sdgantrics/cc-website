@@ -89,6 +89,32 @@ class SkillFilesTest(unittest.TestCase):
             idx = next(i for i, row in enumerate(lines) if row.startswith("Based on ideas from *"))
             self.assertEqual(lines[idx + 1], line, slug)
 
+    def test_view_panel_hides_frontmatter_only(self):
+        for skill_md in sorted((ROOT / "skills").glob("*/SKILL.md")):
+            full = skill_md.read_text()
+            panel = extras.skill_panel_text(full)
+            self.assertTrue(full.startswith("---\n"), skill_md.parent.name)
+            self.assertTrue(panel.startswith("# "), skill_md.parent.name)
+            self.assertNotIn("\nname:", "\n" + panel.split("\n", 1)[0])
+            self.assertTrue(full.endswith(panel), skill_md.parent.name)
+            self.assertIn("name:", full[: panel and full.index(panel)])
+        card = extras.skill_card({
+            "slug": "trial-lawyer-lens",
+            "title": "The trial lawyer's read",
+            "shelf": "guest",
+            "filter": "pm",
+            "for": "For PMs, PEs and supers",
+            "credits": [],
+            "one_liner": "Read it.",
+            "prompt": "Read this.",
+            "legal": "",
+            "_text": (ROOT / "skills" / "trial-lawyer-lens" / "SKILL.md").read_text(),
+        })
+        pre = card.split('<pre class="skill-file"', 1)[1].split("</pre>", 1)[0]
+        self.assertIn("# The trial lawyer&#x27;s read", pre)
+        self.assertNotIn("name: trial-lawyer-lens", pre)
+        self.assertIn('data-copy-file="skills/trial-lawyer-lens.md"', card)
+
     def test_procore_line_is_unchanged(self):
         text = (ROOT / "skills" / "ops-executive-rollout-lens" / "SKILL.md").read_text()
         self.assertIn("audit overage", text)
