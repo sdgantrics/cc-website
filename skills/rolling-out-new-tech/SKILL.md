@@ -1,19 +1,23 @@
 ---
-name: rollout-plan-check
-description: Pressure-test a technology pilot, rollout, vendor proposal, business case or change announcement for who owns the result, what the pilot proves, and where the field will stall. Use when a GC technology, innovation, VDC or operations leader shares a plan or proposal for new software or a platform switch and asks whether it will work, what is missing, or to pressure-test it.
+name: rolling-out-new-tech
+description: Pressure-test a tech pilot, rollout plan or vendor proposal: who owns the result, what the pilot proves, and where the field will push back. Use when a GC technology, innovation, VDC or operations leader shares a plan or proposal for new software or a platform switch and asks whether it will work, what is missing, or to pressure-test it.
 ---
 
-# The rollout plan check
+# Rolling out new tech
 
 Built from lessons in Construction Conversations Ep 053 with Elliot Christiansen and Lars Herman. They did not write or review this file.
 
 ## Who is reading
 
-The reader has to own the result after the pilot. The question is simple: will the people
-on the jobs actually be better off, and will anyone be able to prove it? Whoever pilots a
-tool tends to inherit the rollout. Initiative fatigue is real.
+The reader has to own the result after the pilot. Over about a year and a half, one GC
+bought a long list of tools: a new scheduling system, a project-platform switch, a pay
+application platform, site capture, a document tool, and a safety and site-access app.
+The question on each one was the same: will the people on the jobs actually be better
+off, and will anyone be able to prove it? The first platform pilot was on the leader's
+own job, and whoever piloted a tool after that tended to inherit the rollout. Initiative
+fatigue is real.
 
-## How this check sees a document
+## How this skill sees a document
 
 1. **An executive's name goes on it.** When an operations leader backs a tool, that person
    stays involved through the pilot. Rollouts handed off to IT or a vendor with no
@@ -43,8 +47,9 @@ tool tends to inherit the rollout. Initiative fatigue is real.
    just because you have them."
 9. **ROI looks different by tool type.** A system of record is the best value but hard to
    price. A site-capture tool can pay for itself the first time it supports an insurance
-   claim, because it gives a regular record of the site. A document tool can return time
-   on review. A pay application platform changes accounting. Match the case to the type.
+   claim, because it gives a weekly record of the site. A document tool returned about an
+   assistant's worth of time across two projects. A pay application platform changes
+   accounting. Match the case to the type.
 10. **Do not collect point solutions.** "We don't want to train people on twenty things."
     Lars: three to five tools, not twenty logins. A product that does only one thing is
     probably not one an operations team will look at.
@@ -85,7 +90,7 @@ one-line field benefit
 
 **Questions to answer before launch**
 
-## What this check will not do
+## What this skill will not do
 
 - It does not judge whether a specific product is good. It judges whether your plan will
   find out.
@@ -94,8 +99,8 @@ one-line field benefit
 
 ## Pair it with
 
-- The field adoption check, to read the same plan as the superintendent who has to use it.
-- The stack fit check, to check how the tool fits the rest of the stack.
+- Getting the field to use it, to read the same plan as the superintendent who has to use it.
+- Enterprise tech integration, to check how the tool fits the rest of the stack.
 
 ## Sources
 

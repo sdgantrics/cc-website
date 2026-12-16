@@ -99,8 +99,8 @@ class SkillFilesTest(unittest.TestCase):
             self.assertTrue(full.endswith(panel), skill_md.parent.name)
             self.assertIn("name:", full[: panel and full.index(panel)])
         card = extras.skill_card({
-            "slug": "paper-trail-check",
-            "title": "The paper trail check",
+            "slug": "documentation-that-holds-up",
+            "title": "Documentation that holds up",
             "shelf": "guest",
             "filter": "pm",
             "for": "For PMs, PEs and supers",
@@ -108,15 +108,15 @@ class SkillFilesTest(unittest.TestCase):
             "one_liner": "Read it.",
             "prompt": "Read this.",
             "legal": "",
-            "_text": (ROOT / "skills" / "paper-trail-check" / "SKILL.md").read_text(),
+            "_text": (ROOT / "skills" / "documentation-that-holds-up" / "SKILL.md").read_text(),
         })
         pre = card.split('<pre class="skill-file"', 1)[1].split("</pre>", 1)[0]
-        self.assertIn("# The paper trail check", pre)
-        self.assertNotIn("name: paper-trail-check", pre)
-        self.assertIn('data-copy-file="skills/paper-trail-check.md"', card)
+        self.assertIn("# Documentation that holds up", pre)
+        self.assertNotIn("name: documentation-that-holds-up", pre)
+        self.assertIn('data-copy-file="skills/documentation-that-holds-up.md"', card)
 
     def test_procore_line_is_unchanged(self):
-        text = (ROOT / "skills" / "rollout-plan-check" / "SKILL.md").read_text()
+        text = (ROOT / "skills" / "rolling-out-new-tech" / "SKILL.md").read_text()
         self.assertIn("audit overage", text)
         self.assertNotIn("Not endorsed by the author(s).", text)
 

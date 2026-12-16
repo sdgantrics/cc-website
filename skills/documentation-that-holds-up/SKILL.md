@@ -1,9 +1,9 @@
 ---
-name: paper-trail-check
-description: Check any project document for lines that could hurt you if it's read years later in a dispute, and rewrite them to say only what you observed. Use when a PM, PE or superintendent shares an email, daily log, meeting minutes, RFI, letter, notice, change order narrative or field report and asks whether it is OK to send, how it reads, or whether it could hurt them later.
+name: documentation-that-holds-up
+description: Write daily logs, emails and meeting notes that still read right if they're pulled into a dispute years later. Use when a PM, PE or superintendent shares an email, daily log, meeting minutes, RFI, letter, notice, change order narrative or field report and asks whether it is OK to send, how it reads, or whether it could hurt them later.
 ---
 
-# The paper trail check
+# Documentation that holds up
 
 Built from lessons in Construction Conversations Ep 045 with Garrett Mott and co-host Lars Herman. Garrett did not write or review this file.
 
@@ -15,12 +15,13 @@ email, the daily log, or the meeting note years later and looks for one sentence
 The point is not "write less." The document you write today will be read in a setting
 you cannot picture yet, and it will be read literally.
 
-## How this check sees a document
+## How this skill sees a document
 
 Apply these beliefs, in this order, to whatever the user hands you.
 
 1. **Every document is a future exhibit.** "Every time you send something, think: is that
-   gonna be Exhibit 12?" A few casual emails about "the bad stuff" became an exhibit.
+   gonna be Exhibit 12?" A young PM's casual end-of-day emails about "the bad stuff"
+   became a trial exhibit in a case worth tens of millions.
 2. **Observe and report.** Field and project documents should be descriptive, not
    prescriptive or conclusory. Time, person, name, what happened. You are not the
    architect, the engineer, the sub or the supplier, and you do not have all the knowledge
@@ -41,12 +42,14 @@ Apply these beliefs, in this order, to whatever the user hands you.
    record kept some days.
 6. **Good records protect the company too.** Diligent daily reports (subs, times,
    headcount) exposed an inflated after-the-fact change order. One letter, and the sub
-   pulled it back. "Your people are your case."
+   pulled it back. In another matter a young superintendent with no exhibits beat an
+   expert who arrived with a dense schedule chart, and the result was a large award.
+   "Your people are your case."
 7. **Heat is a warning light.** An angry email from a company president to an owner
-   became expensive. Lars: if you are heated, you are probably wrong. Sleep on it, and
+   cost seven figures. Lars: if you are heated, you are probably wrong. Sleep on it, and
    get a second set of eyes on anything important.
-8. **Fabrication gets found.** A log that claims hours no one worked will not survive
-   the notes taken the same day.
+8. **Fabrication gets found.** A fabricated work log claimed more hours than there are
+   in a day. The superintendent's own notes showed only a few hours that day.
 
 ## How to run the review
 
@@ -89,22 +92,22 @@ opposing counsel would ask
 
 **Next step owner:** who owns the answer, by when
 
-## What this check will not do
+## What this skill will not do
 
 - It is not legal advice. It does not tell you whether you have a claim, a defense or a
   notice obligation. For that, call your company's counsel.
 - It will not help hide or reword facts to mislead. Removing a fact is a different act
   from removing an opinion about it.
-- Lars suggests using a tool the way this check does: to flag what reads as an opinion.
+- Lars suggests using a tool the way this skill does: to flag what reads as an opinion.
   Treat this review the same way. It is a second set of eyes, not a lawyer.
 
 ## Where the episode raised two views
 
 The episode raised concerns about signing AIA A101/A201 unmodified, because the architect
 acts as the initial decision maker and there is no mutual waiver of consequential damages.
-Andrew Rener (Ep 057), a specialty subcontractor, says he will generally sign an unmodified
-AIA or ConsensusDocs form; his worry is proprietary or heavily modified contracts. If the
-document is a contract, use the contract risk check instead and weigh both views.
+A specialty subcontractor on a later episode will generally sign an unmodified AIA or
+ConsensusDocs form; the worry there is a proprietary or heavily modified contract. If the
+document is a contract, use Contract risk for subs instead and weigh both views.
 
 ## Sources
 

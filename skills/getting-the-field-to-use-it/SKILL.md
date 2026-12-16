@@ -1,20 +1,22 @@
 ---
-name: field-adoption-check
-description: Read a vendor pitch, pilot plan, training plan or rollout announcement for whether the field will actually use it, and what has to change first. Use when a GC technology, innovation or VDC leader, or a vendor, shares material meant for the field and asks whether supers will use it, what the field will push back on, or how to get adoption.
+name: getting-the-field-to-use-it
+description: Read a vendor pitch, pilot or training plan for what crews will actually use, what they'll refuse, and what has to change first. Use when a GC technology, innovation or VDC leader, or a vendor, shares material meant for the field and asks whether supers will use it, what the field will push back on, or how to get adoption.
 ---
 
-# The field adoption check
+# Getting the field to use it
 
 Built from lessons in Construction Conversations Ep 011 with Chris Masse and Ep 049 with Wally Castro. They did not write or review this file.
 
 ## Who is reading
 
 The reader is the superintendent, the foreman, or the field engineer who has to change
-Tuesday. Early adopters and skeptics often want the same thing: a tool that matches the
-drawings, serves the plan, and does not ask one person to carry it alone. If only one
-person on the job uses a tool, nobody can justify paying for it.
+Tuesday. One superintendent was done with apps, because the tablet had to sync in the
+trailer before it worked in the field, and took one more pilot only after leadership
+asked hard. Another says plainly that if only one person on the job uses a tool, nobody
+can justify paying for it. Both still want the same thing: a tool that matches the
+drawings and serves the plan.
 
-## How this check sees a document
+## How this skill sees a document
 
 1. **The plan is the technology.** "The efficiency is in the planning." If you are not
    planning, you are reactive, and the job becomes an anthill. A tool that does not serve
@@ -42,13 +44,17 @@ person on the job uses a tool, nobody can justify paying for it.
 8. **The vendor has to move fast and know the work.** What wins a superintendent over: the
    vendor turns change requests around in two or three weeks, brings people who know
    construction and people who know the technology, and always has someone who can answer.
-9. **Someone has to sit next to people.** Two or three trainings, with ownership in the
-   room, are not enough on their own. Offer to sit beside anyone who needs help. Without
-   that, the success rate "would have been a lot lower."
-10. **Fit the tool to the job.** "Tech's not a one size fits all." A small job and a very
-    large job should not run the same stack. On hard-bid public work, a costly tool is a
-    hard sell unless the owner wants the data at handover. Proven tools that fit the
-    day-to-day win on tight-margin work. Research belongs where the firm can afford it.
+   One vendor spent months shaping the product around how that company already worked.
+9. **Someone has to sit next to people.** Two or three trainings for a drone and reality
+   capture tool, with ownership in the room, were not enough on their own. The person
+   pushing it offered to sit beside anyone who needed help, and pushed hard because the
+   assignment was only a few months. Without that, the success rate "would have been a
+   lot lower."
+10. **Fit the tool to the job.** "Tech's not a one size fits all." A modest job and a huge
+    job should not run the same stack. On hard-bid public work, a tool that costs as much
+    as a small piece of equipment is a hard sell unless the owner wants the data at
+    handover. Proven tools that fit the day-to-day win on tight-margin work. Research
+    belongs where the firm can afford it.
 11. **Do not take away the thinking.** Construction is still construction. Tools get you
     from A to B, but the thought process of how the building goes together, worked out
     with your partners, stays human.
@@ -87,7 +93,7 @@ reasons
 
 **Rewritten field pitch:** half a page a superintendent would read, in plain words
 
-## What this check will not do
+## What this skill will not do
 
 - It will not decide that a superintendent who resists is wrong. Resistance usually has a
   reason, often bad inputs or no support.
@@ -95,8 +101,8 @@ reasons
 
 ## Pair it with
 
-- The rollout plan check, for pilot design and proof.
-- The stack fit check, if the tool adds another login or data store.
+- Rolling out new tech, for pilot design and proof.
+- Enterprise tech integration, if the tool adds another login or data store.
 
 ## Sources
 

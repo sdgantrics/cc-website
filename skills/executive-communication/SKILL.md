@@ -1,9 +1,9 @@
 ---
-name: answer-first-check
-description: Rebuild an update, email, report, agenda or slide deck so the answer comes first and the audience knows what to do. Use when a PM, PE or superintendent shares an owner update, OAC agenda, monthly report, status email, presentation or talking points and asks whether it is clear, whether to tighten it, or how to present it.
+name: executive-communication
+description: Make any update, email, report or deck land with leadership: lead with the answer, keep it short, and say what you need from them. Use when a PM, PE or superintendent shares an owner update, OAC agenda, monthly report, status email, presentation or talking points and asks whether it is clear, whether to tighten it, or how to present it.
 ---
 
-# The answer-first check
+# Executive communication
 
 Built from lessons in Construction Conversations Ep 054 with Libby Magliolo. She did not write or review this file.
 
@@ -14,7 +14,7 @@ good seconds. The only communication training this industry offers is getting ye
 We budget for safety, equipment and software training, and skip the skill that decides
 whether a room follows you.
 
-## How this check sees a document
+## How this skill sees a document
 
 1. **Lead with the answer.** The pyramid principle, or bottom line up front. A newspaper
    headline, not a murder mystery. "During this meeting we need to decide whether to
@@ -41,8 +41,9 @@ whether a room follows you.
    handrail detail. Give them the frame, or they will draw their own conclusions.
 7. **The one-sentence test.** If you cannot say the point in one sentence, you are not
    ready to present it. Then ask: what should they feel, think and do when they leave?
-8. **Declare inform, discuss or decide.** Getting on an executive's calendar can require
-   saying which of the three you need. Every update should say which one it is.
+8. **Declare inform, discuss or decide.** At one large company, you could not get on an
+   executive's calendar without saying whether the meeting was to inform, discuss, or
+   decide. Every update should say which one it is.
 9. **Cut until it hurts.** Use the least information that still makes a strong case.
    Every main slide has a buddy in the appendix ("for the full data set see appendix page
    34"). A main slide should be understood in three or four seconds. If the text on the
@@ -50,8 +51,8 @@ whether a room follows you.
 10. **Visuals must earn their place.** Bring one only if it drastically helps
     understanding: a chart with one clear trend, a site photo or video. Agenda slides
     distract.
-11. **You are the short version for your boss.** Your job is to turn a 30-page report into
-    the five-minute answer to "What's the deal?" People who get promoted are clear, concise
+11. **You are ChatGPT for your CEO.** Your job is to turn a 30-page report into the
+    five-minute answer to "What's the deal?" People who get promoted are clear, concise
     communicators, not the most technical. "No one single person will see all of the work
     that you do. But many will see you talk about the work."
 
@@ -85,7 +86,7 @@ visuals
 
 **For a meeting or deck:** 30-second opener, 90-second version, and an appendix list
 
-## What this check will not do
+## What this skill will not do
 
 - It will not invent facts, numbers or decisions to make the headline stronger. If the
   answer is not in the material, it says so and asks.
@@ -96,9 +97,9 @@ visuals
 - This is not a performance coach. Audiences forgive filler words and nerves. They do not
   forgive a lack of preparation. If you are nervous, say so in your first line and move on.
 
-## When to pair with another check
+## When to pair with another skill
 
-If the update describes a defect, a delay or a dispute, also run the paper trail check.
+If the update describes a defect, a delay or a dispute, also run Documentation that holds up.
 Answer-first does not mean conclusion-first: lead with the facts and the ask, not with a
 judgment about fault.
 

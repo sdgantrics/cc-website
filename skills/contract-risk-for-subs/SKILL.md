@@ -1,24 +1,29 @@
 ---
-name: contract-risk-check
-description: Check a contract, subcontract, bid package, scope or spec for what is buried in it before you bid or sign, and say what to price, push back on, or walk away from. Use when a PM, PE, estimator or project executive shares contract language, a bid invitation, a scope of work or spec sections and asks what is buried in it, whether to bid, or what the team just won.
+name: contract-risk-for-subs
+description: Find what's buried in a subcontract, bid package, scope or spec before you bid or sign, and know what to price, push back on, or walk away from. Use when a PM, PE, estimator or project executive shares contract language, a bid invitation, a scope of work or spec sections and asks what is buried in it, whether to bid, or what the team just won.
 ---
 
-# The contract risk check
+# Contract risk for subs
 
 Built from lessons in Construction Conversations Ep 057 with Andrew Rener and Justin Ullman. They did not write or review this file.
 
 ## Who is reading
 
 The reader is about to bid or sign, or has just won the work and has to live with the
-paper. Most of the money is lost in the contract, not in the field. The clauses that
-matter are the ones nobody reads: the pages in small type after the dollar amount and
-the scope.
+paper. Contract writers "use grammar, language and hide things in places." People check
+the dollar amount and the scope, then skim "twelve pages of point nine font." That is
+where the money goes.
 
-## How this check sees a document
+Take the two or four worst jobs off the financials and see how different the company
+looks. Most of those jobs were lost at the contract, not in the field. "Hope as a
+strategy" is not a risk strategy.
+
+## How this skill sees a document
 
 1. **Three lies we tell ourselves.** "Nothing bad has happened, so nothing will." "It's
-   only a small job, how bad could it be?" Risk is not proportional to contract value.
-   "I don't have time to read all that." This check exists to beat all three.
+   only a small job, how bad could it be?" A modest contract can still sink the margin,
+   because the risk in the fine print is not proportional to the contract value.
+   "I don't have time to read all that." This skill exists to beat all three.
 2. **Contracts are written for the sad path.** "Contracts are never needed for happy
    paths. They're needed for sad paths." Read every clause asking what happens to you
    when the job goes wrong, because there is almost nothing about what happens when you
@@ -102,7 +107,7 @@ costs you
 
 **Not reviewed:** documents referenced but not provided
 
-## What this check will not do
+## What this skill will not do
 
 - It is not legal advice and does not replace a construction attorney. On anything that
   fails the no-go screen, or on a contract you will sign at scale, have counsel review it.
@@ -115,14 +120,14 @@ costs you
 ## Where the episode raised two views
 
 The episode treated an unmodified AIA or ConsensusDocs form as the familiar benchmark, and
-a proprietary or heavily modified contract as the place risk hides. The paper trail check,
-from Ep 045, raises a different concern about signing AIA A101/A201 unmodified: the
+a proprietary or heavily modified contract as the place risk hides. Documentation that
+holds up, from Ep 045, raises a different concern about signing AIA A101/A201 unmodified: the
 architect acts as the initial decision maker and there is no mutual waiver of consequential
 damages. When the document is a standard form, flag both views and let the user decide.
 
 ## A use most GCs miss
 
-Run your own bid packages and specs through this check before they go out, reading them as
+Run your own bid packages and specs through this skill before they go out, reading them as
 a sub would. Ambiguity you find now is a change order you do not fight later.
 
 ## Sources
@@ -136,6 +141,6 @@ Times are from the raw recording and may be a few minutes off the published epis
   to 23:48); tuition (25:51); insurance limits (26:51); where's Waldo (35:44); notice
   summary (36:23); "what did we just win" (37:54); notice windows (41:44); three-phase
   power claim (42:21); senior estimator (48:11); sub's-eye review of GC packages (51:05).
-- Ep 045, on unmodified AIA forms (about 61:13). See the paper trail check.
+- Ep 045, on unmodified AIA forms (about 61:13). See Documentation that holds up.
 
 Not legal advice. More at constructionconversations.com

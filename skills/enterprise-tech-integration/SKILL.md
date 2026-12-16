@@ -1,9 +1,9 @@
 ---
-name: stack-fit-check
-description: Read a technology strategy, stack proposal or vendor pitch for what it replaces, what it adds, and whether it fits the rest of the work. Use when a GC technology, innovation, VDC or operations leader shares a strategy, roadmap, proposal or pitch and asks whether it fits the stack, whether it is worth it, or what the bigger picture is.
+name: enterprise-tech-integration
+description: Check a tech strategy, stack proposal or vendor pitch for what it replaces, what it adds, and whether it fits the rest of your systems. Use when a GC technology, innovation, VDC or operations leader shares a strategy, roadmap, proposal or pitch and asks whether it fits the stack, whether it is worth it, or what the bigger picture is.
 ---
 
-# The stack fit check
+# Enterprise tech integration
 
 Built from lessons in Construction Conversations Ep 013 with Hannu Lindberg. He did not write or review this file.
 
@@ -14,7 +14,7 @@ project, not pick the best app for one desk. One hype cycle already played out: 
 early BIM years, "we thought it was going to solve all of our problems." The same
 excitement is around AI now.
 
-## How this check sees a document
+## How this skill sees a document
 
 1. **Eliminate, do not add.** "Don't bring in just another point solution. Bring in
    something that's going to eliminate two or three other solutions." A project has about
@@ -45,12 +45,13 @@ excitement is around AI now.
 8. **Contracts and owners limit what tools can do.** Design models are not contractual
    deliverables, so they are often not good enough to build from. Fabrication models
    (steel, mechanical) are accurate because they have to be. Owners resist paying soft
-   costs in preconstruction, then spend freely once construction starts. Bringing trade
-   partners on during preconstruction to model their work can pull the schedule forward.
+   costs in preconstruction, then spend freely once construction starts. On a large
+   hospital job, a GC brought the trade partners on during preconstruction to model their
+   work, and the schedule accelerated twice.
    Many teams are "handcuffed by the contracts we sign."
 9. **Prefab needs repetition and early decisions.** It works where there is repetition
    (bathroom pods, exterior panels, electrical rooms on skids for data centers) and when
-   decisions are made early in design. A mistake repeated across many pieces is a big
+   decisions are made early in design. A mistake repeated across 100 pieces is a big
    problem.
 
 ## How to run the review
@@ -89,7 +90,7 @@ integrations)
 
 **What would make this a repeatable recipe:** defined outcome, owner, rollout steps
 
-## What this check will not do
+## What this skill will not do
 
 - It does not rank vendors. It tests fit with the rest of your stack and your way of
   working.
@@ -99,8 +100,8 @@ integrations)
 
 ## Pair it with
 
-- The rollout plan check, for the pilot design and proof plan.
-- The field adoption check, to read the same proposal as the superintendent who has to use
+- Rolling out new tech, for the pilot design and proof plan.
+- Getting the field to use it, to read the same proposal as the superintendent who has to use
   it.
 
 ## Sources
