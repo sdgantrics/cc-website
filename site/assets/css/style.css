@@ -613,8 +613,14 @@ a.tx-time:hover { color: var(--crane-hover); }
     width: 100%;
     box-sizing: border-box;
     text-align: center;
-    padding-left: 6px;
-    padding-right: 6px;
+  }
+  .skill-view > summary,
+  .skill-copy,
+  .skill-dl {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding: 14px 8px;
+    white-space: nowrap;
   }
 }
 
