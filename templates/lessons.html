@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The 50 Most Expensive Lessons | Construction Conversations</title>
-<meta name="description" content="Fifty hard-won lessons from the people on Construction Conversations, attributed and linked to the episode where they said it.">
+<title>Free AI Skills | Construction Conversations</title>
+<meta name="description" content="Free files built from the Construction Conversations podcast. Paste them into ChatGPT, Copilot or Claude with your own document. No email required.">
 <link rel="icon" type="image/png" href="assets/img/cc-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 </script>
 {{PAGEFIND_HEAD}}
 </head>
-<body>
+<body class="skills-page">
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -30,27 +30,70 @@
 
 <section class="page-head studs">
   <div class="wrap">
-    <span class="stamp orange" style="display:block; margin-bottom:18px;">The Field Deck · from {{LESSON_COUNT}} conversations</span>
-    <h1 class="display">The 50 most expensive lessons</h1>
-    <p class="lede" style="max-width:640px;">Each one cost somebody a project, a client, or a career. Each card carries what it cost, the exact words of the person who paid it, and the move to make next time. Grouped by the situation you are in, not by theme.</p>
-    <div class="search-row filters" id="role-filter">
-      <button class="filter active" data-role="">All 50</button>
-      <button class="filter" data-role="Super">For Supers</button>
-      <button class="filter" data-role="PM">For PMs</button>
-      <button class="filter" data-role="Exec">For Execs &amp; Owners</button>
-      <button class="filter" data-role="Founder">For Founders</button>
+    <span class="stamp orange">Free AI skills · from the show</span>
+    <h1 class="display">The podcast's lessons, built into your AI.</h1>
+    <p class="lede">Free files built from the podcast's conversations. They work in ChatGPT, Copilot or Claude. No email required.</p>
+    <p class="skill-cta"><a class="btn btn-primary" href="#skills">Browse the skills</a></p>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-label">01 / Three steps</div>
+    <h2 class="display">How to use it</h2>
+    <ol class="skill-steps">
+      <li>
+        <p class="stamp orange">01</p>
+        <h3>Pick a skill</h3>
+        <p>Choose the guest or the book that fits the document in front of you.</p>
+      </li>
+      <li>
+        <p class="stamp orange">02</p>
+        <h3>Copy or download it</h3>
+        <p>Copy puts the whole file on your clipboard. Download saves the text file.</p>
+      </li>
+      <li>
+        <p class="stamp orange">03</p>
+        <h3>Paste it into your AI</h3>
+        <p>Paste the file into ChatGPT, Copilot or Claude, along with your document.</p>
+      </li>
+    </ol>
+    <p class="skill-note">Using Claude? Download the Claude version and upload it as a skill.</p>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="sec-label">02 / The shelf</div>
+    <h2 class="display">From the guests</h2>
+    <div class="search-row filters" id="library-filter">
+      <button type="button" class="filter active" data-filter="" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="pm" aria-pressed="false">For PMs, PEs and supers</button>
+      <button type="button" class="filter" data-filter="tech" aria-pressed="false">For tech and innovation leaders</button>
     </div>
-    <div class="hero-ctas" style="margin-top:20px;">
-      <a class="btn btn-ghost" href="assets/cc-expensive-lessons-deck.pdf" download data-event="Deck PDF">Full deck (PDF)</a>
-      <a class="btn btn-ghost" href="assets/cc-expensive-lessons-super.pdf" download data-event="Deck PDF Super">Superintendent edition</a>
-      <a class="btn btn-ghost" href="assets/cc-expensive-lessons-pm.pdf" download data-event="Deck PDF PM">PM edition</a>
-      <a class="btn btn-ghost" href="assets/cc-expensive-lessons-exec.pdf" download data-event="Deck PDF Exec">Exec edition</a>
+    <div class="skill-grid" id="guest-shelf" data-pagefind-body>
+{{GUEST_SKILLS}}
     </div>
   </div>
 </section>
-<section class="block" style="padding-top:36px;" data-pagefind-body>
+
+<section class="block" id="books">
   <div class="wrap">
-{{LESSONS}}
+    <div class="sec-label">03 / The books</div>
+    <h2 class="display">From the books we keep quoting</h2>
+    <div class="skill-grid skill-grid-books" data-pagefind-body>
+{{BOOK_SKILLS}}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="field-memory">
+  <div class="wrap">
+    <article class="skill-fm">
+      <p class="stamp orange">Field Memory</p>
+      <h2 class="display">Keep your own lessons, one text a week.</h2>
+      <a class="btn btn-ghost" href="field-memory.html">Open Field Memory</a>
+    </article>
   </div>
 </section>
 
@@ -58,6 +101,14 @@
   <div class="wrap">
     <div class="sec-label">Construction Briefs</div>
     {{NEWSLETTER}}
+  </div>
+</section>
+
+<section class="block" id="fine-print">
+  <div class="wrap">
+    <div class="sec-label">Fine print</div>
+    <p class="skill-fine">Built from Construction Conversations episodes. Not legal advice for your jurisdiction. Guests are credited and are not responsible for how you use these. Review what your AI gives back before you send it.</p>
+    <p class="skill-fine">Book skills are based on ideas from the book. Not endorsed by the authors.</p>
   </div>
 </section>
 

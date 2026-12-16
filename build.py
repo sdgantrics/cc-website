@@ -11,6 +11,8 @@ Fetches the Podbean RSS feed and regenerates the site from templates/:
   data/episodes/*.json - normalized chapters + transcript (build output)
   site/start.html      - Start Here hub (listening paths from paths.json)
   site/start/*.html    - one page per listening path
+  site/lessons.html    - free AI skills library (extras.build_skills)
+  site/404.html        - old lesson-deck URLs send the browser to the library
 
 Design lives in the templates and site/assets/css/style.css; this script
 only fills in episode data at the {{...}} markers.
@@ -537,7 +539,8 @@ def build():
     tpl_dir = ROOT / "templates"
     extras.build_articles(articles, episodes, tpl_dir)
     extras.build_tools(tools, tpl_dir)
-    extras.build_lessons(lessons_data, tpl_dir)
+    extras.build_skills(tpl_dir)
+    extras.build_not_found(tpl_dir)
     build_search(tpl_dir)
     extras.build_reviews(extras.load_reviews(offline), tpl_dir)
     extras.build_join(extras.load_stories(), tpl_dir)

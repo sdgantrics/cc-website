@@ -10,7 +10,7 @@ from the Podbean RSS feed.
 - `site/` — the deployable output (this folder is what gets hosted)
 - `build.py` — fetches the Podbean feed and regenerates `site/` from those
   templates: home, the episode list, one page per episode, sponsors, search,
-  and Start Here. `extras.py` adds articles, tools, lessons, reviews, join,
+  and Start Here. `extras.py` adds articles, tools, the skills library, reviews, join,
   stories, field-read, and field-memory in the same run.
 - `transcripts.py` — during that same build, downloads each episode's
   chapters and transcript (see Transcripts and chapters)
@@ -28,12 +28,14 @@ from the Podbean RSS feed.
 | Episode chapters, quotes, guest line, mentions | `data/chapters/<slug>.json` for quotes, mentions, the guest line, and any chapter list you write. Feed chapters and the full transcript fill in at build time. | edit the JSON to override chapters or add quotes; see Transcripts and chapters |
 | Articles (`articles.html`, `articles/*`) | `articles/<slug>.md` (front matter + HTML body) | add a file per Recap / Insider Take / Debrief |
 | Tools database (`tools.html`, `assets/tools.csv`) | `data/radar.json` (the company list), `data/tools.json` (practitioner mentions matched onto those companies), `data/radar_exclude.json` (majors left off the page) | edit the JSON, rebuild. A company a guest used, or one the show covered, goes in "Proven on the show". The rest of the radar is one line each. Episode pages list Practitioner mentions only. |
-| The 50 lessons (`lessons.html`). The page links `assets/cc-expensive-lessons-deck.pdf` plus `-super`, `-pm`, and `-exec`. | `data/lessons.json` | edit JSON, rebuild, then `python3 make_deck.py` (prints those four PDFs; Chrome's path is set in that script) |
+| Free AI skills (`lessons.html`, `skills/<slug>/SKILL.md`, `site/skills/<slug>.md` and `.zip`) | `skills/<slug>/SKILL.md` for the file, `data/skills.json` for the card (title, credit, filter, one-liner, try-it prompt) | edit the file or the JSON, then rebuild. Book files carry a "not endorsed" line under the credit. |
 | Reviews (`reviews.html`) | Apple RSS at build time, cached in `data/reviews.json` | add non-Apple reviews by hand to the cache with `"source": "LinkedIn"` |
 | Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
 | From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
 
-Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. The top nav is Episodes, Articles, Field Memory (NEW tag, directly before Join In), Join In, and The 50 Lessons. Tools is a footer link. Start Here and Field Read stay on the site and are not in the top nav. The listening paths lead the episodes page at `episodes.html#start`.
+Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. The top nav is Episodes, Articles, Field Memory (NEW tag, directly before Join In), Join In, and Free AI Skills. Tools is a footer link. Start Here and Field Read stay on the site and are not in the top nav. The listening paths lead the episodes page at `episodes.html#start`.
+
+The old lesson decks are gone. `site/404.html` sends a missing request for those PDF names, or for `50-lessons.html`, to `/lessons.html`. A visit to `lessons.html#l12` or `#s1` stays on the library. `data/lessons.json` is still read at build time so episode pages keep their search role tags. It is not a public page.
 
 ## Transcripts and chapters
 
@@ -71,7 +73,7 @@ The first build needs network access to Podbean. `--offline` still renders an ep
 
 ## Search
 
-Search covers episode pages, `lessons.html`, `tools.html`, and article pages. Nav, footers, the newsletter, sponsor blocks, and audio players are left out of the index with `data-pagefind-body` and `data-pagefind-ignore`. Filters (type, role, path, guest, year) and the title, guest, and date are `data-pagefind-filter` / `data-pagefind-meta`. Lesson cards and chapter titles use `data-pagefind-weight` so they rank above a passing line in a transcript.
+Search covers episode pages, `lessons.html`, `tools.html`, and article pages. Nav, footers, the newsletter, sponsor blocks, and audio players are left out of the index with `data-pagefind-body` and `data-pagefind-ignore`. The skill file text on `lessons.html` is ignored the same way, so a search hit is the card, not the whole instruction file. Filters (type, role, path, guest, year) and the title, guest, and date are `data-pagefind-filter` / `data-pagefind-meta`. Skill titles and chapter titles use `data-pagefind-weight` so they rank above a passing line in a transcript.
 
 Pagefind runs after `build.py`. It writes a fragmented index under `site/pagefind/` (gitignored). The browser does not load that index until someone uses a search box, and a query fetches only the fragments for its words, not one JSON file of the whole archive.
 
