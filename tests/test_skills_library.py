@@ -64,14 +64,14 @@ class SkillFilesTest(unittest.TestCase):
             self.assertEqual(row["one_liner"], extras.first_sentence(fm["description"]))
 
     def test_zip_has_the_folder_at_the_top(self):
-        raw = b"---\nname: trial-lawyer-lens\ndescription: Test.\n---\n\n# Hi\n"
+        raw = b"---\nname: sample-skill\ndescription: Test.\n---\n\n# Hi\n"
         dest = ROOT / "site" / "skills" / "_zip-test.zip"
         dest.parent.mkdir(parents=True, exist_ok=True)
         try:
-            extras.write_skill_zip(dest, "trial-lawyer-lens", raw)
+            extras.write_skill_zip(dest, "sample-skill", raw)
             with zipfile.ZipFile(dest) as zf:
-                self.assertEqual(zf.namelist(), ["trial-lawyer-lens/SKILL.md"])
-                self.assertEqual(zf.read("trial-lawyer-lens/SKILL.md"), raw)
+                self.assertEqual(zf.namelist(), ["sample-skill/SKILL.md"])
+                self.assertEqual(zf.read("sample-skill/SKILL.md"), raw)
         finally:
             dest.unlink(missing_ok=True)
 
@@ -99,8 +99,8 @@ class SkillFilesTest(unittest.TestCase):
             self.assertTrue(full.endswith(panel), skill_md.parent.name)
             self.assertIn("name:", full[: panel and full.index(panel)])
         card = extras.skill_card({
-            "slug": "trial-lawyer-lens",
-            "title": "The trial lawyer's read",
+            "slug": "paper-trail-check",
+            "title": "The paper trail check",
             "shelf": "guest",
             "filter": "pm",
             "for": "For PMs, PEs and supers",
@@ -108,12 +108,12 @@ class SkillFilesTest(unittest.TestCase):
             "one_liner": "Read it.",
             "prompt": "Read this.",
             "legal": "",
-            "_text": (ROOT / "skills" / "trial-lawyer-lens" / "SKILL.md").read_text(),
+            "_text": (ROOT / "skills" / "paper-trail-check" / "SKILL.md").read_text(),
         })
         pre = card.split('<pre class="skill-file"', 1)[1].split("</pre>", 1)[0]
-        self.assertIn("# The trial lawyer&#x27;s read", pre)
-        self.assertNotIn("name: trial-lawyer-lens", pre)
-        self.assertIn('data-copy-file="skills/trial-lawyer-lens.md"', card)
+        self.assertIn("# The paper trail check", pre)
+        self.assertNotIn("name: paper-trail-check", pre)
+        self.assertIn('data-copy-file="skills/paper-trail-check.md"', card)
 
     def test_procore_line_is_unchanged(self):
         text = (ROOT / "skills" / "ops-executive-rollout-lens" / "SKILL.md").read_text()

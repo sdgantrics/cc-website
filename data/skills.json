@@ -1,21 +1,21 @@
 {
   "skills": [
     {
-      "slug": "trial-lawyer-lens",
-      "title": "The trial lawyer's read",
+      "slug": "paper-trail-check",
+      "title": "The paper trail check",
       "shelf": "guest",
       "filter": "pm",
       "for": "For PMs, PEs and supers",
       "credits": [
         {
-          "text": "Garrett Mott, construction trial lawyer, with Lars",
+          "text": "Lessons from Ep 045 with Garrett Mott and Lars Herman",
           "episode": "ep-045",
-          "label": "Ep 045"
+          "link_phrase": "Ep 045"
         }
       ],
-      "one_liner": "Read any project document the way a construction trial lawyer would read it years later in front of a jury.",
-      "prompt": "Read this daily log the way a construction trial lawyer would read it years later in front of a jury. Point out the lines that could hurt us, and rewrite those lines so they state only what we observed.",
-      "legal": "Not legal advice."
+      "one_liner": "Check any project document for lines that could hurt you if it's read years later in a dispute, and rewrite them to say only what you observed.",
+      "prompt": "Read this daily log the way it could be read years later in a dispute. Point out the lines that could hurt us, and rewrite those lines so they state only what we observed.",
+      "legal": ""
     },
     {
       "slug": "subcontract-risk-lens",

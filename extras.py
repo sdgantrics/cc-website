@@ -889,11 +889,17 @@ def write_skill_zip(dest: Path, slug: str, raw: bytes) -> None:
 def _skill_credit_html(skill, base: str) -> str:
     bits = []
     for credit in skill.get("credits") or []:
-        text = esc(credit.get("text") or "")
+        raw_text = credit.get("text") or ""
         episode = credit.get("episode") or ""
-        if episode:
-            label = esc(credit.get("label") or episode)
-            text += f' · <a href="{base}episodes/{esc(episode)}.html">{label}</a>'
+        phrase = credit.get("link_phrase") or ""
+        if episode and phrase and phrase in raw_text:
+            linked = f'<a href="{base}episodes/{esc(episode)}.html">{esc(phrase)}</a>'
+            text = esc(raw_text).replace(esc(phrase), linked, 1)
+        else:
+            text = esc(raw_text)
+            if episode:
+                label = esc(credit.get("label") or episode)
+                text = f'{text} · <a href="{base}episodes/{esc(episode)}.html">{label}</a>' if text else f'<a href="{base}episodes/{esc(episode)}.html">{label}</a>'
         if text:
             bits.append(text)
     return " · ".join(bits)
