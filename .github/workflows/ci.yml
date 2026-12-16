@@ -9,6 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Run unit tests
+        run: python3 -m unittest tests.test_skills_library -v
+
       - name: Build site from Podbean feed
         run: python3 build.py
 

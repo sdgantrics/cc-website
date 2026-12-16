@@ -22,7 +22,7 @@
     { short: ['pay app', 'pay apps'], long: 'pay application', rewrite: false }
   ];
 
-  var TYPE_ORDER = ['Episode', 'Roundtable', 'Lesson', 'Tool', 'Article'];
+  var TYPE_ORDER = ['Episode', 'Roundtable', 'Skill', 'Tool', 'Article'];
   var ROLE_ORDER = ['Super', 'PM', 'Exec', 'Founder'];
   var selected = { type: '', role: '', path: '', guest: '', year: '' };
   var filterCatalog = null;
@@ -246,7 +246,7 @@
     return m;
   }
 
-  // Transcript paragraphs stay under lesson cards and chapter titles even
+  // Transcript paragraphs stay under weighted titles and chapter titles even
   // when a page mentions the words many times.
   function bandOf(anchorId) {
     if (/^(t|c)-\d+$/.test(anchorId)) return 2;
@@ -359,7 +359,7 @@
       play = '<a class="hit-play" href="' + esc(playHref) + '" data-event="Search Play From Here">Play from here</a>';
       if (/episodes\//.test(href)) href = playHref;
     }
-    var titleClass = (type === 'Lesson' || type === 'Tool' || type === 'Article') ? 'hit-title hit-title-text' : 'hit-title';
+    var titleClass = (type === 'Skill' || type === 'Tool' || type === 'Article') ? 'hit-title hit-title-text' : 'hit-title';
     return (
       '<article class="archive-hit" tabindex="-1" data-type="' + esc(type) + '">' +
         '<p class="stamp hit-kicker">' + esc(kicker) + '</p>' +

@@ -251,24 +251,81 @@ if (toolSearch) {
   });
 }
 
-// Field deck role filter
-var roleBar = document.getElementById('role-filter');
-if (roleBar) {
-  roleBar.addEventListener('click', function (e) {
+// Skills library: guest-shelf filters, copy, and old card anchors.
+var libraryBar = document.getElementById('library-filter');
+if (libraryBar) {
+  libraryBar.addEventListener('click', function (e) {
     var btn = e.target.closest('.filter');
     if (!btn) return;
-    roleBar.querySelectorAll('.filter').forEach(function (b) { b.classList.toggle('active', b === btn); });
-    var role = btn.dataset.role;
-    document.querySelectorAll('.lesson[data-roles]').forEach(function (c) {
-      c.style.display = (!role || c.dataset.roles.split(' ').indexOf(role) !== -1) ? '' : 'none';
+    libraryBar.querySelectorAll('.filter').forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    document.querySelectorAll('.sit-block').forEach(function (b) {
-      var any = Array.prototype.some.call(b.querySelectorAll('.lesson'), function (c) { return c.style.display !== 'none'; });
-      b.style.display = any ? '' : 'none';
+    var filter = btn.dataset.filter || '';
+    document.querySelectorAll('#guest-shelf .skill-card').forEach(function (card) {
+      card.hidden = !!(filter && card.dataset.filter !== filter);
     });
-    if (window.plausible) plausible('Deck Filter: ' + (role || 'All'));
+    if (window.plausible) plausible('Library Filter: ' + btn.textContent.trim());
   });
 }
+
+if (document.getElementById('guest-shelf') && /^#(l|s)\d+$/i.test(location.hash)) {
+  if (window.history && history.replaceState) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.scrollTo(0, 0);
+}
+
+function markCopied(btn) {
+  var original = btn.getAttribute('data-label') || btn.textContent;
+  btn.textContent = 'Copied';
+  window.setTimeout(function () { btn.textContent = original; }, 1600);
+}
+
+function copyText(btn, text) {
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      markCopied(btn);
+    } catch (err) {
+      btn.textContent = 'Try again';
+    }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { markCopied(btn); }, fallback);
+  } else {
+    fallback();
+  }
+}
+
+document.addEventListener('click', function (e) {
+  var fileBtn = e.target.closest('[data-copy-file]');
+  if (fileBtn) {
+    var url = fileBtn.getAttribute('data-copy-file');
+    fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('bad');
+      return res.text();
+    }).then(function (text) {
+      copyText(fileBtn, text);
+    }, function () {
+      fileBtn.textContent = 'Try again';
+    });
+    return;
+  }
+  var promptBtn = e.target.closest('[data-copy-for]');
+  if (!promptBtn) return;
+  var node = document.getElementById(promptBtn.getAttribute('data-copy-for'));
+  if (node) copyText(promptBtn, node.textContent);
+});
 
 // ---------------------------------------------------------------------------
 // Field Read nominations. One host constant. The form posts JSON here.
