@@ -1572,6 +1572,20 @@ Start at the bottom of the pyramid. The first level scoring low, or with bad exa
   <div class="hazard"></div>
 </footer>
 
+<template id="skill-nl-ask">
+  <aside class="skill-nl" data-pagefind-ignore>
+    <div class="skill-nl-top">
+      <p class="skill-nl-line">Want a new skill when we make one? Get Construction Briefs.</p>
+      <button type="button" class="skill-nl-dismiss" aria-label="No thanks"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <form class="nl-form" action="https://constructionbriefs.substack.com/subscribe" method="get" data-event="Skills Newsletter Submit">
+      <input type="hidden" name="utm_source" value="skills-ask">
+      <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </aside>
+</template>
+
 <script src="assets/js/site.js"></script>
 </body>
 </html>
