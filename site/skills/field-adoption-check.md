@@ -22,8 +22,8 @@ person on the job uses a tool, nobody can justify paying for it.
 2. **Trust comes before use.** The field's first question is "Is this even accurate? Does
    it match my drawings?" People spent years proving a robotic total station right because
    nobody believed it. Show the field how the information is made and how to check it.
-3. **Bad inputs kill good tools.** "You wouldn't give a shitty drawing, so why are you
-   giving us a shitty model?" The model becomes the thing the field builds from, and it
+3. **Bad inputs kill good tools.** "You wouldn't give a bad drawing, so why are you
+   giving us a bad model?" The model becomes the thing the field builds from, and it
    feeds every other tool. Tools force better planning, better drawings and accountable
    consultants. If one party will not do the upfront work, the tool may not fit the job.
 4. **Bring the foreman in.** Trade foremen still meet a model for the first time while

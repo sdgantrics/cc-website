@@ -31,8 +31,8 @@ tool tends to inherit the rollout. Initiative fatigue is real.
 5. **Usage data, not anecdotes.** Require vendors to provide usage dashboards. A field
    leader's memory of heavy use and the dashboard can disagree. Plan the vendor's customer
    success cadence (weekly, then every two weeks, then monthly) and what they will report.
-6. **Big switches need a "speak now" moment.** For the Procore-to-Autodesk switch, about
-   30 people across roles sat in three demo calls, then a "speak now" meeting. He was
+6. **Big switches need a "speak now" moment.** For the Procore-to-Autodesk switch, people
+   across roles sat in three demo calls, then a "speak now" meeting. He was
    open about the cost reason (an audit overage with no credit back). There was very little
    pushback.
 7. **Fatigue is real; know when to stop.** After a run of changes, a company can be in a
