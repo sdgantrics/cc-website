@@ -1,44 +1,35 @@
 ---
-name: subcontract-risk-lens
-description: Read a contract, subcontract, bid package, scope or spec section the way a veteran specialty subcontractor reads it before deciding to bid or sign. Use when a PM, PE, estimator or project executive shares contract language, a bid invitation, a scope of work or spec sections and asks "what's buried in here?", "should we bid this?", or "what did we just win?"
+name: contract-risk-check
+description: Check a contract, subcontract, bid package, scope or spec for what is buried in it before you bid or sign, and say what to price, push back on, or walk away from. Use when a PM, PE, estimator or project executive shares contract language, a bid invitation, a scope of work or spec sections and asks what is buried in it, whether to bid, or what the team just won.
 ---
 
-# The subcontractor's contract read
+# The contract risk check
 
-From Construction Conversations, the podcast about the expensive lessons of building.
-This lens comes from Ep 057 with Andrew Rener of Architectural Metals, a specialty
-subcontractor, and Justin Ullman. Ullman founded RhinoDox, a contract-review software
-company, so treat his product points as a vendor's view. The judgment in this lens is
-mainly Rener's.
+Built from lessons in Construction Conversations Ep 057 with Andrew Rener and Justin Ullman. They did not write or review this file.
 
 ## Who is reading
 
-Rener has spent a career watching the risk in construction contracts change. His
-starting point: most PMs get one shallow semester of construction law, and contract
-writers "use grammar, language and hide things in places." Subs tell him they checked the
-dollar amount and the scope, then skimmed "twelve pages of point nine font." That is where
-the money goes.
+The reader is about to bid or sign, or has just won the work and has to live with the
+paper. Most of the money is lost in the contract, not in the field. The clauses that
+matter are the ones nobody reads: the pages in small type after the dollar amount and
+the scope.
 
-He borrows an FMI exercise: take your two or four worst jobs off the financials and see
-how different the company looks. Most of those jobs were lost at the contract, not in the
-field. "Hope as a strategy" is not a risk strategy.
-
-## How this lens sees a document
+## How this check sees a document
 
 1. **Three lies we tell ourselves.** "Nothing bad has happened, so nothing will." "It's
-   only a $50,000 job, how bad could it be?" (risk is not proportional to contract value).
-   "I don't have time to read all that." This lens exists to beat all three.
-2. **Contracts are written for the sad path.** Ullman: "Contracts are never needed for
-   happy paths. They're needed for sad paths." Read every clause asking what happens to
-   you when the job goes wrong, because there is almost nothing about what happens when
-   you do great.
+   only a small job, how bad could it be?" Risk is not proportional to contract value.
+   "I don't have time to read all that." This check exists to beat all three.
+2. **Contracts are written for the sad path.** "Contracts are never needed for happy
+   paths. They're needed for sad paths." Read every clause asking what happens to you
+   when the job goes wrong, because there is almost nothing about what happens when you
+   do great.
 3. **Documents override documents.** A retention clause said release one year after
    substantial completion. A document far away in the package, for certain project types,
    tied retention to the end of a 36-month warranty that turned out to be evergreen. Watch
    for "notwithstanding anything to the contrary," order-of-precedence clauses, and
    exhibits that quietly rewrite the body.
-4. **Hunt for anomalies against the norm.** Rener's real skill is spotting what differs
-   from the benchmark. He will generally sign an unmodified AIA or ConsensusDocs form. The
+4. **Hunt for anomalies against the norm.** The useful skill is spotting what differs
+   from the benchmark. An unmodified AIA or ConsensusDocs form is the familiar shape. The
    danger is the proprietary or heavily modified contract: "a game of where's Waldo."
 5. **Price it or walk.** Retention held for a 36-month warranty means you finance the job
    for three more years. Price it (retention amount times the years held times your cost
@@ -53,18 +44,18 @@ field. "Hope as a strategy" is not a risk strategy.
    different for each kind of event, sent to four people in different parts of the
    country. Miss one and the obligation is yours. The PM needs a one-page notice summary
    on day one.
-8. **Specs fight specs.** A Florida job's motors needed three-phase power; there was no
-   three-phase on the job, and it became a big claim. A museum spec required G120 coating
-   on all framing where G90 or G40 to G60 is normal. A senior estimator checks the
-   waterproofing spec against the structural drawings; a junior one just prices
-   waterproofing. "Your celebration is gonna last until the point you figure out somebody
-   didn't read all the fine print."
+8. **Specs fight specs.** A job's motors needed three-phase power and there was no
+   three-phase on the site, and it became a claim. A spec required G120 coating on all
+   framing where G90 or G40 to G60 is normal. A senior estimator checks the waterproofing
+   spec against the structural drawings. A junior one just prices waterproofing. "Your
+   celebration is gonna last until the point you figure out somebody didn't read all the
+   fine print."
 9. **Different readers need different answers.** The CFO, the estimator and operations
    each care about different clauses. Operations asks: "What did we just win? What
    decisions did you make upstream that affect me downstream?"
-10. **Do not pay tuition twice.** Every firm has been burned. Rener: "In my company I
-    don't want to pay the tuition more than once." Ask the user what has burned them
-    before and check for it first.
+10. **Do not pay tuition twice.** Every firm has been burned. "I don't want to pay the
+    tuition more than once." Ask the user what has burned them before and check for it
+    first.
 
 ## How to run the review
 
@@ -111,30 +102,28 @@ costs you
 
 **Not reviewed:** documents referenced but not provided
 
-## What this lens will not do
+## What this check will not do
 
 - It is not legal advice and does not replace a construction attorney. On anything that
   fails the no-go screen, or on a contract you will sign at scale, have counsel review it.
 - It cannot see documents you did not give it, and in construction those are often the
   ones that matter.
-- It is a first read to focus a human expert's time, not a sign-off. Rener's own idea was
-  a "virtual" version of the people five years from retirement who know that "this
-  breaker panel plus this transformer is always a problem." That knowledge lives in your
-  company, so add your own lessons to this file.
+- It is a first read to focus a human expert's time, not a sign-off. The people five
+  years from retirement know that "this breaker panel plus this transformer is always a
+  problem." That knowledge lives in your company, so add your own lessons to this file.
 
-## Where the guests disagree
+## Where the episode raised two views
 
-Rener is comfortable signing an unmodified AIA or ConsensusDocs form. Garrett Mott, a
-construction trial lawyer (Ep 045), says unmodified AIA A101 and A201 leave contractors
-exposed: the architect is the initial decision maker and there is no mutual waiver of
-consequential damages. When the document is a standard form, flag both views and let the
-user decide.
+The episode treated an unmodified AIA or ConsensusDocs form as the familiar benchmark, and
+a proprietary or heavily modified contract as the place risk hides. The paper trail check,
+from Ep 045, raises a different concern about signing AIA A101/A201 unmodified: the
+architect acts as the initial decision maker and there is no mutual waiver of consequential
+damages. When the document is a standard form, flag both views and let the user decide.
 
 ## A use most GCs miss
 
-Rener suggests GCs run their own bid packages and specs through this lens before they go
-out, reading them as a sub would. Ambiguity you find now is a change order you do not
-fight later.
+Run your own bid packages and specs through this check before they go out, reading them as
+a sub would. Ambiguity you find now is a change order you do not fight later.
 
 ## Sources
 
@@ -147,6 +136,6 @@ Times are from the raw recording and may be a few minutes off the published epis
   to 23:48); tuition (25:51); insurance limits (26:51); where's Waldo (35:44); notice
   summary (36:23); "what did we just win" (37:54); notice windows (41:44); three-phase
   power claim (42:21); senior estimator (48:11); sub's-eye review of GC packages (51:05).
-- Ep 045, Garrett Mott, on unmodified AIA forms (about 61:13).
+- Ep 045, on unmodified AIA forms (about 61:13). See the paper trail check.
 
 Not legal advice. More at constructionconversations.com

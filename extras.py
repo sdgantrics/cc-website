@@ -892,9 +892,17 @@ def _skill_credit_html(skill, base: str) -> str:
         raw_text = credit.get("text") or ""
         episode = credit.get("episode") or ""
         phrase = credit.get("link_phrase") or ""
-        if episode and phrase and phrase in raw_text:
-            linked = f'<a href="{base}episodes/{esc(episode)}.html">{esc(phrase)}</a>'
-            text = esc(raw_text).replace(esc(phrase), linked, 1)
+        links = list(credit.get("links") or [])
+        if not links and episode and phrase:
+            links = [{"episode": episode, "phrase": phrase}]
+        if links:
+            text = esc(raw_text)
+            for link in links:
+                bit = link.get("phrase") or ""
+                ep = link.get("episode") or ""
+                if bit and ep and esc(bit) in text:
+                    linked = f'<a href="{base}episodes/{esc(ep)}.html">{esc(bit)}</a>'
+                    text = text.replace(esc(bit), linked, 1)
         else:
             text = esc(raw_text)
             if episode:

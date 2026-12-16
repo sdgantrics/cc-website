@@ -18,93 +18,90 @@
       "legal": ""
     },
     {
-      "slug": "subcontract-risk-lens",
-      "title": "The subcontractor's contract read",
+      "slug": "contract-risk-check",
+      "title": "The contract risk check",
       "shelf": "guest",
       "filter": "pm",
       "for": "For PMs, PEs and supers",
       "credits": [
         {
-          "text": "Andrew Rener, Architectural Metals, and Justin Ullman",
+          "text": "Lessons from Ep 057 with Andrew Rener and Justin Ullman",
           "episode": "ep-057",
-          "label": "Ep 057"
+          "link_phrase": "Ep 057"
         }
       ],
-      "one_liner": "Read a contract, subcontract, bid package, scope or spec section the way a veteran specialty subcontractor reads it before deciding to bid or sign.",
-      "prompt": "Read this subcontract before we bid. List the scope gaps, the flow-down clauses, and the lines we should price or push back on before we sign.",
-      "legal": "Not legal advice."
+      "one_liner": "Check a contract, subcontract, bid package, scope or spec for what is buried in it before you bid or sign, and say what to price, push back on, or walk away from.",
+      "prompt": "Read this subcontract before we bid. List the scope gaps, the clauses that only matter when the job goes wrong, and the lines we should price, push back on, or walk away from.",
+      "legal": ""
     },
     {
-      "slug": "executive-communicator-lens",
-      "title": "The executive communicator's read",
+      "slug": "answer-first-check",
+      "title": "The answer-first check",
       "shelf": "guest",
       "filter": "pm",
       "for": "For PMs, PEs and supers",
       "credits": [
         {
-          "text": "Libby Magliolo, executive communication coach",
+          "text": "Lessons from Ep 054 with Libby Magliolo",
           "episode": "ep-054",
-          "label": "Ep 054"
+          "link_phrase": "Ep 054"
         }
       ],
-      "one_liner": "Read any update, email, report, agenda or slide deck the way an executive communication coach would, and rebuild it so the answer comes first and the audience knows what to do.",
+      "one_liner": "Rebuild an update, email, report, agenda or slide deck so the answer comes first and the audience knows what to do.",
       "prompt": "Rewrite this owner update so the answer comes first. Keep the opening short enough that a busy owner knows the decision and what we need from them.",
       "legal": ""
     },
     {
-      "slug": "ops-executive-rollout-lens",
-      "title": "The operations executive's read",
+      "slug": "rollout-plan-check",
+      "title": "The rollout plan check",
       "shelf": "guest",
       "filter": "tech",
       "for": "For tech and innovation leaders",
       "credits": [
         {
-          "text": "Elliot Christiansen, operations executive, with Lars",
+          "text": "Lessons from Ep 053 with Elliot Christiansen and Lars Herman",
           "episode": "ep-053",
-          "label": "Ep 053"
+          "link_phrase": "Ep 053"
         }
       ],
-      "one_liner": "Read a technology pilot plan, rollout plan, vendor proposal, business case or change announcement the way an operations executive who has to own the result would read it.",
+      "one_liner": "Pressure-test a technology pilot, rollout, vendor proposal, business case or change announcement for who owns the result, what the pilot proves, and where the field will stall.",
       "prompt": "Pressure-test this software rollout plan. Tell me who owns the result, what the pilot actually proves, and where the field will stall.",
       "legal": ""
     },
     {
-      "slug": "field-adoption-lens",
-      "title": "The superintendent's read",
+      "slug": "field-adoption-check",
+      "title": "The field adoption check",
       "shelf": "guest",
       "filter": "tech",
       "for": "For tech and innovation leaders",
       "credits": [
         {
-          "text": "Chris Masse, senior superintendent, EllisDon",
-          "episode": "ep-011",
-          "label": "Ep 011"
-        },
-        {
-          "text": "Wally Castro, superintendent, Bernards",
-          "episode": "ep-049",
-          "label": "Ep 049"
+          "text": "Lessons from Ep 011 with Chris Masse and Ep 049 with Wally Castro",
+          "links": [
+            {"phrase": "Ep 011", "episode": "ep-011"},
+            {"phrase": "Ep 049", "episode": "ep-049"}
+          ]
         }
       ],
-      "one_liner": "Read a vendor pitch, pilot plan, training plan, BIM or coordination plan, or tech rollout announcement the way two superintendents who actually adopt technology would read it.",
-      "prompt": "Read this vendor pitch the way a superintendent on a live job would. Say what the field will refuse, and what would have to change before we ask a crew to pilot it.",
+      "one_liner": "Read a vendor pitch, pilot plan, training plan or rollout announcement for whether the field will actually use it, and what has to change first.",
+      "prompt": "Read this vendor pitch for a live job. Say what the field will refuse, and what would have to change before we ask a crew to pilot it.",
       "legal": ""
     },
     {
-      "slug": "enterprise-integration-lens",
-      "title": "The enterprise integrator's read",
+      "slug": "stack-fit-check",
+      "title": "The stack fit check",
       "shelf": "guest",
       "filter": "tech",
       "for": "For tech and innovation leaders",
       "credits": [
         {
-          "text": "Hannu Lindberg, DPR Construction",
+          "text": "Lessons from Ep 013 with Hannu Lindberg",
           "episode": "ep-013",
-          "label": "Ep 013"
+          "link_phrase": "Ep 013"
         }
       ],
-      "one_liner": "Read a technology strategy, tech stack proposal, data or AI initiative, standards document or vendor pitch the way an enterprise construction technology leader at a large GC would read it.",
-      "prompt": "Read this tech stack proposal the way an enterprise technology leader at a large GC would. Say what does not fit the rest of the stack, and what we should ask the vendor before we commit.",
+      "one_liner": "Read a technology strategy, stack proposal or vendor pitch for what it replaces, what it adds, and whether it fits the rest of the work.",
+      "prompt": "Read this tech stack proposal. Say what does not fit the rest of the stack, what it would replace, and what we should ask before we commit.",
       "legal": ""
     },
     {

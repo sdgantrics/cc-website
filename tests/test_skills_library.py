@@ -116,7 +116,7 @@ class SkillFilesTest(unittest.TestCase):
         self.assertIn('data-copy-file="skills/paper-trail-check.md"', card)
 
     def test_procore_line_is_unchanged(self):
-        text = (ROOT / "skills" / "ops-executive-rollout-lens" / "SKILL.md").read_text()
+        text = (ROOT / "skills" / "rollout-plan-check" / "SKILL.md").read_text()
         self.assertIn("audit overage", text)
         self.assertNotIn("Not endorsed by the author(s).", text)
 

@@ -98,13 +98,13 @@ opposing counsel would ask
 - Lars suggests using a tool the way this check does: to flag what reads as an opinion.
   Treat this review the same way. It is a second set of eyes, not a lawyer.
 
-## Where the episode disagreed
+## Where the episode raised two views
 
 The episode raised concerns about signing AIA A101/A201 unmodified, because the architect
 acts as the initial decision maker and there is no mutual waiver of consequential damages.
 Andrew Rener (Ep 057), a specialty subcontractor, says he will generally sign an unmodified
 AIA or ConsensusDocs form; his worry is proprietary or heavily modified contracts. If the
-document is a contract, use the subcontract risk lens instead and weigh both views.
+document is a contract, use the contract risk check instead and weigh both views.
 
 ## Sources
 
