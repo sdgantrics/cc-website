@@ -6,7 +6,7 @@ from the Podbean RSS feed.
 
 ## How it works
 
-- `templates/` — 16 page templates (edit design/copy here)
+- `templates/` — 17 page templates (edit design/copy here)
 - `site/` — the deployable output (this folder is what gets hosted)
 - `build.py` — fetches the Podbean feed and regenerates `site/` from those
   templates: home, the episode list, one page per episode, sponsors, search,
