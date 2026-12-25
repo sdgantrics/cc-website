@@ -546,6 +546,7 @@ def build():
     extras.build_join(extras.load_stories(), tpl_dir)
     extras.build_field_read(tpl_dir)
     extras.build_field_memory(tpl_dir)
+    extras.apply_share_tags_to_site()
 
     print(f"Built {datetime.now():%Y-%m-%d %H:%M}")
 
