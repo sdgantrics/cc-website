@@ -33,7 +33,7 @@ from the Podbean RSS feed.
 | Join In (`join.html`) | form links in `templates/join.html` | three Tally form URLs, already in the template |
 | From the Field (`stories.html`) | `stories/<slug>.md` | one file per approved listener story (none in the repo yet) |
 
-Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. The top nav is Episodes, Articles, Field Memory (NEW tag, directly before Join In), Join In, and Free AI Skills. Tools is a footer link. Start Here and Field Read stay on the site and are not in the top nav. The listening paths lead the episodes page at `episodes.html#start`.
+Nav and footer are single-sourced in `extras.py` (`NAV_ITEMS`, `FOOT_ITEMS`). Where a page includes the newsletter, the markup is `extras.newsletter_block()`. Episode pages, the episode list, sponsors, search, Field Read, and Field Memory do not include it. The top nav is Episodes, Articles, Field Memory (NEW tag, directly before Join In), Join In, and Free AI Skills. Tools is a footer link. Start Here and Field Read stay on the site and are not in the top nav. The listening paths sit on the episodes page at `episodes.html#start`.
 
 The old lesson decks are gone. `site/404.html` sends a missing request for those PDF names, or for `50-lessons.html`, to `/lessons.html`. A visit to `lessons.html#l12` or `#s1` stays on the library. `data/lessons.json` is still read at build time so episode pages keep their search role tags. It is not a public page.
 
