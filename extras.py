@@ -24,6 +24,7 @@ Plus per-episode blocks injected into episode pages.
 """
 
 import csv
+import hashlib
 import html
 import io
 import json
@@ -1229,3 +1230,20 @@ def apply_share_tags_to_site():
             path.write_text(out)
             n += 1
     print(f"Wrote share tags on {n} pages")
+    apply_css_cache_bust_to_site()
+
+
+CSS_HREF_RE = re.compile(r'(href="(?:\.\./|/)?assets/css/style\.css)(?:\?v=[^"]*)?(")')
+
+
+def apply_css_cache_bust_to_site():
+    """Append ?v=<8-char sha256> so GitHub Pages does not serve a stale stylesheet."""
+    digest = hashlib.sha256((SITE / "assets/css/style.css").read_bytes()).hexdigest()[:8]
+    n = 0
+    for path in sorted(SITE.rglob("*.html")):
+        raw = path.read_text()
+        out = CSS_HREF_RE.sub(rf"\1?v={digest}\2", raw)
+        if out != raw:
+            path.write_text(out)
+            n += 1
+    print(f"Cache-busted style.css?v={digest} on {n} pages")
