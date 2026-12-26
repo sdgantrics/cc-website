@@ -21,7 +21,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="nav-logo" href="index.html"><img src="assets/img/cc-logo.png" alt="Construction Conversations"></a>
+    <a class="nav-logo" href="index.html"><img src="assets/img/cc-logo.png" alt="Construction Conversations" width="701" height="800"></a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <ul class="nav-links">
       <li><a href="start.html">Start Here</a></li>
@@ -41,16 +41,16 @@
       <span class="stamp orange">The construction podcast for everything they don't teach you</span>
       <h1 class="display">Whole careers of <em>expensive</em> lessons. About an hour a week.</h1>
       <p class="lede">The lessons that usually cost a project, a client, or a career to learn. Stephen Poppe and Lars Herman get them out of the people who lived them.</p>
-      <p class="stamp dim" style="margin: 16px 0 0;">{{EPISODE_COUNT}} episodes: field leaders and executives from 30+ ENR Top 400 firms, plus the contech founders selling to them</p>
+      <p class="stamp dim" style="margin: 16px 0 0;">70+ episodes. Field leaders and executives from 30+ ENR Top 400 firms, plus the contech founders selling to them</p>
       <div class="hero-ctas" style="margin-top: 26px;">
         <a class="btn btn-primary" href="episodes.html" data-event="Listen Now">Listen now</a>
-        <a class="btn btn-ghost" href="lessons.html" data-event="Hero: Lessons">Get the 50 expensive lessons</a>
+        <a class="btn btn-ghost" href="lessons.html" data-event="Hero: Skills">Get the free AI skills</a>
       </div>
       <!-- Latest episode, injected by build.py from the Podbean feed on every
            rebuild. Thumbnail is the episode art when the feed has it, otherwise
            the show cover. -->
       <div class="start-here">
-        <div class="sh-thumb"><img src="assets/img/latest-episode.jpg?v={{LATEST_SLUG}}" alt="Latest episode artwork"></div>
+        <div class="sh-thumb"><img src="assets/img/latest-episode.jpg?v={{LATEST_SLUG}}" alt="Latest episode artwork" width="1280" height="720"></div>
         <div class="sh-body">
           <div class="ep-meta"><span class="tag">Latest Episode</span><span class="stamp">{{LATEST_META}}</span></div>
           <h3><a href="episodes/{{LATEST_SLUG}}.html">{{LATEST_TITLE}}</a></h3>
@@ -68,6 +68,16 @@
   </div>
   <div class="hazard"></div>
 </section>
+
+<!-- ======================= FIELD READ ======================= -->
+<div class="ran-band">
+  <div class="wrap ran-inner">
+    <div class="sec-label" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">New segment</div>
+    <h2 class="display">Field Read</h2>
+    <p>Send us the worst contech pitch you've seen. We read it to the people who run jobs.</p>
+    <a class="btn btn-ghost" href="field-read.html">Nominate a pitch</a>
+  </div>
+</div>
 
 <!-- ======================= RECENT GUESTS PROOF STRIP ======================= -->
 <div class="guest-strip">
@@ -93,7 +103,7 @@
     <div class="sec-label">01 / Where to Start</div>
     <div class="section-head">
       <h2 class="display">Where to start</h2>
-      <a class="btn btn-ghost" href="start.html" data-event="All Paths">All listening paths</a>
+      <a class="btn btn-ghost" href="episodes.html#start" data-event="All Paths">All listening paths</a>
     </div>
     <div class="doors">
       <div class="door">
@@ -112,6 +122,7 @@
         <a class="door-link" href="start/building-for-the-jobsite.html" data-event="Door: Builder">Start the path: Building for the Jobsite →</a>
       </div>
     </div>
+    <p class="stamp dim" style="margin-top:22px;"><a href="translator.html">Jobsite translator</a></p>
   </div>
 </section>
 
@@ -121,7 +132,7 @@
     <div class="sec-label">02 / Episodes</div>
     <div class="section-head">
       <h2 class="display">Latest conversations</h2>
-      <a class="btn btn-ghost" href="episodes.html">All {{EPISODE_COUNT}} episodes</a>
+      <a class="btn btn-ghost" href="episodes.html">70+ episodes</a>
     </div>
     <div class="ep-grid">
 {{LATEST_EPISODES}}
@@ -148,7 +159,7 @@
     <p class="lede" style="margin-top:14px; max-width:640px;">If you have a sharp point of view about the gap between technology promises and jobsite reality, this is the room.</p>
     <div class="hosts-grid">
       <div class="host-card">
-        <div class="duotone"><img src="assets/img/stephen.jpg" alt="Stephen Poppe"></div>
+        <div class="duotone"><img src="assets/img/stephen.jpg" alt="Stephen Poppe" width="466" height="700"></div>
         <div class="host-info">
           <h3>Stephen Poppe</h3>
           <p>15+ years in construction. Director of Digital Construction Operations. Founder of Gantrics.</p>
@@ -156,7 +167,7 @@
         </div>
       </div>
       <div class="host-card">
-        <div class="duotone"><img src="assets/img/lars.jpg" alt="Lars Herman"></div>
+        <div class="duotone"><img src="assets/img/lars.jpg" alt="Lars Herman" width="600" height="600"></div>
         <div class="host-info">
           <h3>Lars Herman</h3>
           <p>Construction technology leader focused on what actually works when tech meets the jobsite. CEO of Contracts Connected.</p>
@@ -176,7 +187,7 @@
 <!-- ======================= BRIEFS ======================= -->
 <section class="block" id="newsletter">
   <div class="wrap">
-    <div class="sec-label">05 / The 50 lessons</div>
+    <div class="sec-label">05 / Construction Briefs</div>
     <div class="newsletter-inner">
       <h2 class="display">The newsletter for the people who build</h2>
       <p class="lede">Construction tech news, episode recaps, and insider takes from the show's guests. Weekly, free, on Substack.</p>
@@ -199,7 +210,7 @@
       <a href="join.html#guest">Be a Guest</a>
       <a href="sponsors.html" data-event="Sponsor Link: Footer">Sponsor the show</a>
     </div>
-    <small>© 2026 Construction Conversations · Every other Tuesday · Wherever you listen</small>
+    <small>© 2026 Construction Conversations · Every Tuesday · Wherever you listen</small>
   </div>
   <div class="hazard"></div>
 </footer>

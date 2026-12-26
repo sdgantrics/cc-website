@@ -1,0 +1,183 @@
+{
+  "skills": [
+    {
+      "slug": "documentation-that-holds-up",
+      "title": "Documentation that holds up",
+      "shelf": "guest",
+      "filter": "pm",
+      "for": "For PMs, PEs and supers",
+      "credits": [
+        {
+          "text": "Lessons from Ep 045 with Garrett Mott and Lars Herman",
+          "episode": "ep-045",
+          "link_phrase": "Ep 045"
+        }
+      ],
+      "one_liner": "Write daily logs, emails and meeting notes that still read right if they're pulled into a dispute years later.",
+      "prompt": "Read this daily log the way it could be read years later in a dispute. Point out the lines that could hurt us, and rewrite those lines so they state only what we observed.",
+      "legal": ""
+    },
+    {
+      "slug": "contract-risk-for-subs",
+      "title": "Contract risk for subs",
+      "shelf": "guest",
+      "filter": "pm",
+      "for": "For PMs, PEs and supers",
+      "credits": [
+        {
+          "text": "Lessons from Ep 057 with Andrew Rener and Justin Ullman",
+          "episode": "ep-057",
+          "link_phrase": "Ep 057"
+        }
+      ],
+      "one_liner": "Find what's buried in a subcontract, bid package, scope or spec before you bid or sign, and know what to price, push back on, or walk away from.",
+      "prompt": "Read this subcontract before we bid. List the scope gaps, the clauses that only matter when the job goes wrong, and the lines we should price, push back on, or walk away from.",
+      "legal": ""
+    },
+    {
+      "slug": "executive-communication",
+      "title": "Executive communication",
+      "shelf": "guest",
+      "filter": "pm",
+      "for": "For PMs, PEs and supers",
+      "credits": [
+        {
+          "text": "Lessons from Ep 054 with Libby Magliolo",
+          "episode": "ep-054",
+          "link_phrase": "Ep 054"
+        }
+      ],
+      "one_liner": "Make any update, email, report or deck land with leadership: lead with the answer, keep it short, and say what you need from them.",
+      "prompt": "Rewrite this owner update so the answer comes first. Keep the opening short enough that a busy owner knows the decision and what we need from them.",
+      "legal": ""
+    },
+    {
+      "slug": "rolling-out-new-tech",
+      "title": "Rolling out new tech",
+      "shelf": "guest",
+      "filter": "tech",
+      "for": "For tech and innovation leaders",
+      "credits": [
+        {
+          "text": "Lessons from Ep 053 with Elliot Christiansen and Lars Herman",
+          "episode": "ep-053",
+          "link_phrase": "Ep 053"
+        }
+      ],
+      "one_liner": "Pressure-test a tech pilot, rollout plan or vendor proposal: who owns the result, what the pilot proves, and where the field will push back.",
+      "prompt": "Pressure-test this software rollout plan. Tell me who owns the result, what the pilot actually proves, and where the field will stall.",
+      "legal": ""
+    },
+    {
+      "slug": "getting-the-field-to-use-it",
+      "title": "Getting the field to use it",
+      "shelf": "guest",
+      "filter": "tech",
+      "for": "For tech and innovation leaders",
+      "credits": [
+        {
+          "text": "Lessons from Ep 011 with Chris Masse and Ep 049 with Wally Castro",
+          "links": [
+            {"phrase": "Ep 011", "episode": "ep-011"},
+            {"phrase": "Ep 049", "episode": "ep-049"}
+          ]
+        }
+      ],
+      "one_liner": "Read a vendor pitch, pilot or training plan for what crews will actually use, what they'll refuse, and what has to change first.",
+      "prompt": "Read this vendor pitch for a live job. Say what the field will refuse, and what would have to change before we ask a crew to pilot it.",
+      "legal": ""
+    },
+    {
+      "slug": "enterprise-tech-integration",
+      "title": "Enterprise tech integration",
+      "shelf": "guest",
+      "filter": "tech",
+      "for": "For tech and innovation leaders",
+      "credits": [
+        {
+          "text": "Lessons from Ep 013 with Hannu Lindberg",
+          "episode": "ep-013",
+          "link_phrase": "Ep 013"
+        }
+      ],
+      "one_liner": "Check a tech strategy, stack proposal or vendor pitch for what it replaces, what it adds, and whether it fits the rest of your systems.",
+      "prompt": "Read this tech stack proposal. Say what does not fit the rest of the stack, what it would replace, and what we should ask before we commit.",
+      "legal": ""
+    },
+    {
+      "slug": "the-goal",
+      "title": "The Goal: Find the Constraint",
+      "shelf": "book",
+      "filter": "",
+      "for": "",
+      "credits": [
+        {
+          "text": "Eliyahu M. Goldratt and Jeff Cox"
+        }
+      ],
+      "one_liner": "Find and break the one constraint holding back a construction project, crew, trade sequence or office process, using the Theory of Constraints from The Goal by Eliyahu Goldratt.",
+      "prompt": "This floor is behind and three trades are stacked in the same area. Find the one constraint and tell me what to stop so that step can keep moving.",
+      "legal": ""
+    },
+    {
+      "slug": "how-big-things-get-done",
+      "title": "How Big Things Get Done: Plan Big Projects",
+      "shelf": "book",
+      "filter": "",
+      "for": "",
+      "credits": [
+        {
+          "text": "Bent Flyvbjerg and Dan Gardner"
+        }
+      ],
+      "one_liner": "Pressure-test a construction project's budget, schedule and plan using reference class forecasting and the planning lessons from How Big Things Get Done by Bent Flyvbjerg and Dan Gardner.",
+      "prompt": "Here are the GMP and the schedule for a hospital addition. Pressure-test both against what similar finished jobs actually cost and how long they took.",
+      "legal": ""
+    },
+    {
+      "slug": "lean-thinking",
+      "title": "Lean Thinking: Lean Waste Walk",
+      "shelf": "book",
+      "filter": "",
+      "for": "",
+      "credits": [
+        {
+          "text": "James P. Womack and Daniel T. Jones"
+        }
+      ],
+      "one_liner": "Walk one construction process step by step, separate real value from waste, and design a faster flow, using the five lean principles from Lean Thinking by James Womack and Daniel Jones.",
+      "prompt": "Walk our RFI process from the field question to the answer back on site. Separate the real work from the waiting, and show a faster flow.",
+      "legal": ""
+    },
+    {
+      "slug": "the-toyota-way",
+      "title": "The Toyota Way: Toyota Way Review",
+      "shelf": "book",
+      "filter": "",
+      "for": "",
+      "credits": [
+        {
+          "text": "Jeffrey K. Liker"
+        }
+      ],
+      "one_liner": "Review how a construction project, team or company actually operates against the 14 management principles in The Toyota Way by Jeffrey Liker, find the biggest gaps, and plan one improvement.",
+      "prompt": "Review how this project team actually runs against the 14 principles. Name the biggest gap and one improvement we can start this month.",
+      "legal": ""
+    },
+    {
+      "slug": "the-five-dysfunctions-of-a-team",
+      "title": "The Five Dysfunctions of a Team: Team Health Check",
+      "shelf": "book",
+      "filter": "",
+      "for": "",
+      "credits": [
+        {
+          "text": "Patrick Lencioni"
+        }
+      ],
+      "one_liner": "Diagnose why a construction project team, PM group or operations leadership team is stuck, and pick the next move, using the five-level team model from The Five Dysfunctions of a Team by Patrick Lencioni.",
+      "prompt": "This project team keeps reopening decisions, and people keep saying a problem is not their scope. Diagnose where the team is stuck and name the next move.",
+      "legal": ""
+    }
+  ]
+}

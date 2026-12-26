@@ -20,24 +20,6 @@
   }
   if (!data || !data.templates || !data.templates.length) return;
 
-  var flag = document.getElementById('t-flag');
-  var cardFlag = document.getElementById('t-card-flag');
-  if (data.placeholder) {
-    if (flag) flag.hidden = false;
-    if (cardFlag) cardFlag.hidden = false;
-  }
-
-  var sub = document.getElementById('t-subscribe');
-  var subUrl = sub ? sub.getAttribute('href') : '';
-  var urlEl = sub ? sub.querySelector('.t-url') : null;
-  if (urlEl && subUrl) urlEl.textContent = displayUrl(subUrl);
-
-  function displayUrl(url) {
-    var out = String(url || '').replace(/:\/\//, '\u0000').replace(/-/g, '\u2011');
-    out = out.replace(/([/?&])/g, '\u200b$1');
-    return out.replace('\u0000', '://');
-  }
-
   var current = null;
   var pasteFired = false;
 
@@ -316,18 +298,18 @@
   }
 
   function cardCopy() {
-    var flagEl = document.getElementById('t-card-flag');
     var ctaEl = document.querySelector('#t-subscribe .btn');
+    var pageLine = document.querySelector('#t-card .t-url');
     return {
       brand: document.getElementById('t-brand').textContent.trim(),
-      flag: flagEl && !flagEl.hidden ? flagEl.textContent.trim() : '',
+      flag: '',
       kicker: document.getElementById('t-heard').textContent.trim(),
       pitch: document.getElementById('t-pitch').textContent.trim(),
       line: document.getElementById('t-line').textContent.trim(),
       score: current ? current.score : 0,
       joke: document.getElementById('t-joke').textContent.trim(),
       cta: ctaEl ? ctaEl.textContent.trim() : 'Subscribe to Construction Briefs',
-      url: subUrl,
+      url: pageLine ? pageLine.textContent.trim() : 'constructionconversations.com/translator.html',
       foot: document.getElementById('t-gantrics').textContent.trim()
     };
   }

@@ -4,19 +4,22 @@ Data in:
   data/chapters/<slug>.json  timestamped chapters, guest, mentions, quotes
   articles/<slug>.md         front matter + HTML body (Recaps, Insider Takes, Debriefs, Essays)
   data/tools.json            tools mentioned on the show, from the Episode Insights DB
-  data/lessons.json          the 50 most expensive lessons (newsletter hook)
+  data/lessons.json          episode role tags for search (the public lesson cards are retired)
+  data/skills.json           free AI skill cards (files live in skills/<slug>/SKILL.md)
   data/reviews.json          Apple Podcasts reviews cache (refreshed online)
-  data/upcoming.json         next guests for the Ask form
   stories/<slug>.md          listener-submitted field stories (moderated)
-  data/translator.json       placeholder lines for the jobsite translator
+  data/translator.json       lines for the jobsite translator
 
 Pages out:
   site/articles.html, site/articles/<slug>.html
   site/tools.html, site/assets/tools.csv
-  site/lessons.html
+  site/lessons.html          the free AI skills library
+  site/skills/<slug>.md      plain-text skill file
+  site/skills/<slug>.zip     Claude upload (folder <slug>/SKILL.md)
+  site/404.html              old lesson-deck addresses land on the library
   site/reviews.html
-  site/join.html, site/stories.html
-  site/translator.html       standalone, noindex, not in the nav
+  site/join.html, site/stories.html, site/field-read.html, site/field-memory.html
+  site/translator.html       standalone jobsite translator, not in the top nav
 Plus per-episode blocks injected into episode pages.
 """
 
@@ -26,6 +29,7 @@ import io
 import json
 import re
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -47,14 +51,14 @@ def esc(s: str) -> str:
 # ---------------------------------------------------------------------------
 # Single-sourced nav + footer (applied to every generated page)
 
+# Top nav, in order. Field Memory keeps the NEW tag. Free AI Skills is the CTA.
 NAV_ITEMS = [
-    ("start.html", "Start Here"),
     ("episodes.html", "Episodes"),
     ("articles.html", "Articles"),
-    ("tools.html", "Tools"),
+    ("field-memory.html", "Field Memory"),
     ("join.html", "Join In"),
 ]
-NAV_CTA = ("lessons.html", "The 50 Lessons")
+NAV_CTA = ("lessons.html", "Free AI Skills")
 
 # (group label, links). Each link is (href, text, plausible event or "").
 FOOT_ITEMS = [
@@ -71,6 +75,9 @@ FOOT_ITEMS = [
     ("Explore", [
         ("episodes.html?q=reviewed%20as%20noted", "Reviewed as Noted", ""),
         ("reviews.html", "Reviews", ""),
+        ("field-read.html", "Field Read", ""),
+        ("tools.html", "Tools", ""),
+        ("translator.html", "Translator", ""),
     ]),
     ("Work with us", [
         ("join.html#guest", "Be a Guest", ""),
@@ -79,10 +86,42 @@ FOOT_ITEMS = [
 ]
 
 
-def nav_html(base: str) -> str:
-    items = "".join(f'\n      <li><a href="{base}{h}">{t}</a></li>' for h, t in NAV_ITEMS)
-    cta = f'\n      <li><a class="nav-cta" href="{base}{NAV_CTA[0]}" data-event="Nav: Lessons">{NAV_CTA[1]}</a></li>'
-    return f'<ul class="nav-links">{items}{cta}\n    </ul>'
+def _nav_li(base: str, href: str, text: str, *, event: str = "", cta: bool = False, pill: bool = False, current: str = "") -> str:
+    on = current == href
+    classes = []
+    if cta:
+        classes.append("nav-cta")
+    if on:
+        classes.append("is-current")
+    attrs = [f'href="{base}{href}"']
+    if classes:
+        attrs.insert(0, f'class="{" ".join(classes)}"')
+    if event:
+        attrs.append(f'data-event="{event}"')
+    if on:
+        attrs.append('aria-current="true"')
+    label = text
+    if pill:
+        label += '<span class="nav-new" aria-hidden="true">New</span>'
+    li = ' class="is-current"' if on else ""
+    return f'\n      <li{li}><a {" ".join(attrs)}>{label}</a></li>'
+
+
+def nav_html(base: str, current: str = "") -> str:
+    parts = []
+    for h, t in NAV_ITEMS:
+        if h == "field-memory.html":
+            # NEW tag, analytics event, and the same current-page marks as the others.
+            parts.append(_nav_li(
+                base, h, t, event="Nav: Field Memory", pill=True, current=current,
+            ))
+        else:
+            parts.append(_nav_li(base, h, t, current=current))
+    parts.append(_nav_li(
+        base, NAV_CTA[0], NAV_CTA[1],
+        event="Nav: Skills", cta=True, current=current,
+    ))
+    return '<ul class="nav-links">' + "".join(parts) + '\n    </ul>'
 
 
 def nav_search_link(base: str) -> str:
@@ -125,16 +164,16 @@ NAV_CLUSTER_RE = re.compile(
 FOOT_RE = re.compile(r'<div class="foot-links">.*?</div>(?=\s*<small>)', re.S)
 
 
-def apply_chrome(page: str, base: str) -> str:
+def apply_chrome(page: str, base: str, current: str = "") -> str:
     def cluster(m):
         raw = m.group(0)
         button = re.match(r'<button class="nav-toggle".*?</button>', raw, re.S).group(0)
         # Links, then the search icon, then the menu button. On small screens
         # the list is taken out of flow, so the icon stays beside the button.
-        return '<div class="nav-cluster">' + nav_html(base) + nav_search_link(base) + button + '</div>'
+        return '<div class="nav-cluster">' + nav_html(base, current) + nav_search_link(base) + button + '</div>'
 
     if 'class="nav-search"' in page:
-        page = NAV_RE.sub(lambda m: nav_html(base), page, count=1)
+        page = NAV_RE.sub(lambda m: nav_html(base, current), page, count=1)
     else:
         page = NAV_CLUSTER_RE.sub(cluster, page, count=1)
     page = FOOT_RE.sub(lambda m: foot_html(base), page, count=1)
@@ -142,18 +181,20 @@ def apply_chrome(page: str, base: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Newsletter hook (Phase 1.5): the form promises a deliverable, not a subscription
+# Newsletter hook: the Construction Briefs pitch, with no lesson deck attached.
 
-def newsletter_block(base: str = "", compact: bool = False) -> str:
-    head = "" if compact else '<h2 class="display">Get the 50 most expensive lessons</h2>'
+def newsletter_block(base: str = "", compact: bool = False, utm_source: str = "site-form") -> str:
+    head = "" if compact else '<h2 class="display">The newsletter for the people who build</h2>'
+    # `base` stays in the signature so existing callers keep working.
+    del base
     return f'''<div class="newsletter-inner">
       {head}
-      <p class="lede">The Expensive Lessons Field Deck: 50 cards with what it cost, the exact quote from the person who paid it, and the move to make next time. Print-ready for toolbox talks, in Superintendent, PM, and Exec editions. Free, delivered by the Construction Briefs welcome email, and a new lesson lands with each episode.</p>
+      <p class="lede">Construction tech news, episode recaps, and insider takes from the show's guests. Weekly, free, on Substack.</p>
       <form class="nl-form" action="{SUBSTACK}/subscribe" method="get" data-event="Newsletter Submit">
+        <input type="hidden" name="utm_source" value="{html.escape(utm_source)}">
         <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address">
-        <button type="submit" class="btn btn-primary">Send me the 50 lessons</button>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
       </form>
-      <p class="stamp dim"><a href="{base}lessons.html" style="color:var(--grey-2);">Or read them on the site →</a></p>
     </div>'''
 
 
@@ -433,32 +474,6 @@ def paths_for(slug: str):
     return list(_PATHS_BY_SLUG.get(slug) or [])
 
 
-def pf_clean(s: str) -> str:
-    """Attribute-safe field. `%%` is the sub-result title delimiter."""
-    return esc(s or "").replace("%", "")
-
-
-def pf_record(label, guest="", slug="", year="", roles=None, paths=None, seconds="") -> str:
-    """Pack display fields into data-pagefind-title.
-
-    Pagefind metadata is one value per page, so a lesson card's guest and
-    roles travel on the sub-result title. The search UI splits on ` %% `.
-    The title string is not indexed as body text.
-    """
-    role_s = ",".join(pf_clean(r) for r in (roles or []))
-    path_s = ";".join(pf_clean(p) for p in (paths or []))
-    parts = [
-        pf_clean(label),
-        pf_clean(guest),
-        pf_clean(slug),
-        pf_clean(str(year or "")),
-        role_s,
-        path_s,
-        pf_clean(str(seconds if seconds != "" else "")),
-    ]
-    return " %% ".join(parts)
-
-
 def episode_search_head(ep, hand, roles, path_titles) -> str:
     """Pagefind meta and filters for one episode page. Not visible."""
     kind = "Episode" if ep.get("num") else "Roundtable"
@@ -568,6 +583,21 @@ def article_heading_ids(body: str) -> str:
     return re.sub(r"<(h[2-4])\b[^>]*", repl, body)
 
 
+def article_description(a, limit: int = 160) -> str:
+    """Subtitle when the file has one. Otherwise the opening text, so the
+    meta description is never blank. The visible lede stays the subtitle."""
+    sub = (a.get("subtitle") or "").strip()
+    if sub:
+        return sub
+    text = re.sub(r"<[^>]+>", "", a.get("body") or "")
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit + 1].rsplit(" ", 1)[0].rstrip(".,;:")
+    return cut + "..."
+
+
 def article_jsonld(a) -> str:
     d = {
         "@context": "https://schema.org", "@type": "Article",
@@ -575,9 +605,8 @@ def article_jsonld(a) -> str:
         "author": {"@type": "Person", "name": a.get("author", "")},
         "publisher": {"@type": "Organization", "name": "Construction Conversations"},
         "mainEntityOfPage": f"https://constructionconversations.com/articles/{a['slug']}.html",
+        "description": article_description(a),
     }
-    if a.get("subtitle"):
-        d["description"] = a["subtitle"]
     return json.dumps(d, indent=2)
 
 
@@ -611,6 +640,7 @@ def build_articles(arts, episodes, tpl_dir: Path):
         for k, v in {
             "{{TITLE}}": esc(a["title"]),
             "{{SUBTITLE}}": esc(a.get("subtitle", "")),
+            "{{META_DESC}}": esc(article_description(a)),
             "{{TYPE}}": esc(a.get("type", "Article")),
             "{{DATE}}": esc(fmt_date(a.get("date", "")).upper()),
             "{{AUTHOR}}": esc(a.get("author", "")),
@@ -630,7 +660,7 @@ def build_articles(arts, episodes, tpl_dir: Path):
     index = index.replace("{{FILTERS}}", filters)
     index = index.replace("{{ARTICLES}}", "\n".join(article_card(a) for a in arts))
     index = index.replace("{{NEWSLETTER}}", newsletter_block(""))
-    (SITE / "articles.html").write_text(apply_chrome(index, ""))
+    (SITE / "articles.html").write_text(apply_chrome(index, "", current="articles.html"))
     print(f"Wrote site/articles.html + {len(arts)} article pages")
 
 
@@ -707,13 +737,9 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
         heard = bool(eps)
         cat_attr = esc("|".join(co.get("categories", [])))
         meta_bits = [b for b in (co.get("stage") if co.get("stage") not in ("", "Unknown") else "", co.get("hq", "")) if b]
-        ttw_badge = ""
-        if co.get("ttw"):
-            issue = f" · CB {esc(co['ttw_issue'])}" if co.get("ttw_issue") else ""
-            ttw_badge = f'<span class="tag">Tech to Watch{issue}</span>'
         site_link = f'<a href="{esc(co["website"])}" target="_blank" rel="noopener">{esc(co["website"].replace("https://", "").replace("http://", "").rstrip("/"))}</a>' if co.get("website") else ""
         csv_rows.append([co["name"], "; ".join(co.get("categories", [])), co.get("stage", ""), co.get("hq", ""),
-                        "yes" if heard else "", "yes" if co.get("ttw") else "", co.get("website", ""), co.get("oneliner", "")])
+                        "yes" if heard else "", co.get("website", ""), co.get("oneliner", "")])
         anchor = tool_anchor(co["name"], seen_anchors)
         if heard:
             n_proven += 1
@@ -722,7 +748,7 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
                 for m in mentions[:3])
             ep_links = " ".join(f'<a href="episodes/{e}.html">{esc(ep_label(e))}</a>' for e in eps)
             proven_rows.append(f'''      <article class="ep-card tool-card" id="tool-{anchor}" data-pagefind-title="{esc(co["name"])}" data-cat="{cat_attr}" data-name="{esc(co["name"].lower())}">
-        <div class="ep-meta"><span class="tag">{esc(co["categories"][0] if co.get("categories") else "Contech")}</span>{ttw_badge}<span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
+        <div class="ep-meta"><span class="tag">{esc(co["categories"][0] if co.get("categories") else "Contech")}</span><span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
         <h3 data-pagefind-weight="6">{esc(co["name"])}</h3>
         <p class="ep-desc" data-pagefind-weight="2">{esc(co.get("oneliner", ""))}</p>
         {f'<ul class="tool-ctx">{ctx}</ul>' if ctx else ""}
@@ -731,13 +757,13 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
         else:
             chips = "".join(f'<span class="pill">{esc(c)}</span>' for c in co.get("categories", []))
             radar_rows.append(f'''      <article class="radar-row" id="radar-{anchor}" data-pagefind-title="{esc(co["name"])}" data-cat="{cat_attr}" data-name="{esc(co["name"].lower())}">
-        <div class="radar-head"><h3 data-pagefind-weight="3">{esc(co["name"])}</h3>{ttw_badge}<span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
+        <div class="radar-head"><h3 data-pagefind-weight="3">{esc(co["name"])}</h3><span class="stamp">{esc(" · ".join(meta_bits)).upper()}</span></div>
         <p data-pagefind-weight="1">{esc(co.get("oneliner", ""))}</p>
         <div class="radar-foot">{chips} {site_link}</div>
       </article>''')
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["Company", "Categories", "Stage", "HQ", "Heard on the show", "Tech to Watch", "Website", "What they do"])
+    w.writerow(["Company", "Categories", "Stage", "HQ", "Heard on the show", "Website", "What they do"])
     w.writerows(csv_rows)
     (SITE / "assets").mkdir(exist_ok=True)
     (SITE / "assets" / "tools.csv").write_text(buf.getvalue())
@@ -748,7 +774,7 @@ def build_tools(tools_data, tpl_dir: Path, radar=None):
     page = page.replace("{{PROVEN}}", "\n".join(proven_rows))
     page = page.replace("{{RADAR}}", "\n".join(radar_rows))
     page = page.replace("{{NEWSLETTER}}", newsletter_block(""))
-    (SITE / "tools.html").write_text(apply_chrome(page, ""))
+    (SITE / "tools.html").write_text(apply_chrome(page, "", current="tools.html"))
     print(f"Wrote site/tools.html ({n_proven} proven on the show, {len(radar_rows)} on the radar, {len(exclude)} majors excluded) + assets/tools.csv")
 
 
@@ -762,154 +788,254 @@ def episode_tools_block(slug: str, data) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Lessons (Phase 1.5 hook + Phase 2 database)
+# Free AI skills library. Source files: skills/<slug>/SKILL.md.
+# Card copy: data/skills.json. Old lesson cards are retired.
+# data/lessons.json remains only so episode pages keep their search roles.
+
+LEGACY_PDFS = (
+    "cc-expensive-lessons-deck.pdf",
+    "cc-expensive-lessons-super.pdf",
+    "cc-expensive-lessons-pm.pdf",
+    "cc-expensive-lessons-exec.pdf",
+    "cc-50-expensive-lessons.pdf",
+)
+# Addresses that never got their own page, plus the deck filenames above.
+LEGACY_LIBRARY_PAGES = (
+    "50-lessons.html",
+    "50-lessons",
+    "lessons-archive.html",
+    "lessons-archive",
+)
+SKILL_NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
+
 
 def load_lessons():
-    p = ROOT / "data" / "lessons.json"
-    return merge_deck(json.loads(p.read_text())) if p.exists() else {"lessons": []}
+    """Episode role tags for search. Not rendered as cards."""
+    path = ROOT / "data" / "lessons.json"
+    return json.loads(path.read_text()) if path.exists() else {"lessons": []}
 
 
-def merge_deck(data):
-    """Fold data/deck/out_*.json enrichment (story, quote, quote_time, move) into lessons."""
-    enrich = {}
-    for f in sorted((ROOT / "data" / "deck").glob("out_*.json")):
-        try:
-            for r in json.loads(f.read_text()):
-                enrich[r["n"]] = r
-        except Exception as e:
-            print(f"WARNING deck {f.name}: {e}")
-    for l in data.get("lessons", []):
-        e = enrich.get(l["n"])
-        if e:
-            l.setdefault("story", e.get("story", ""))
-            l.setdefault("quote", e.get("quote", ""))
-            l.setdefault("quote_time", e.get("quote_time", ""))
-            l.setdefault("move", e.get("move", ""))
-    return data
+def legacy_library_redirect(path: str) -> str:
+    """Return /lessons.html when a missing path is an old deck or lessons URL."""
+    raw = (path or "").split("?")[0].split("#")[0]
+    name = raw.rstrip("/").rsplit("/", 1)[-1].lower()
+    if name in LEGACY_PDFS or name in LEGACY_LIBRARY_PAGES:
+        return "/lessons.html"
+    return ""
 
 
-ROLE_LABEL = {"Super": "Supers", "PM": "PMs", "Exec": "Execs & Owners", "Founder": "Founders"}
-
-
-def lesson_seconds(l) -> str:
-    t = l.get("quote_time") or ""
-    if not t:
-        return ""
-    try:
-        return str(t2s(t))
-    except (TypeError, ValueError):
-        return ""
-
-
-def lesson_year(slug: str) -> str:
-    ep = _EP_INDEX.get(slug) or {}
-    iso = ep.get("date_iso") or ""
-    return iso[:4] if len(iso) >= 4 and iso[:4].isdigit() else ""
-
-
-def lesson_card(l, base: str = "") -> str:
-    roles = l.get("roles", [])
-    ep = l["episode"]
-    t = l.get("quote_time", "")
-    hear = f'{base}episodes/{ep}.html'
-    if t:
-        try:
-            hear += f"#t={t2s(t)}"
-        except (TypeError, ValueError):
-            pass
-    story = f'<p class="l-story" data-pagefind-weight="1.5">{esc(l.get("story") or l.get("detail", ""))}</p>'
-    quote = ""
-    if l.get("quote"):
-        cite = esc(l.get("guest", "")) + ((" · " + esc(t)) if t else "")
-        quote = f'<blockquote class="ep-quote" data-pagefind-weight="1.5"><p>"{esc(l["quote"])}"</p><cite>{cite}</cite></blockquote>'
-    move = f'<p class="l-move" data-pagefind-weight="1.5"><span class="stamp orange">The move</span> {esc(l["move"])}</p>' if l.get("move") else ""
-    # Role filter values are Super / PM / Exec / Founder. The pill text stays
-    # the longer label ("Supers", "PMs"). The inline filter syntax does not
-    # index the value as extra body copy.
-    chips = "".join(
-        f'<span class="pill" data-pagefind-filter="role:{esc(r)}">{html.escape(ROLE_LABEL.get(r, r))}</span>'
-        for r in roles)
-    hear_txt = "Hear it" + ((" at " + esc(t)) if t else "")
-    guest = l.get("guest") or ""
-    guest_attr = f' data-pagefind-filter="guest:{esc(guest)}"' if guest else ""
-    title = pf_record(
-        l.get("lesson") or "",
-        guest=guest,
-        slug=ep,
-        year=lesson_year(ep),
-        roles=roles,
-        paths=paths_for(ep),
-        seconds=lesson_seconds(l),
-    )
+def legacy_redirect_script() -> str:
+    """Browser copy of legacy_library_redirect. Inlined on 404.html."""
+    pdfs = ", ".join(f'"{name}":1' for name in LEGACY_PDFS)
+    pages = ", ".join(f'"{name}":1' for name in LEGACY_LIBRARY_PAGES)
     return (
-        f'      <article class="lesson" id="l{l["n"]}" data-roles="{" ".join(roles)}" data-pagefind-title="{title}">\n'
-        f'        <div class="lesson-n">{l["n"]:02d}</div>\n'
-        f'        <div>\n'
-        f'          <div class="ep-meta">{chips}<a class="stamp" href="{hear}">{esc(ep_label(ep))}</a></div>\n'
-        f'          <h3 data-pagefind-weight="10">{esc(l["lesson"])}</h3>\n'
-        f'          {story}\n'
-        f'          {quote}\n'
-        f'          {move}\n'
-        f'          <p class="stamp"{guest_attr}>{esc(guest)}{(" · " + esc(l["role"])) if l.get("role") else ""} · <a href="{hear}" style="color:var(--crane);">{hear_txt} →</a></p>\n'
+        "function legacyLibraryRedirect(pathname) {\n"
+        f"  var pdfs = {{{pdfs}}};\n"
+        f"  var pages = {{{pages}}};\n"
+        "  var raw = String(pathname || '').split('?')[0].split('#')[0];\n"
+        "  var name = raw.replace(/\\/+$/, '').split('/').pop().toLowerCase();\n"
+        "  if (pdfs[name] || pages[name]) return '/lessons.html';\n"
+        "  return '';\n"
+        "}\n"
+    )
+
+
+def skill_frontmatter(text: str) -> dict:
+    match = FM_RE.match(text)
+    meta = {}
+    if not match:
+        return meta
+    for line in match.group(1).splitlines():
+        if ":" in line:
+            key, value = line.split(":", 1)
+            meta[key.strip()] = value.strip()
+    return meta
+
+
+def first_sentence(text: str) -> str:
+    text = (text or "").strip()
+    match = re.search(r".+?[.!?](?:\s|$)", text)
+    return match.group(0).strip() if match else text
+
+
+def skill_frontmatter_issues(name: str, description: str, folder: str = "") -> list:
+    """Claude skill upload rules: name, description, folder name == name."""
+    issues = []
+    name = name or ""
+    description = description or ""
+    if not SKILL_NAME_RE.fullmatch(name):
+        issues.append("name must be lowercase letters, numbers, and hyphens, 64 characters or fewer")
+    if "anthropic" in name or "claude" in name:
+        issues.append("name contains a reserved word (anthropic or claude)")
+    if "<" in name or ">" in name:
+        issues.append("name contains an XML tag")
+    if folder and folder != name:
+        issues.append(f"folder {folder!r} does not match name {name!r}")
+    if not description.strip():
+        issues.append("description is empty")
+    if len(description) > 1024:
+        issues.append(f"description is {len(description)} characters (max 1024)")
+    if "<" in description and ">" in description:
+        issues.append("description contains an XML tag")
+    return issues
+
+
+def write_skill_zip(dest: Path, slug: str, raw: bytes) -> None:
+    """Zip with <slug>/SKILL.md at the top level, the Claude upload shape."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        info = zipfile.ZipInfo(f"{slug}/SKILL.md")
+        info.compress_type = zipfile.ZIP_DEFLATED
+        zf.writestr(info, raw)
+
+
+def _skill_credit_html(skill, base: str) -> str:
+    bits = []
+    for credit in skill.get("credits") or []:
+        raw_text = credit.get("text") or ""
+        episode = credit.get("episode") or ""
+        phrase = credit.get("link_phrase") or ""
+        links = list(credit.get("links") or [])
+        if not links and episode and phrase:
+            links = [{"episode": episode, "phrase": phrase}]
+        if links:
+            text = esc(raw_text)
+            for link in links:
+                bit = link.get("phrase") or ""
+                ep = link.get("episode") or ""
+                if bit and ep and esc(bit) in text:
+                    linked = f'<a href="{base}episodes/{esc(ep)}.html">{esc(bit)}</a>'
+                    text = text.replace(esc(bit), linked, 1)
+        else:
+            text = esc(raw_text)
+            if episode:
+                label = esc(credit.get("label") or episode)
+                text = f'{text} · <a href="{base}episodes/{esc(episode)}.html">{label}</a>' if text else f'<a href="{base}episodes/{esc(episode)}.html">{label}</a>'
+        if text:
+            bits.append(text)
+    return " · ".join(bits)
+
+
+def skill_panel_text(text: str) -> str:
+    """On-page View text. Drops the leading frontmatter and the blank line under it.
+
+    Copy, Download, and the Claude zip still use the full file.
+    """
+    match = FM_RE.match(text or "")
+    if not match:
+        return text or ""
+    rest = (text or "")[match.end():]
+    if rest.startswith("\n"):
+        rest = rest[1:]
+    return rest
+
+
+def skill_card(skill, base: str = "") -> str:
+    slug = skill["slug"]
+    kind = "skill-card skill-card-compact" if skill.get("shelf") == "book" else "skill-card"
+    filt = skill.get("filter") or ""
+    filt_attr = f' data-filter="{esc(filt)}"' if filt else ""
+    tags = []
+    if skill.get("for"):
+        tags.append(f'<span class="tag">{esc(skill["for"])}</span>')
+    if skill.get("legal"):
+        tags.append(f'<span class="pill">{esc(skill["legal"])}</span>')
+    tag_row = f'<div class="ep-meta">{"".join(tags)}</div>' if tags else ""
+    credit = _skill_credit_html(skill, base)
+    credit_html = f'<p class="skill-credit">{credit}</p>' if credit else ""
+    body = skill_panel_text(skill.get("_text") or "")
+    prompt_id = f"prompt-{slug}"
+    return (
+        f'      <article class="{kind}" id="skill-{esc(slug)}"{filt_attr}>\n'
+        f'        {tag_row}\n'
+        f'        <h3 data-pagefind-weight="8">{esc(skill.get("title") or slug)}</h3>\n'
+        f'        {credit_html}\n'
+        f'        <p class="skill-line">{esc(skill.get("one_liner") or "")}</p>\n'
+        f'        <div class="skill-actions">\n'
+        f'          <details class="skill-view">\n'
+        f'            <summary class="btn btn-ghost" data-event="Skill View: {esc(slug)}" '
+        f'aria-controls="file-{esc(slug)}">'
+        f'<span class="when-closed">View</span><span class="when-open">Close</span></summary>\n'
+        f'          </details>\n'
+        f'          <button type="button" class="btn btn-ghost skill-copy" data-event="Skill Copy: {esc(slug)}" '
+        f'data-copy-file="skills/{esc(slug)}.md">Copy</button>\n'
+        f'          <a class="btn btn-ghost skill-dl" href="skills/{esc(slug)}.md" download="cc-{esc(slug)}.md" '
+        f'data-event="Skill Download: {esc(slug)}">Download</a>\n'
+        f'          <a class="btn btn-ghost skill-zip" href="skills/{esc(slug)}.zip" download="cc-{esc(slug)}.zip" '
+        f'data-event="Skill Claude Download: {esc(slug)}">Claude version</a>\n'
+        f'          <pre class="skill-file" id="file-{esc(slug)}" data-pagefind-ignore>{esc(body)}</pre>\n'
         f'        </div>\n'
-        f'      </article>')
+        f'        <div class="skill-prompt">\n'
+        f'          <p class="stamp">Try it with</p>\n'
+        f'          <p class="skill-prompt-text" id="{prompt_id}">{esc(skill.get("prompt") or "")}</p>\n'
+        f'          <button type="button" class="btn btn-ghost" data-event="Skill Prompt Copy: {esc(slug)}" '
+        f'data-copy-for="{prompt_id}">Copy prompt</button>\n'
+        f'        </div>\n'
+        f'      </article>'
+    )
 
 
-SIT_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"]
+def load_skill_records():
+    data = json.loads((ROOT / "data" / "skills.json").read_text())
+    records = []
+    broken = []
+    for skill in data.get("skills") or []:
+        slug = skill["slug"]
+        path = ROOT / "skills" / slug / "SKILL.md"
+        raw = path.read_bytes()
+        text = raw.decode("utf-8")
+        fm = skill_frontmatter(text)
+        issues = skill_frontmatter_issues(fm.get("name", ""), fm.get("description", ""), slug)
+        sentence = first_sentence(fm.get("description", ""))
+        if skill.get("one_liner") and skill["one_liner"] != sentence:
+            print(f"WARNING {slug}: one-liner in skills.json is not the first sentence of the description")
+        row = dict(skill)
+        row["_text"] = text
+        row["_raw"] = raw
+        row["_issues"] = issues
+        if issues:
+            broken.append(slug)
+            print(f"SKILL CHECK {slug}: " + "; ".join(issues))
+        else:
+            desc_len = len(fm.get("description") or "")
+            print(f"SKILL CHECK {slug}: ok (name {len(fm.get('name') or '')} chars, description {desc_len} chars)")
+        records.append(row)
+    if broken:
+        print(f"Claude skill check: {len(broken)} of {len(records)} files break the upload rules: {', '.join(broken)}")
+    else:
+        print(f"Claude skill check: {len(records)} files, none break the upload rules")
+    return records
 
 
-def lessons_sections(data, base: str = "", role: str = "") -> str:
-    sits = data.get("situations", {})
-    out = []
-    for i, sid in enumerate(SIT_ORDER, 1):
-        group = [l for l in data["lessons"] if l.get("situation") == sid
-                 and (not role or role in l.get("roles", []))]
-        if not group:
-            continue
-        meta = sits.get(sid, {"title": sid, "sub": ""})
-        cards = "\n".join(lesson_card(l, base) for l in group)
-        out.append(
-            f'    <div class="sit-block" id="{sid.lower()}">\n'
-            f'      <div class="sec-label" data-pagefind-ignore>{i:02d} / {esc(meta["title"])} · {esc(meta["sub"])}</div>\n'
-            f'      <div class="lessons">\n{cards}\n      </div>\n    </div>')
-    return "\n".join(out)
-
-
-def lesson_pagefind_head(data) -> str:
-    """Page-level year and path filters. Role and guest come from each card."""
-    years, paths = set(), set()
-    for l in data.get("lessons") or []:
-        y = lesson_year(l.get("episode") or "")
-        if y:
-            years.add(y)
-        for title in paths_for(l.get("episode") or ""):
-            paths.add(title)
-    bits = [
-        '<meta data-pagefind-meta="title:The 50 most expensive lessons">',
-        '<meta data-pagefind-meta="kind:Lesson">',
-        '<meta data-pagefind-filter="type:Lesson">',
-    ]
-    for y in sorted(years):
-        bits.append(f'<meta data-pagefind-filter="year:{esc(y)}">')
-    for title in sorted(paths):
-        bits.append(f'<meta data-pagefind-filter="path:{esc(title)}">')
-    return "\n".join(bits)
-
-
-def build_lessons(data, tpl_dir: Path):
-    lessons = data.get("lessons", [])
-    if not lessons:
-        print("lessons.json missing or empty; skipped site/lessons.html")
-        return
-    n_eps = len({l["episode"] for l in lessons})
+def build_skills(tpl_dir: Path):
+    records = load_skill_records()
+    out_dir = SITE / "skills"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for skill in records:
+        slug = skill["slug"]
+        (out_dir / f"{slug}.md").write_bytes(skill["_raw"])
+        write_skill_zip(out_dir / f"{slug}.zip", slug, skill["_raw"])
+    guests = "\n".join(skill_card(s) for s in records if s.get("shelf") != "book")
+    books = "\n".join(skill_card(s) for s in records if s.get("shelf") == "book")
     page = (tpl_dir / "lessons.html").read_text()
-    page = page.replace("{{LESSONS}}", lessons_sections(data))
-    page = page.replace("{{LESSON_COUNT}}", str(n_eps))
-    page = page.replace("{{PAGEFIND_HEAD}}", lesson_pagefind_head(data))
-    page = page.replace("{{NEWSLETTER}}", newsletter_block("", compact=True))
-    (SITE / "lessons.html").write_text(apply_chrome(page, ""))
-    enriched = sum(1 for l in lessons if l.get("story"))
-    print(f"Wrote site/lessons.html ({len(lessons)} lessons, {enriched} enriched)")
+    pagefind = "\n".join([
+        '<meta data-pagefind-meta="kind:Skill">',
+        '<meta data-pagefind-filter="type:Skill">',
+    ])
+    page = page.replace("{{GUEST_SKILLS}}", guests)
+    page = page.replace("{{BOOK_SKILLS}}", books)
+    page = page.replace("{{PAGEFIND_HEAD}}", pagefind)
+    page = page.replace("{{NEWSLETTER}}", newsletter_block("", utm_source="skills-library"))
+    (SITE / "lessons.html").write_text(apply_chrome(page, "", current="lessons.html"))
+    print(f"Wrote site/lessons.html ({len(records)} skills) + site/skills/*.md and *.zip")
+
+
+def build_not_found(tpl_dir: Path):
+    page = (tpl_dir / "404.html").read_text()
+    page = page.replace("{{LEGACY_REDIRECT}}", legacy_redirect_script())
+    # Root-absolute links. GitHub Pages serves this file at the missing URL.
+    (SITE / "404.html").write_text(apply_chrome(page, "/"))
+    print("Wrote site/404.html")
 
 
 # ---------------------------------------------------------------------------
@@ -966,7 +1092,7 @@ def load_stories():
 def build_join(stories, tpl_dir: Path):
     page = (tpl_dir / "join.html").read_text()
     page = page.replace("{{NEWSLETTER}}", newsletter_block(""))
-    (SITE / "join.html").write_text(apply_chrome(page, ""))
+    (SITE / "join.html").write_text(apply_chrome(page, "", current="join.html"))
 
     cards = "".join(
         f'''      <article class="ep-card story">
@@ -986,14 +1112,12 @@ def build_join(stories, tpl_dir: Path):
 def build_translator(tpl_dir: Path):
     """Standalone /translator.html. Copy stays in data/translator.json."""
     data = json.loads((ROOT / "data" / "translator.json").read_text())
-    if data.get("placeholder") is not True:
-        raise SystemExit("data/translator.json: placeholder must stay true until copy is approved")
     templates = data.get("templates") or []
     if len(templates) < 25:
         raise SystemExit(f"data/translator.json: need at least 25 templates, found {len(templates)}")
     for i, line in enumerate(templates):
-        if not isinstance(line, str) or "PLACEHOLDER" not in line or "{phrase}" not in line:
-            raise SystemExit(f"data/translator.json: template {i} must include PLACEHOLDER and {{phrase}}")
+        if not isinstance(line, str) or "{phrase}" not in line:
+            raise SystemExit(f"data/translator.json: template {i} must include {{phrase}}")
     url = data.get("subscribe_url") or ""
     if not url.startswith("https://constructionbriefs.substack.com/"):
         raise SystemExit("data/translator.json: subscribe_url must be the Construction Briefs URL")
@@ -1001,7 +1125,7 @@ def build_translator(tpl_dir: Path):
         raise SystemExit("data/translator.json: buzzword list is missing")
     page = (tpl_dir / "translator.html").read_text()
     if "{{TRANSLATOR_JSON}}" not in page or "{{SUBSCRIBE_URL}}" not in page:
-        raise SystemExit("templates/translator.html is missing placeholders")
+        raise SystemExit("templates/translator.html is missing build markers")
     if 'rel="noopener"' not in page:
         raise SystemExit("templates/translator.html subscribe link needs rel=\"noopener\"")
     lowered = page.lower()
@@ -1011,6 +1135,97 @@ def build_translator(tpl_dir: Path):
     page = page.replace("{{TRANSLATOR_JSON}}", blob)
     page = page.replace("{{SUBSCRIBE_URL}}", html.escape(url, quote=True))
     if "{{" in page:
-        raise SystemExit("translator template has an unfilled placeholder")
-    (SITE / "translator.html").write_text(apply_chrome(page, ""))
-    print(f"Wrote site/translator.html ({len(templates)} placeholder templates, noindex)")
+        raise SystemExit("translator template has an unfilled build marker")
+    (SITE / "translator.html").write_text(apply_chrome(page, "", current="translator.html"))
+    print(f"Wrote site/translator.html ({len(templates)} templates)")
+
+
+def build_field_read(tpl_dir: Path):
+    page = (tpl_dir / "field-read.html").read_text()
+    (SITE / "field-read.html").write_text(apply_chrome(page, "", current="field-read.html"))
+    print("Wrote site/field-read.html")
+
+
+def build_field_memory(tpl_dir: Path):
+    page = (tpl_dir / "field-memory.html").read_text()
+    (SITE / "field-memory.html").write_text(apply_chrome(page, "", current="field-memory.html"))
+    print("Wrote site/field-memory.html")
+
+
+# ---------------------------------------------------------------------------
+# Link previews and canonical URLs. Applied once after every page is written.
+
+SITE_ORIGIN = "https://constructionconversations.com"
+SHARE_IMAGE = SITE_ORIGIN + "/assets/img/cover-art.jpg"
+SHARE_SITE_NAME = "Construction Conversations"
+SPECIAL_REDIRECT_RE = re.compile(r"^episodes/special-\d+\.html$")
+TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+DESC_RE = re.compile(r'<meta name="description" content="(.*?)">')
+COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+SHARE_LINE_RE = re.compile(
+    r'(?:'
+    r'<link rel="canonical" href="https://constructionconversations\.com/[^"]*">'
+    r'|<meta property="og:(?:type|site_name|title|description|url|image)" content="[^"]*">'
+    r'|<meta name="twitter:card" content="summary">'
+    r')\n'
+)
+
+
+def page_canonical_url(rel: str) -> str:
+    """Absolute URL for a generated page. Homepage is the site root."""
+    if rel == "index.html":
+        return SITE_ORIGIN + "/"
+    return SITE_ORIGIN + "/" + rel
+
+
+def share_tags_html(rel: str, title: str, description: str) -> str:
+    # Title and description are already escaped in the generated HTML.
+    title_attr = title
+    desc_attr = description
+    lines = []
+    # 404 is served at the missing URL, so it gets no canonical or og:url.
+    if rel != "404.html":
+        url = page_canonical_url(rel)
+        lines.append(f'<link rel="canonical" href="{url}">')
+    lines.extend([
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{SHARE_SITE_NAME}">',
+        f'<meta property="og:title" content="{title_attr}">',
+        f'<meta property="og:description" content="{desc_attr}">',
+    ])
+    if rel != "404.html":
+        lines.append(f'<meta property="og:url" content="{page_canonical_url(rel)}">')
+    lines.extend([
+        f'<meta property="og:image" content="{SHARE_IMAGE}">',
+        # cover-art.jpg is square, so the compact card matches the image.
+        '<meta name="twitter:card" content="summary">',
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def apply_share_tags(page: str, rel: str) -> str:
+    """Insert preview tags from the page's existing title and description."""
+    if SPECIAL_REDIRECT_RE.fullmatch(rel):
+        return page
+    # Episode templates mention <title> inside a comment; read the real tags.
+    head = COMMENT_RE.sub("", page.split("</head>", 1)[0])
+    title_m = TITLE_RE.search(head)
+    desc_m = DESC_RE.search(head)
+    if not title_m or not desc_m:
+        return page
+    page = SHARE_LINE_RE.sub("", page)
+    insert_at = DESC_RE.search(page).end()
+    block = share_tags_html(rel, title_m.group(1), desc_m.group(1))
+    return page[:insert_at] + "\n" + block + page[insert_at:].lstrip("\n")
+
+
+def apply_share_tags_to_site():
+    n = 0
+    for path in sorted(SITE.rglob("*.html")):
+        rel = path.relative_to(SITE).as_posix()
+        raw = path.read_text()
+        out = apply_share_tags(raw, rel)
+        if out != raw:
+            path.write_text(out)
+            n += 1
+    print(f"Wrote share tags on {n} pages")

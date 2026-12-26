@@ -11,6 +11,8 @@ Fetches the Podbean RSS feed and regenerates the site from templates/:
   data/episodes/*.json - normalized chapters + transcript (build output)
   site/start.html      - Start Here hub (listening paths from paths.json)
   site/start/*.html    - one page per listening path
+  site/lessons.html    - free AI skills library (extras.build_skills)
+  site/404.html        - old lesson-deck URLs send the browser to the library
 
 Design lives in the templates and site/assets/css/style.css; this script
 only fills in episode data at the {{...}} markers.
@@ -213,6 +215,12 @@ def load_paths(episodes):
     return first, paths
 
 
+# The listening paths from Start Here, in paths.json order. The homepage
+# "All listening paths" link lands on this block (episodes.html#start).
+def where_to_start_cards(paths) -> str:
+    return "\n".join(path_door(p) for p in paths)
+
+
 def path_door(p, base: str = "") -> str:
     n = len(p["items"])
     return f'''      <a class="door path-door" href="{base}start/{p["slug"]}.html" data-event="Path: {html.escape(p["tag"])}">
@@ -291,7 +299,7 @@ def build_paths(first, paths, count: int):
         "{{PATH_CARDS}}": "\n".join(path_door(p) for p in paths),
     }.items():
         hub = hub.replace(k, v)
-    (ROOT / "site" / "start.html").write_text(extras.apply_chrome(extras.apply_newsletter(hub, ""), ""))
+    (ROOT / "site" / "start.html").write_text(extras.apply_chrome(extras.apply_newsletter(hub, ""), "", current="start.html"))
     print("Wrote site/start.html")
 
     tpl = (ROOT / "templates" / "path.html").read_text()
@@ -459,12 +467,13 @@ def build():
         "{{LATEST_META}}": f"{latest_tag} · {latest_meta}",
         "{{LATEST_AUDIO}}": latest["audio"],
         "{{LATEST_SLUG}}": latest["slug"],
+        "{{WHERE_TO_START}}": where_to_start_cards(paths),
     }
     for name in ("index.html", "episodes.html", "sponsors.html"):
         out = (ROOT / "templates" / name).read_text()
         for k, v in replacements.items():
             out = out.replace(k, v)
-        out = extras.apply_chrome(extras.apply_newsletter(out, ""), "")
+        out = extras.apply_chrome(extras.apply_newsletter(out, ""), "", current=name)
         (ROOT / "site" / name).write_text(out)
         print(f"Wrote site/{name}")
 
@@ -530,11 +539,15 @@ def build():
     tpl_dir = ROOT / "templates"
     extras.build_articles(articles, episodes, tpl_dir)
     extras.build_tools(tools, tpl_dir)
-    extras.build_lessons(lessons_data, tpl_dir)
+    extras.build_skills(tpl_dir)
+    extras.build_not_found(tpl_dir)
     build_search(tpl_dir)
     extras.build_reviews(extras.load_reviews(offline), tpl_dir)
     extras.build_join(extras.load_stories(), tpl_dir)
     extras.build_translator(tpl_dir)
+    extras.build_field_read(tpl_dir)
+    extras.build_field_memory(tpl_dir)
+    extras.apply_share_tags_to_site()
 
     print(f"Built {datetime.now():%Y-%m-%d %H:%M}")
 
