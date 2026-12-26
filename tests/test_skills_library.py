@@ -115,6 +115,24 @@ class SkillFilesTest(unittest.TestCase):
         self.assertNotIn("name: documentation-that-holds-up", pre)
         self.assertIn('data-copy-file="skills/documentation-that-holds-up.md"', card)
 
+    def test_skill_ask_is_inline_and_separately_tracked(self):
+        line = "Want a new skill when we make one? Get Construction Briefs."
+        for rel in ("templates/lessons.html", "site/lessons.html"):
+            page = (ROOT / rel).read_text()
+            start = page.index('<template id="skill-nl-ask">')
+            block = page[start:page.index("</template>", start)]
+            self.assertIn(line, block, rel)
+            self.assertIn('class="nl-form"', block, rel)
+            self.assertIn('action="https://constructionbriefs.substack.com/subscribe"', block, rel)
+            self.assertIn('data-event="Skills Newsletter Submit"', block, rel)
+            self.assertNotIn("!", block, rel)
+            self.assertNotIn("\u2014", block, rel)
+            self.assertNotIn('data-event="Newsletter Submit"', block, rel)
+        js = (ROOT / "site" / "assets" / "js" / "site.js").read_text()
+        self.assertIn("cc-skill-ask", js)
+        self.assertIn("cc-utm", js)
+        self.assertIn("Skill Claude Download: ", js)
+
     def test_procore_line_is_unchanged(self):
         text = (ROOT / "skills" / "rolling-out-new-tech" / "SKILL.md").read_text()
         self.assertIn("audit overage", text)

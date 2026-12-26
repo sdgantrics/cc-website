@@ -9,6 +9,62 @@ window.plausible = window.plausible || function () {
   (window.plausible.q = window.plausible.q || []).push(arguments);
 };
 
+// Visit utm_source / utm_campaign, kept for the tab so a later page still has them.
+function utmPiece(raw) {
+  var value = (raw || '').replace(/^\s+|\s+$/g, '');
+  if (!value || value.length > 120) return '';
+  return value;
+}
+
+function persistVisitUtm() {
+  var source = '';
+  var campaign = '';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    source = utmPiece(params.get('utm_source'));
+    campaign = utmPiece(params.get('utm_campaign'));
+  } catch (err) {
+    return;
+  }
+  if (!source && !campaign) return;
+  try {
+    var prev = {};
+    try { prev = JSON.parse(sessionStorage.getItem('cc-utm') || '{}') || {}; } catch (err) { prev = {}; }
+    sessionStorage.setItem('cc-utm', JSON.stringify({
+      utm_source: source || prev.utm_source || '',
+      utm_campaign: campaign || prev.utm_campaign || ''
+    }));
+  } catch (err) {}
+}
+
+function visitUtmProps() {
+  var data = {};
+  try { data = JSON.parse(sessionStorage.getItem('cc-utm') || '{}') || {}; } catch (err) { data = {}; }
+  if (!data.utm_source && !data.utm_campaign) {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      data = {
+        utm_source: utmPiece(params.get('utm_source')),
+        utm_campaign: utmPiece(params.get('utm_campaign'))
+      };
+    } catch (err) {
+      data = {};
+    }
+  }
+  var props = {};
+  if (data.utm_source) props.utm_source = data.utm_source;
+  if (data.utm_campaign) props.utm_campaign = data.utm_campaign;
+  return props;
+}
+
+persistVisitUtm();
+
+function isSkillTakeEvent(name) {
+  return name.indexOf('Skill Copy: ') === 0
+    || name.indexOf('Skill Download: ') === 0
+    || name.indexOf('Skill Claude Download: ') === 0;
+}
+
 document.addEventListener('click', function (e) {
   var el = e.target.closest('a[data-event], button[data-event], summary[data-event]');
   if (!el) return;
@@ -17,7 +73,10 @@ document.addEventListener('click', function (e) {
     var details = el.parentElement;
     if (details && details.tagName === 'DETAILS' && details.open) return;
   }
-  plausible(el.dataset.event);
+  var name = el.dataset.event;
+  var props = isSkillTakeEvent(name) ? visitUtmProps() : null;
+  if (props && (props.utm_source || props.utm_campaign)) plausible(name, { props: props });
+  else plausible(name);
 });
 
 document.addEventListener('submit', function (e) {
@@ -283,7 +342,11 @@ function markCopied(btn) {
   window.setTimeout(function () { btn.textContent = original; }, 1600);
 }
 
-function copyText(btn, text) {
+function copyText(btn, text, done) {
+  function ok() {
+    markCopied(btn);
+    if (done) done();
+  }
   function fallback() {
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -294,16 +357,46 @@ function copyText(btn, text) {
     ta.select();
     try {
       document.execCommand('copy');
-      markCopied(btn);
+      ok();
     } catch (err) {
       btn.textContent = 'Try again';
     }
     document.body.removeChild(ta);
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () { markCopied(btn); }, fallback);
+    navigator.clipboard.writeText(text).then(ok, fallback);
   } else {
     fallback();
+  }
+}
+
+// One inline Construction Briefs ask per visit, after a skill file is taken.
+function skillAskBlocked() {
+  try { return sessionStorage.getItem('cc-skill-ask') === '1'; } catch (err) { return false; }
+}
+
+function showSkillAsk(from) {
+  if (!from || skillAskBlocked() || document.querySelector('.skill-nl')) return;
+  var tpl = document.getElementById('skill-nl-ask');
+  if (!tpl || !tpl.content) return;
+  var source = tpl.content.querySelector('.skill-nl');
+  if (!source) return;
+  try { sessionStorage.setItem('cc-skill-ask', '1'); } catch (err) {}
+  var ask = source.cloneNode(true);
+  var card = from.closest('.skill-card');
+  var actions = card && card.querySelector('.skill-actions');
+  if (actions) actions.insertAdjacentElement('afterend', ask);
+  else from.insertAdjacentElement('afterend', ask);
+  var dismiss = ask.querySelector('.skill-nl-dismiss');
+  if (dismiss) {
+    dismiss.addEventListener('click', function () {
+      var box = dismiss.closest('.skill-nl');
+      if (box) box.remove();
+    });
+  }
+  var rect = ask.getBoundingClientRect();
+  if (rect.bottom > window.innerHeight || rect.top < 0) {
+    ask.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 }
 
@@ -315,16 +408,20 @@ document.addEventListener('click', function (e) {
       if (!res.ok) throw new Error('bad');
       return res.text();
     }).then(function (text) {
-      copyText(fileBtn, text);
+      copyText(fileBtn, text, function () { showSkillAsk(fileBtn); });
     }, function () {
       fileBtn.textContent = 'Try again';
     });
     return;
   }
   var promptBtn = e.target.closest('[data-copy-for]');
-  if (!promptBtn) return;
-  var node = document.getElementById(promptBtn.getAttribute('data-copy-for'));
-  if (node) copyText(promptBtn, node.textContent);
+  if (promptBtn) {
+    var node = document.getElementById(promptBtn.getAttribute('data-copy-for'));
+    if (node) copyText(promptBtn, node.textContent);
+    return;
+  }
+  var take = e.target.closest('a.skill-dl, a.skill-zip');
+  if (take) showSkillAsk(take);
 });
 
 // ---------------------------------------------------------------------------
