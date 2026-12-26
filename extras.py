@@ -8,7 +8,6 @@ Data in:
   data/skills.json           free AI skill cards (files live in skills/<slug>/SKILL.md)
   data/reviews.json          Apple Podcasts reviews cache (refreshed online)
   stories/<slug>.md          listener-submitted field stories (moderated)
-  data/translator.json       lines for the jobsite translator
 
 Pages out:
   site/articles.html, site/articles/<slug>.html
@@ -19,7 +18,6 @@ Pages out:
   site/404.html              old lesson-deck addresses land on the library
   site/reviews.html
   site/join.html, site/stories.html, site/field-read.html, site/field-memory.html
-  site/translator.html       standalone jobsite translator, not in the top nav
 Plus per-episode blocks injected into episode pages.
 """
 
@@ -78,7 +76,6 @@ FOOT_ITEMS = [
         ("reviews.html", "Reviews", ""),
         ("field-read.html", "Field Read", ""),
         ("tools.html", "Tools", ""),
-        ("translator.html", "Translator", ""),
     ]),
     ("Work with us", [
         ("join.html#guest", "Be a Guest", ""),
@@ -1108,37 +1105,6 @@ def build_join(stories, tpl_dir: Path):
     sp = sp.replace("{{NEWSLETTER}}", newsletter_block(""))
     (SITE / "stories.html").write_text(apply_chrome(sp, ""))
     print(f"Wrote site/join.html + site/stories.html ({len(stories)} stories)")
-
-
-def build_translator(tpl_dir: Path):
-    """Standalone /translator.html. Copy stays in data/translator.json."""
-    data = json.loads((ROOT / "data" / "translator.json").read_text())
-    templates = data.get("templates") or []
-    if len(templates) < 25:
-        raise SystemExit(f"data/translator.json: need at least 25 templates, found {len(templates)}")
-    for i, line in enumerate(templates):
-        if not isinstance(line, str) or "{phrase}" not in line:
-            raise SystemExit(f"data/translator.json: template {i} must include {{phrase}}")
-    url = data.get("subscribe_url") or ""
-    if not url.startswith("https://constructionbriefs.substack.com/"):
-        raise SystemExit("data/translator.json: subscribe_url must be the Construction Briefs URL")
-    if len(data.get("buzzwords") or []) < 10:
-        raise SystemExit("data/translator.json: buzzword list is missing")
-    page = (tpl_dir / "translator.html").read_text()
-    if "{{TRANSLATOR_JSON}}" not in page or "{{SUBSCRIBE_URL}}" not in page:
-        raise SystemExit("templates/translator.html is missing build markers")
-    if 'rel="noopener"' not in page:
-        raise SystemExit("templates/translator.html subscribe link needs rel=\"noopener\"")
-    lowered = page.lower()
-    if "noreferrer" in lowered or "referrerpolicy" in lowered or "referrer-policy" in lowered:
-        raise SystemExit("translator page must not set a stricter referrer policy")
-    blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    page = page.replace("{{TRANSLATOR_JSON}}", blob)
-    page = page.replace("{{SUBSCRIBE_URL}}", html.escape(url, quote=True))
-    if "{{" in page:
-        raise SystemExit("translator template has an unfilled build marker")
-    (SITE / "translator.html").write_text(apply_chrome(page, "", current="translator.html"))
-    print(f"Wrote site/translator.html ({len(templates)} templates)")
 
 
 def build_field_read(tpl_dir: Path):
