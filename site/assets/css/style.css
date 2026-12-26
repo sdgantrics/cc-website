@@ -566,7 +566,7 @@ a.tx-time:hover { color: var(--crane-hover); }
 .skill-card-compact { padding: 18px 20px; }
 .skill-card-compact h3 { font-size: 18px; }
 .skill-credit { margin: 0 0 10px; max-width: 760px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-2); line-height: 1.45; }
-.skill-credit a { color: var(--crane); border-bottom: none; }
+.skill-credit a { color: var(--crane); }
 .skill-credit a:hover { color: var(--crane-hover); }
 .skill-line { margin: 0; max-width: 760px; color: var(--grey); font-size: 16px; line-height: 1.55; }
 .skill-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-start; width: 100%; min-width: 0; margin-top: 16px; }
