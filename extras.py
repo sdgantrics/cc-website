@@ -1116,3 +1116,82 @@ def build_field_memory(tpl_dir: Path):
     page = (tpl_dir / "field-memory.html").read_text()
     (SITE / "field-memory.html").write_text(apply_chrome(page, "", current="field-memory.html"))
     print("Wrote site/field-memory.html")
+
+
+# ---------------------------------------------------------------------------
+# Link previews and canonical URLs. Applied once after every page is written.
+
+SITE_ORIGIN = "https://constructionconversations.com"
+SHARE_IMAGE = SITE_ORIGIN + "/assets/img/cover-art.jpg"
+SHARE_SITE_NAME = "Construction Conversations"
+SPECIAL_REDIRECT_RE = re.compile(r"^episodes/special-\d+\.html$")
+TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+DESC_RE = re.compile(r'<meta name="description" content="(.*?)">')
+COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+SHARE_LINE_RE = re.compile(
+    r'(?:'
+    r'<link rel="canonical" href="https://constructionconversations\.com/[^"]*">'
+    r'|<meta property="og:(?:type|site_name|title|description|url|image)" content="[^"]*">'
+    r'|<meta name="twitter:card" content="summary">'
+    r')\n'
+)
+
+
+def page_canonical_url(rel: str) -> str:
+    """Absolute URL for a generated page. Homepage is the site root."""
+    if rel == "index.html":
+        return SITE_ORIGIN + "/"
+    return SITE_ORIGIN + "/" + rel
+
+
+def share_tags_html(rel: str, title: str, description: str) -> str:
+    # Title and description are already escaped in the generated HTML.
+    title_attr = title
+    desc_attr = description
+    lines = []
+    # 404 is served at the missing URL, so it gets no canonical or og:url.
+    if rel != "404.html":
+        url = page_canonical_url(rel)
+        lines.append(f'<link rel="canonical" href="{url}">')
+    lines.extend([
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{SHARE_SITE_NAME}">',
+        f'<meta property="og:title" content="{title_attr}">',
+        f'<meta property="og:description" content="{desc_attr}">',
+    ])
+    if rel != "404.html":
+        lines.append(f'<meta property="og:url" content="{page_canonical_url(rel)}">')
+    lines.extend([
+        f'<meta property="og:image" content="{SHARE_IMAGE}">',
+        # cover-art.jpg is square, so the compact card matches the image.
+        '<meta name="twitter:card" content="summary">',
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def apply_share_tags(page: str, rel: str) -> str:
+    """Insert preview tags from the page's existing title and description."""
+    if SPECIAL_REDIRECT_RE.fullmatch(rel):
+        return page
+    # Episode templates mention <title> inside a comment; read the real tags.
+    head = COMMENT_RE.sub("", page.split("</head>", 1)[0])
+    title_m = TITLE_RE.search(head)
+    desc_m = DESC_RE.search(head)
+    if not title_m or not desc_m:
+        return page
+    page = SHARE_LINE_RE.sub("", page)
+    insert_at = DESC_RE.search(page).end()
+    block = share_tags_html(rel, title_m.group(1), desc_m.group(1))
+    return page[:insert_at] + "\n" + block + page[insert_at:].lstrip("\n")
+
+
+def apply_share_tags_to_site():
+    n = 0
+    for path in sorted(SITE.rglob("*.html")):
+        rel = path.relative_to(SITE).as_posix()
+        raw = path.read_text()
+        out = apply_share_tags(raw, rel)
+        if out != raw:
+            path.write_text(out)
+            n += 1
+    print(f"Wrote share tags on {n} pages")
