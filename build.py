@@ -544,6 +544,7 @@ def build():
     build_search(tpl_dir)
     extras.build_reviews(extras.load_reviews(offline), tpl_dir)
     extras.build_join(extras.load_stories(), tpl_dir)
+    extras.build_translator(tpl_dir)
     extras.build_field_read(tpl_dir)
     extras.build_field_memory(tpl_dir)
     extras.apply_share_tags_to_site()
