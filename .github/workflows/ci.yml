@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run unit tests
-        run: python3 -m unittest tests.test_skills_library -v
+        run: python3 -m unittest discover -s tests -v
 
       - name: Build site from Podbean feed
         run: python3 build.py

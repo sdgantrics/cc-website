@@ -54,10 +54,35 @@
   }
 
   function phraseFrom(s) {
-    var words = s.split(' ').filter(Boolean).slice(0, 6);
+    var all = s.split(' ').filter(Boolean);
+    var words = all.slice(0, 6);
     var phrase = words.join(' ').replace(/^["'“”]+|["'“”.,!?;:]+$/g, '');
-    if (phrase.length > 72) phrase = phrase.slice(0, 69).replace(/\s+\S*$/, '');
+    var truncated = all.length > words.length;
+    if (phrase.length > 72) {
+      phrase = phrase.slice(0, 69).replace(/\s+\S*$/, '');
+      truncated = true;
+    }
+    if (truncated) phrase = trimPhrase(phrase);
     return phrase || 'the pitch';
+  }
+
+  function trimPhrase(phrase) {
+    var stops = ' a an the of for to with and or that in on by at from as ';
+    var words = phrase.split(' ').filter(Boolean);
+    while (words.length) {
+      var last = words[words.length - 1].replace(/[.,!?;:'"“”\-–—]+$/g, '');
+      if (!last) {
+        words.pop();
+        continue;
+      }
+      words[words.length - 1] = last;
+      if (words.length > 2 && stops.indexOf(' ' + last.toLowerCase() + ' ') !== -1) {
+        words.pop();
+        continue;
+      }
+      break;
+    }
+    return words.join(' ');
   }
 
   function norm(s) {
