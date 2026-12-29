@@ -110,8 +110,8 @@ python3 -m http.server 8741 --directory site
 
 `.github/workflows/deploy.yml` builds `site/` and deploys it to GitHub Pages
 on every push to `main`, and daily at 11:00 UTC so a new episode shows up
-without a manual rebuild. `.github/workflows/ci.yml` runs the same
-`python3 build.py` and Pagefind step on pull requests.
+without a manual rebuild. `.github/workflows/ci.yml` runs the unit tests,
+then the same `python3 build.py` and Pagefind step on pull requests.
 
 ## Brand
 
