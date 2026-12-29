@@ -18,8 +18,7 @@ You'll get stories from the field, ideas worth stealing, and a few unfiltered ta
 
 One thing you get right now, though. Over 50-some episodes of the podcast, the people on it have handed over the lessons that cost them projects, clients, and in a couple of cases careers. We put the 50 sharpest into one deck, each card with what it cost, their exact words, and the move to make next time. It's built for toolbox talks, print one and read it at a morning huddle.
 
-→ [The Expensive Lessons Field Deck (PDF)](https://constructionconversations.com/assets/cc-expensive-lessons-deck.pdf), or just your seat: [Superintendent](https://constructionconversations.com/assets/cc-expensive-lessons-super.pdf) / [PM](https://constructionconversations.com/assets/cc-expensive-lessons-pm.pdf) / [Exec](https://constructionconversations.com/assets/cc-expensive-lessons-exec.pdf) editions
-→ Or [read them on the site](https://constructionconversations.com/lessons.html), filtered by the situation you're in.
+→ [Read them on the site](https://constructionconversations.com/lessons.html), filtered by the situation you're in.
 
 If you're new here:
 
