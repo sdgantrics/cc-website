@@ -1054,6 +1054,11 @@ def load_reviews(offline: bool):
                 "rating": int(e["im:rating"]["label"]), "author": e["author"]["name"]["label"],
                 "source": "Apple Podcasts",
             } for e in entries if "im:rating" in e]
+            # Apple's customer-reviews RSS can return an empty feed while the
+            # show page still lists reviews. An empty pull must not wipe the cache.
+            if not fresh and any(r.get("source") == "Apple Podcasts" for r in reviews):
+                print("Apple reviews feed empty; keeping cache")
+                return reviews
             # keep any hand-added (LinkedIn etc.) reviews from the cache
             keep = [r for r in reviews if r.get("source") != "Apple Podcasts"]
             reviews = fresh + keep
